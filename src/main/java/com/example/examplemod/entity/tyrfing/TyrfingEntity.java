@@ -68,16 +68,40 @@ public class TyrfingEntity extends Monster implements GeoEntity {
     protected void registerGoals() {
         super.registerGoals();
         // 核心攻击逻辑，让生物寻找并攻击距离最近的玩家
-        this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, false));
+        this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(
+                this,
+                Player.class,
+                false)
+        );
+
         // 攻击其它的生物
-        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, LivingEntity.class, 10, false, false,
-                (entity) -> entity instanceof Mob && !(entity instanceof TyrfingEntity)));
+        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(
+                this, LivingEntity.class,
+                TyrfingAttributes.TARGET_SCAN_INTERVAL,
+                false,
+                false,
+                (entity) -> entity instanceof Mob && !(entity instanceof TyrfingEntity))
+        );
+
         // 近战攻击，当靠近目标时，执行近战攻击（挥动手臂并造成伤害）
-        this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.5D, false));
+        this.goalSelector.addGoal(2, new MeleeAttackGoal(
+                this,
+                TyrfingAttributes.ATTACK_CHASE_MULTIPLIER,
+                false));
+
         // 随机走动，不攻击时，让它像普通生物一样到处逛逛
-        this.goalSelector.addGoal(3, new WaterAvoidingRandomStrollGoal(this, 1.0D));
+        this.goalSelector.addGoal(3, new WaterAvoidingRandomStrollGoal(
+                this,
+                TyrfingAttributes.STROLL_SPEED_MODIFIER)
+        );
+
         // 看向玩家，让它时不时转头看向附近的玩家（增加互动感）
-        this.goalSelector.addGoal(4, new LookAtPlayerGoal(this, Player.class, 8.0F));
+        this.goalSelector.addGoal(4, new LookAtPlayerGoal(
+                this,
+                Player.class,
+                TyrfingAttributes.LOOK_DISTANCE)
+        );
+
         // 被攻击后反击，如果它被其他生物打了，会转头去攻击那个生物
         this.targetSelector.addGoal(2, new HurtByTargetGoal(this));
     }
@@ -143,7 +167,7 @@ public class TyrfingEntity extends Monster implements GeoEntity {
                 this.getNavigation().stop();
             }
             // 攻击出伤害（大约在0.9秒的时候）
-            if (attackCount.equals(17L)) {
+            if (attackCount.equals(19L)) {
                 LivingEntity target = this.getTarget(); // 获取当前锁定的目标
                 if (target != null && this.distanceToSqr(target) <= 9.0D) { // 检查距离是否够得着
                     // 获取属性中的攻击力
