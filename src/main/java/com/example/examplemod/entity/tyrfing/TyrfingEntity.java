@@ -205,8 +205,8 @@ public class TyrfingEntity extends Monster implements GeoEntity {
 
     /**
      * 基础移动状态判断 (走、跑、停)
-     * @param event
-     * @return
+     * @param event 当前动画的实时快照
+     * @return 是否继续动画
      */
     private PlayState basePredicate(AnimationState<TyrfingEntity> event) {
         // 如果正在挥手（处于攻击动画中），基础控制器直接返回，不设置任何动画，把骨骼控制权让给 attack_controller
@@ -231,8 +231,8 @@ public class TyrfingEntity extends Monster implements GeoEntity {
 
     /**
      * 攻击控制器（只管攻击）
-     * @param event
-     * @return
+     * @param event 当前动画的实时快照
+     * @return 是否继续动画
      */
     private PlayState attackPredicate(AnimationState<TyrfingEntity> event) {
         if (!this.entityData.get(ATTACK_COUNT).equals(-1L)) {
