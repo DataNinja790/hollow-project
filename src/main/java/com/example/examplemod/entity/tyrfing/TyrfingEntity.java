@@ -205,7 +205,7 @@ public class TyrfingEntity extends Monster implements GeoEntity {
 
     /**
      * 基础移动状态判断 (走、跑、停)
-     * @param event 当前动画的实时快照
+     * @param event 当前实体的信息
      * @return 是否继续动画
      */
     private PlayState basePredicate(AnimationState<TyrfingEntity> event) {
@@ -231,7 +231,7 @@ public class TyrfingEntity extends Monster implements GeoEntity {
 
     /**
      * 攻击控制器（只管攻击）
-     * @param event 当前动画的实时快照
+     * @param event 当前实体的信息
      * @return 是否继续动画
      */
     private PlayState attackPredicate(AnimationState<TyrfingEntity> event) {
