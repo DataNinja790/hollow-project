@@ -1,23 +1,23 @@
-package com.example.examplemod.entity;
+package com.example.examplemod.entity.common;
 
 import com.example.examplemod.ExampleMod;
 import com.example.examplemod.common.constant.EntityNameConstant;
 import com.example.examplemod.entity.tyrfing.TyrfingEntity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
-import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.monster.Monster;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
+/**
+ * 实体注册
+ */
 public class ModEntities {
-    // 1. 创建一个 DeferredRegister，专门用来注册实体
-    // 这里的 "coolmonster" 必须和你的 mods.toml 里的 modId 一致！
+    // 创建一个 DeferredRegister，专门用来注册实体
     public static final DeferredRegister<EntityType<?>> ENTITY_TYPES =
             DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, ExampleMod.MOD_ID);
+
     // 注册实体
     public static final RegistryObject<EntityType<TyrfingEntity>> TYRFING =
             ENTITY_TYPES.register(EntityNameConstant.TRYFING, () ->

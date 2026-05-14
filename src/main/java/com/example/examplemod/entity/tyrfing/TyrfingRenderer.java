@@ -1,9 +1,11 @@
 package com.example.examplemod.entity.tyrfing;
 
-import com.example.examplemod.entity.tyrfing.TyrfingEntity;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
+/**
+ * tyrfing的渲染器类
+ */
 public class TyrfingRenderer extends GeoEntityRenderer<TyrfingEntity> {
     public TyrfingRenderer(EntityRendererProvider.Context renderManager) {
         super(renderManager, new TyrfingModel());

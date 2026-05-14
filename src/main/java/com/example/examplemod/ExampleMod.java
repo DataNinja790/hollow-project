@@ -1,6 +1,6 @@
 package com.example.examplemod;
 
-import com.example.examplemod.entity.ModEntities;
+import com.example.examplemod.entity.common.ModEntities;
 import com.mojang.logging.LogUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.Registries;
