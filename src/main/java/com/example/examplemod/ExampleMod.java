@@ -1,6 +1,7 @@
 package com.example.examplemod;
 
-import com.example.examplemod.entity.common.ModEntities;
+import com.example.examplemod.common.registration.ModEntities;
+import com.example.examplemod.common.registration.ModItems;
 import com.mojang.logging.LogUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.Registries;
@@ -85,8 +86,11 @@ public class ExampleMod
         // Register our mod's ForgeConfigSpec so that Forge can create and load the config file for us
         context.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
 
-        // 注册实体
+        // 注册tyrfing的实体
         ModEntities.register(modEventBus);
+
+        // 注册tyrfing的生成蛋
+        ModItems.register(modEventBus);
     }
 
     private void commonSetup(final FMLCommonSetupEvent event)

@@ -218,14 +218,14 @@ public class TyrfingEntity extends Monster implements GeoEntity {
             Long runCount = this.entityData.get(RUN_COUNT);
             // 如果处于奔跑状态
             if (!runCount.equals(-1L)) {
-                event.getController().setAnimation(RawAnimation.begin().thenLoop("Run"));
+                event.getController().setAnimation(RawAnimation.begin().thenLoop(TyrfingConfig.RUN_ANIMATION));
                 return PlayState.CONTINUE;
             }
-            event.getController().setAnimation(RawAnimation.begin().thenLoop("Walk"));
+            event.getController().setAnimation(RawAnimation.begin().thenLoop(TyrfingConfig.WALK_ANIMATION));
             return PlayState.CONTINUE;
         }
         // 待机
-        event.getController().setAnimation(RawAnimation.begin().thenLoop("Standby"));
+        event.getController().setAnimation(RawAnimation.begin().thenLoop(TyrfingConfig.STANDBY_ANIMATION));
         return PlayState.CONTINUE;
     }
 
@@ -237,7 +237,7 @@ public class TyrfingEntity extends Monster implements GeoEntity {
     private PlayState attackPredicate(AnimationState<TyrfingEntity> event) {
         if (!this.entityData.get(ATTACK_COUNT).equals(-1L)) {
             // 使用 setAndContinue，GeckoLib 会处理动画的平滑过渡
-            event.getController().setAnimation(RawAnimation.begin().thenPlay("Attack_1"));
+            event.getController().setAnimation(RawAnimation.begin().thenPlay(TyrfingConfig.ATTACK_1_ANIMATION));
             return PlayState.CONTINUE;
         }
         // 没攻击时重置，防止卡帧

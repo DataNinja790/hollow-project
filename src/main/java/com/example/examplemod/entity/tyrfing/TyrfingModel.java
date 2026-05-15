@@ -15,7 +15,7 @@ public class TyrfingModel extends GeoModel<TyrfingEntity> {
      */
     @Override
     public ResourceLocation getModelResource(TyrfingEntity tyrfingEntity) {
-        return new ResourceLocation(ExampleMod.MOD_ID, "geo/tyrfing.geo.json");
+        return new ResourceLocation(ExampleMod.MOD_ID, TyrfingConfig.GEO_PATH);
     }
 
     /**
@@ -25,7 +25,7 @@ public class TyrfingModel extends GeoModel<TyrfingEntity> {
      */
     @Override
     public ResourceLocation getTextureResource(TyrfingEntity tyrfingEntity) {
-        return new ResourceLocation(ExampleMod.MOD_ID, "textures/tyrfing.png");
+        return new ResourceLocation(ExampleMod.MOD_ID, TyrfingConfig.TEXTURE_PATH);
     }
 
     /**
@@ -35,6 +35,6 @@ public class TyrfingModel extends GeoModel<TyrfingEntity> {
      */
     @Override
     public ResourceLocation getAnimationResource(TyrfingEntity tyrfingEntity) {
-        return new ResourceLocation(ExampleMod.MOD_ID, "animations/tyrfing.animation.json");
+        return new ResourceLocation(ExampleMod.MOD_ID, TyrfingConfig.ANIMATION_PATH);
     }
 }

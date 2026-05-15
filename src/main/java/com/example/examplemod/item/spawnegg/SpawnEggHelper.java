@@ -1,0 +1,32 @@
+package com.example.examplemod.item.spawnegg;
+
+import com.example.examplemod.common.constant.SpawnEggConstant;
+import com.example.examplemod.common.registration.ModItems;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.item.Item;
+import net.minecraftforge.registries.RegistryObject;
+
+import java.util.function.Supplier;
+
+public class SpawnEggHelper {
+    /**
+     * 自动化注册生成蛋
+     * @param entityRegistryName 实体的原始ID (例如 "tyrfing")
+     * @param entitySupplier 实体的 RegistryObject
+     * @param primaryColor 底色
+     * @param secondaryColor 斑点色
+     */
+    public static RegistryObject<ModSpawnEggItem> registerEgg(
+            String entityRegistryName,
+            Supplier<? extends EntityType<? extends Mob>> entitySupplier,
+            int primaryColor,
+            int secondaryColor) {
+        // 核心逻辑：自动拼接 _spawn_egg 后缀
+        String eggName = entityRegistryName + SpawnEggConstant.SPAWN_EGG_SUFFIX;
+        return ModItems.ITEMS.register(
+                eggName,
+                () -> new ModSpawnEggItem(entitySupplier, primaryColor, secondaryColor, new Item.Properties())
+        );
+    }
+}

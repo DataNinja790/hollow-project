@@ -1,6 +1,7 @@
-package com.example.examplemod.entity.common;
+package com.example.examplemod.common.binding;
 
 import com.example.examplemod.ExampleMod;
+import com.example.examplemod.common.registration.ModEntities;
 import com.example.examplemod.entity.tyrfing.TyrfingRenderer;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
@@ -8,7 +9,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 /**
- * 实体和渲染器绑定
+ * id和渲染器绑定（所有的东西都是这里用id和渲染器绑定）
  */
 @Mod.EventBusSubscriber(modid = ExampleMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public class ClientModEvents {

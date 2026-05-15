@@ -1,7 +1,7 @@
-package com.example.examplemod.entity.common;
+package com.example.examplemod.common.registration;
 
 import com.example.examplemod.ExampleMod;
-import com.example.examplemod.common.constant.EntityNameConstant;
+import com.example.examplemod.entity.tyrfing.TyrfingConfig;
 import com.example.examplemod.entity.tyrfing.TyrfingEntity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -11,23 +11,22 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
 /**
- * 实体注册
+ * 注册实体的类
  */
 public class ModEntities {
     // 创建一个 DeferredRegister，专门用来注册实体
     public static final DeferredRegister<EntityType<?>> ENTITY_TYPES =
             DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, ExampleMod.MOD_ID);
 
-    // 注册实体
+    // 注册tyrfing
     public static final RegistryObject<EntityType<TyrfingEntity>> TYRFING =
-            ENTITY_TYPES.register(EntityNameConstant.TRYFING, () ->
-                    // 这里定义了实体的具体属性
-                    EntityType.Builder
+            ENTITY_TYPES.register(TyrfingConfig.ENTITY_ID,
+                    () -> EntityType.Builder
                             .of(TyrfingEntity::new, MobCategory.MONSTER)
                             // 设置大小：宽0.6，高1.8
                             .sized(0.6f, 1.8f)
                             // 这里的字符串也是 ID，通常和上面保持一致
-                            .build(EntityNameConstant.TRYFING)
+                            .build(TyrfingConfig.ENTITY_ID)
             );
 
     // 把这个注册器挂载到模组总线上
