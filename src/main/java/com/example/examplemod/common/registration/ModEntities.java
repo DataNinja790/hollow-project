@@ -14,7 +14,7 @@ import net.minecraftforge.registries.RegistryObject;
  * 注册实体的类
  */
 public class ModEntities {
-    // 创建一个 DeferredRegister，专门用来注册实体
+    // 用来注册实体
     public static final DeferredRegister<EntityType<?>> ENTITY_TYPES =
             DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, ExampleMod.MOD_ID);
 
@@ -29,7 +29,10 @@ public class ModEntities {
                             .build(TyrfingConfig.ENTITY_ID)
             );
 
-    // 把这个注册器挂载到模组总线上
+    /**
+     * 把这个注册器挂载到模组总线上
+     * @param eventBus 参数
+     */
     public static void register(IEventBus eventBus) {
         ENTITY_TYPES.register(eventBus);
     }

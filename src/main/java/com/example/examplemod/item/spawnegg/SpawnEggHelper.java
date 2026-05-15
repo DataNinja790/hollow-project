@@ -9,6 +9,9 @@ import net.minecraftforge.registries.RegistryObject;
 
 import java.util.function.Supplier;
 
+/**
+ * 生成蛋的工具类，自动拼接固定后缀以及注册，在物品注册处可以直接调用这个方法就可以了
+ */
 public class SpawnEggHelper {
     /**
      * 自动化注册生成蛋

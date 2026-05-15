@@ -13,10 +13,12 @@ import net.minecraftforge.fml.common.Mod;
  */
 @Mod.EventBusSubscriber(modid = ExampleMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public class ClientModEvents {
+    /**
+     * 绑定tyrfing的渲染器
+     * @param event 接受的消息
+     */
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        // 把你的实体和渲染器绑定起来
-        // ModEntities.TYRFING是你之前注册出的 RegistryObject
         event.registerEntityRenderer(ModEntities.TYRFING.get(), TyrfingRenderer::new);
     }
 }

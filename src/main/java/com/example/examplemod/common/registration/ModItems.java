@@ -18,13 +18,16 @@ public class ModItems {
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, ExampleMod.MOD_ID);
 
     // tyrfing的生成蛋
-    public static final RegistryObject<ModSpawnEggItem> TYRFING_SPAWNEGG = SpawnEggHelper.registerEgg(
+    public static final RegistryObject<ModSpawnEggItem> TYRFING_SPAWN_EGG = SpawnEggHelper.registerEgg(
             TyrfingConfig.ENTITY_ID,
             ModEntities.TYRFING,
             TyrfingConfig.EGG_PRIMARY,
             TyrfingConfig.EGG_SECONDARY
     );
 
-    // 把这个注册器挂载到模组总线上
+    /**
+     * 把这个注册器挂载到模组总线上
+     * @param eventBus 参数
+     */
     public static void register(IEventBus eventBus) { ITEMS.register(eventBus); }
 }

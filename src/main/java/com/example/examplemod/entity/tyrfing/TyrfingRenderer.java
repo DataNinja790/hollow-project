@@ -7,6 +7,10 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
  * tyrfing的渲染器类
  */
 public class TyrfingRenderer extends GeoEntityRenderer<TyrfingEntity> {
+    /**
+     * 构造方法，直接调用父类就可以了
+     * @param renderManager 参数
+     */
     public TyrfingRenderer(EntityRendererProvider.Context renderManager) {
         super(renderManager, new TyrfingModel());
         this.shadowRadius = 0.5f; // 脚底下的阴影大小

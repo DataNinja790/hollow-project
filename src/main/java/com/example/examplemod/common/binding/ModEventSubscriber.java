@@ -15,20 +15,25 @@ import net.minecraftforge.fml.common.Mod;
  */
 @Mod.EventBusSubscriber(modid = ExampleMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public class ModEventSubscriber {
+    /**
+     * 把createAttributes绑定到你的实体上（绑定tyrfing的属性）
+     * @param event 接受的消息
+     */
     @SubscribeEvent
     public static void entityAttributeEvent(EntityAttributeCreationEvent event) {
-        // 把createAttributes绑定到你的实体上
-        // ModEntities.TYRFING_ENTITY 使用 DeferredRegister注册出来的RegistryObject
         event.put(ModEntities.TYRFING.get(), TyrfingAttributes.createAttributes().build());
     }
 
+    /**
+     * 将tyrfing的生成蛋放到创造的物品栏中
+     * @param event 接受的消息
+     */
     @SubscribeEvent
     public static void addCreative(BuildCreativeModeTabContentsEvent event) {
-        // 检查当前是不是我们要加入的那个标签页
-        // 这里以原版的“生成蛋”栏为例
+        // 检查当前是不是操作的生成蛋的标签页
         if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
-            // 将你的刷怪蛋加进去
-            event.accept(ModItems.TYRFING_SPAWNEGG);
+            // 将刷怪蛋加进去
+            event.accept(ModItems.TYRFING_SPAWN_EGG);
         }
     }
 }

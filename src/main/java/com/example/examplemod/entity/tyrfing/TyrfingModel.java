@@ -5,13 +5,13 @@ import net.minecraft.resources.ResourceLocation;
 import software.bernie.geckolib.model.GeoModel;
 
 /**
- * tyrfing资源导入
+ * tyrfing渲染类，每一帧都会渲染一次，来这里拿素材
  */
 public class TyrfingModel extends GeoModel<TyrfingEntity> {
     /**
-     * 导入建模文件
-     * @param tyrfingEntity
-     * @return
+     * 返回建模文件
+     * @param tyrfingEntity tyrfing实体
+     * @return 返回值
      */
     @Override
     public ResourceLocation getModelResource(TyrfingEntity tyrfingEntity) {
@@ -19,9 +19,9 @@ public class TyrfingModel extends GeoModel<TyrfingEntity> {
     }
 
     /**
-     * 导入纹理文件
-     * @param tyrfingEntity
-     * @return
+     * 返回纹理文件
+     * @param tyrfingEntity tyrfing实体
+     * @return 返回值
      */
     @Override
     public ResourceLocation getTextureResource(TyrfingEntity tyrfingEntity) {
@@ -29,9 +29,9 @@ public class TyrfingModel extends GeoModel<TyrfingEntity> {
     }
 
     /**
-     * 导入动画文件
-     * @param tyrfingEntity
-     * @return
+     * 返回动画文件
+     * @param tyrfingEntity tyrfing实体
+     * @return 返回值
      */
     @Override
     public ResourceLocation getAnimationResource(TyrfingEntity tyrfingEntity) {
