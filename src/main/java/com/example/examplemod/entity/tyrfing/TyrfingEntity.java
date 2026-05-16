@@ -26,6 +26,10 @@ import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
+import static com.example.examplemod.entity.tyrfing.TyrfingConfig.ATTACK_1_ANIMATION_LENGTH;
+import static com.example.examplemod.entity.tyrfing.TyrfingConfig.RUN_ANIMATION_LENGTH;
+import static net.minecraft.server.MinecraftServer.MS_PER_TICK;
+
 /**
  * 提尔锋怪物实体类
  * 有怪物行为和属性
@@ -120,7 +124,7 @@ public class TyrfingEntity extends Monster implements GeoEntity {
     }
 
     /**
-     * 每0.05秒执行一次的方法
+     * 每一个tick时间执行一次的方法
      */
     @Override
     public void tick() {
@@ -135,7 +139,7 @@ public class TyrfingEntity extends Monster implements GeoEntity {
                 this.entityData.set(RUN_COUNT, 0L);
             }
             // 奔跑结束（持续1秒）
-            else if (runCount.equals(20L)) {
+            else if (runCount.equals(RUN_ANIMATION_LENGTH / MS_PER_TICK)) {
                 this.entityData.set(RUN_COUNT, -1L);
             }
             // 奔跑中，计数加1
@@ -148,8 +152,8 @@ public class TyrfingEntity extends Monster implements GeoEntity {
             if (this.swinging && attackCount.equals(-1L)) {
                 this.entityData.set(ATTACK_COUNT, 0L);
             }
-            // 攻击结束（持续大约2.75秒）
-            else if (attackCount.equals(52L)) {
+            // 攻击结束（持续大约2.5秒）
+            else if (attackCount.equals(ATTACK_1_ANIMATION_LENGTH / MS_PER_TICK)) {
                 this.entityData.set(ATTACK_COUNT, -1L);
                 // 让模型动一点，主要是让ai快一点触发寻路
                 if (this.getTarget() != null) {
@@ -190,14 +194,14 @@ public class TyrfingEntity extends Monster implements GeoEntity {
         // 移动控制器（走、跑、停）
         controllers.add(new AnimationController<>(
                 this,
-                "base_controller",
+                TyrfingConfig.BASE_CONTROLLER_NAME,
                 5,
                 this::basePredicate));
 
         // 攻击控制器（只管攻击）
         controllers.add(new AnimationController<>(
                 this,
-                "attack_controller",
+                TyrfingConfig.ATTACK_CONTROLLER_NAME,
                 2,
                 this::attackPredicate)
         );

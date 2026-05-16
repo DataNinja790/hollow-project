@@ -8,6 +8,11 @@ import software.bernie.geckolib.model.GeoModel;
  * tyrfing渲染类，每一帧都会渲染一次，来这里拿素材
  */
 public class TyrfingModel extends GeoModel<TyrfingEntity> {
+    // 提交创建出来，直接复用，减少内存开销
+    private final ResourceLocation geoRl = new ResourceLocation(ExampleMod.MOD_ID, TyrfingConfig.GEO_PATH);
+    private final ResourceLocation textureRl = new ResourceLocation(ExampleMod.MOD_ID, TyrfingConfig.TEXTURE_PATH);
+    private final ResourceLocation animationRl = new ResourceLocation(ExampleMod.MOD_ID, TyrfingConfig.ANIMATION_PATH);
+
     /**
      * 返回建模文件
      * @param tyrfingEntity tyrfing实体
@@ -15,7 +20,7 @@ public class TyrfingModel extends GeoModel<TyrfingEntity> {
      */
     @Override
     public ResourceLocation getModelResource(TyrfingEntity tyrfingEntity) {
-        return new ResourceLocation(ExampleMod.MOD_ID, TyrfingConfig.GEO_PATH);
+        return geoRl;
     }
 
     /**
@@ -25,7 +30,7 @@ public class TyrfingModel extends GeoModel<TyrfingEntity> {
      */
     @Override
     public ResourceLocation getTextureResource(TyrfingEntity tyrfingEntity) {
-        return new ResourceLocation(ExampleMod.MOD_ID, TyrfingConfig.TEXTURE_PATH);
+        return textureRl;
     }
 
     /**
@@ -35,6 +40,6 @@ public class TyrfingModel extends GeoModel<TyrfingEntity> {
      */
     @Override
     public ResourceLocation getAnimationResource(TyrfingEntity tyrfingEntity) {
-        return new ResourceLocation(ExampleMod.MOD_ID, TyrfingConfig.ANIMATION_PATH);
+        return animationRl;
     }
 }
