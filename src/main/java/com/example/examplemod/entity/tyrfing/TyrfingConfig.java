@@ -27,6 +27,5 @@ public class TyrfingConfig {
     public static final Long ATTACK_1_ANIMATION_LENGTH = 2500L;     // 2.5秒
 
     // 动画控制器名称
-    public static final String BASE_CONTROLLER_NAME =  ENTITY_ID + "_base_controller";      // 基础动画控制（行走动画）
-    public static final String ATTACK_CONTROLLER_NAME = ENTITY_ID + "attack_controller";    // 攻击动画控制
+    public static final String CONTROLLER_NAME =  ENTITY_ID + "_controller";      // 基础动画控制（行走动画）
 }

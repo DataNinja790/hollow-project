@@ -130,6 +130,18 @@ repositories {
             includeGroup("com.eliotlash.mclib")
         }
     }
+    maven {
+        name = "TerraBlender Maven"
+        url = "https://maven.minecraftforge.net/" // 或者使用主要的各种模组镜像仓
+    }
+
+    // 很多模组也会发布在墨盒（Modrinth）或 CurseMaven，建议一并加上以防万一
+    maven {
+        url = "https://www.cursemaven.com"
+        content {
+            includeGroup "curse.maven"
+        }
+    }
 }
 
 dependencies {
@@ -156,6 +168,7 @@ dependencies {
     // http://www.gradle.org/docs/current/userguide/dependency_management.html
     implementation fg.deobf("software.bernie.geckolib:geckolib-forge-${minecraft_version}:${geckolib_version}")
     implementation("com.eliotlash.mclib:mclib:20")
+    implementation fg.deobf("com.github.glitchfiend:TerraBlender-forge:1.20.1-3.0.1.7")
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.
@@ -216,4 +229,5 @@ publishing {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
+    options.compilerArgs << "-Xlint:-removal"
 }

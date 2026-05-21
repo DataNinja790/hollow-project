@@ -1,4 +1,4 @@
-package com.example.examplemod.common.binding;
+package com.example.examplemod.client.event.binding;
 
 import com.example.examplemod.ExampleMod;
 import com.example.examplemod.common.registration.ModEntities;

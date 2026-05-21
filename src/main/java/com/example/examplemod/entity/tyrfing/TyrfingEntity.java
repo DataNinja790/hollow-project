@@ -108,6 +108,24 @@ public class TyrfingEntity extends Monster implements GeoEntity {
 
         // 被攻击后反击，如果它被其他生物打了，会转头去攻击那个生物
         this.targetSelector.addGoal(2, new HurtByTargetGoal(this));
+
+        // 1. 最高优先级：近战攻击 AI
+        this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.2D, false) {
+
+            @Override
+            protected double getAttackReachSqr(LivingEntity enemy) {
+                // 🎯 核心控制点：返回攻击距离的“平方值”
+                // 你想要 3 格的攻击距离，3 的平方就是 9.0
+                return 9.0D;
+
+                // 更加严谨专业的工业级写法（考虑目标体型，防止打大体型Boss时手短）：
+                // double attackDistance = 3.0D + enemy.getBbWidth();
+                // return attackDistance * attackDistance;
+            }
+        });
+
+        // 其他 AI（如游荡、看玩家）
+        this.goalSelector.addGoal(2, new WaterAvoidingRandomStrollGoal(this, 1.0D));
     }
 
     /**
@@ -170,6 +188,7 @@ public class TyrfingEntity extends Monster implements GeoEntity {
                 // 停止ai的自动寻路
                 this.getNavigation().stop();
             }
+
             // 攻击出伤害（大约在0.9秒的时候）
             if (attackCount.equals(19L)) {
                 LivingEntity target = this.getTarget(); // 获取当前锁定的目标
@@ -191,20 +210,12 @@ public class TyrfingEntity extends Monster implements GeoEntity {
      */
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        // 移动控制器（走、跑、停）
+        // 控制器
         controllers.add(new AnimationController<>(
                 this,
-                TyrfingConfig.BASE_CONTROLLER_NAME,
+                TyrfingConfig.CONTROLLER_NAME,
                 5,
-                this::basePredicate));
-
-        // 攻击控制器（只管攻击）
-        controllers.add(new AnimationController<>(
-                this,
-                TyrfingConfig.ATTACK_CONTROLLER_NAME,
-                2,
-                this::attackPredicate)
-        );
+                this::predicate));
     }
 
     /**
@@ -212,41 +223,28 @@ public class TyrfingEntity extends Monster implements GeoEntity {
      * @param event 当前实体的信息
      * @return 是否继续动画
      */
-    private PlayState basePredicate(AnimationState<TyrfingEntity> event) {
-        // 如果正在挥手（处于攻击动画中），基础控制器直接返回，不设置任何动画，把骨骼控制权让给 attack_controller
+    private PlayState predicate(AnimationState<TyrfingEntity> event) {
         if (!this.entityData.get(ATTACK_COUNT).equals(-1L)) {
-            return PlayState.STOP;
-        }
-        // 如果正在移动
-        if (event.isMoving()) {
-            Long runCount = this.entityData.get(RUN_COUNT);
-            // 如果处于奔跑状态
-            if (!runCount.equals(-1L)) {
-                event.getController().setAnimation(RawAnimation.begin().thenLoop(TyrfingConfig.RUN_ANIMATION));
-                return PlayState.CONTINUE;
-            }
-            event.getController().setAnimation(RawAnimation.begin().thenLoop(TyrfingConfig.WALK_ANIMATION));
-            return PlayState.CONTINUE;
-        }
-        // 待机
-        event.getController().setAnimation(RawAnimation.begin().thenLoop(TyrfingConfig.STANDBY_ANIMATION));
-        return PlayState.CONTINUE;
-    }
-
-    /**
-     * 攻击控制器（只管攻击）
-     * @param event 当前实体的信息
-     * @return 是否继续动画
-     */
-    private PlayState attackPredicate(AnimationState<TyrfingEntity> event) {
-        if (!this.entityData.get(ATTACK_COUNT).equals(-1L)) {
-            // 使用 setAndContinue，GeckoLib 会处理动画的平滑过渡
+            // 攻击状态
             event.getController().setAnimation(RawAnimation.begin().thenPlay(TyrfingConfig.ATTACK_1_ANIMATION));
-            return PlayState.CONTINUE;
         }
-        // 没攻击时重置，防止卡帧
-        event.getController().forceAnimationReset();
-        return PlayState.STOP;
+        else if (event.isMoving()) {
+            // 移动状态
+            Long runCount = this.entityData.get(RUN_COUNT);
+            if (!runCount.equals(-1L)) {
+                // 奔跑状态
+                event.getController().setAnimation(RawAnimation.begin().thenLoop(TyrfingConfig.RUN_ANIMATION));
+            }
+            else {
+                // 闲逛状态
+                event.getController().setAnimation(RawAnimation.begin().thenLoop(TyrfingConfig.WALK_ANIMATION));
+            }
+        }
+        else {
+            // 待机状态
+            event.getController().setAnimation(RawAnimation.begin().thenLoop(TyrfingConfig.STANDBY_ANIMATION));
+        }
+        return PlayState.CONTINUE;
     }
 
     /**

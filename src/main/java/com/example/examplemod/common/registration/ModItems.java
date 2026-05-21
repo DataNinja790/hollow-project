@@ -2,6 +2,7 @@ package com.example.examplemod.common.registration;
 
 import com.example.examplemod.ExampleMod;
 import com.example.examplemod.entity.tyrfing.TyrfingConfig;
+import com.example.examplemod.item.HollowTestWandItem;
 import com.example.examplemod.item.spawnegg.ModSpawnEggItem;
 import com.example.examplemod.item.spawnegg.SpawnEggHelper;
 import net.minecraft.world.item.Item;
@@ -24,6 +25,12 @@ public class ModItems {
             TyrfingConfig.EGG_PRIMARY,
             TyrfingConfig.EGG_SECONDARY
     );
+
+    public static final RegistryObject<Item> UPLOAD_BIOME =
+            ITEMS.register(
+                    "upload_biomes",
+                    () -> new HollowTestWandItem(new Item.Properties().stacksTo(1))
+            );
 
     /**
      * 把这个注册器挂载到模组总线上

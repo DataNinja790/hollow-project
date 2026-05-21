@@ -1,10 +1,15 @@
 package com.example.examplemod;
 
+import com.example.examplemod.common.constant.BiomeNameConstant;
+import com.example.examplemod.common.region.HollowRegion;
+import com.example.examplemod.common.registration.ModBiomes;
 import com.example.examplemod.common.registration.ModEntities;
 import com.example.examplemod.common.registration.ModItems;
+import com.example.examplemod.common.registration.ModMessages;
 import com.mojang.logging.LogUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
@@ -30,6 +35,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import org.slf4j.Logger;
 import software.bernie.geckolib.GeckoLib;
+import terrablender.api.Regions;
 
 // The value here should match an entry in the META-INF/mods.toml file
 @Mod(ExampleMod.MOD_ID)
@@ -86,11 +92,12 @@ public class ExampleMod
         // Register our mod's ForgeConfigSpec so that Forge can create and load the config file for us
         context.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
 
-        // 注册tyrfing的实体
+        // 注册实体
         ModEntities.register(modEventBus);
-
-        // 注册tyrfing的生成蛋
+        // 注册物品
         ModItems.register(modEventBus);
+        // 注册群系
+        ModBiomes.register();
     }
 
     private void commonSetup(final FMLCommonSetupEvent event)
@@ -98,6 +105,8 @@ public class ExampleMod
         event.enqueueWork(() -> {
             GeckoLib.initialize();
             LOGGER.info("GeckoLib initialized successfully!");
+            // 注册网络包
+            ModMessages.register();
         });
         // Some common setup code
         LOGGER.info("HELLO FROM COMMON SETUP");

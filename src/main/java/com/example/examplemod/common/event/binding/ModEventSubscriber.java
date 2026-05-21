@@ -1,4 +1,4 @@
-package com.example.examplemod.common.binding;
+package com.example.examplemod.common.event.binding;
 
 import com.example.examplemod.ExampleMod;
 import com.example.examplemod.common.registration.ModEntities;
@@ -34,6 +34,7 @@ public class ModEventSubscriber {
         if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
             // 将刷怪蛋加进去
             event.accept(ModItems.TYRFING_SPAWN_EGG);
+            event.accept(ModItems.UPLOAD_BIOME);
         }
     }
 }
