@@ -35,7 +35,9 @@ public class BiomeUtils {
                 int dx = x - centerX;
                 int dz = z - centerZ;
                 // 欧几里得距离判定（正圆）
-                if (dx * dx + dz * dz <= radiusSqr && serverLevel.isLoaded(new BlockPos(x, 0, z))) {
+                if (dx * dx + dz * dz <= radiusSqr
+                        && serverLevel.isLoaded(new BlockPos(x, 0, z))
+                        && serverLevel.getBiome(new BlockPos(x, 0, z)) != targetBiomeKey) {
                     // 纵向刷满整个世界高度
                     for (int y = serverLevel.getMinBuildHeight(); y < serverLevel.getMaxBuildHeight(); y += 4) {
                         BlockPos targetPos = new BlockPos(x, y, z);
@@ -94,14 +96,20 @@ public class BiomeUtils {
         return new BlockPos(targetX, targetY, targetZ);
     }
 
-    public static BlockPos generateRandomSurfacePosition(RandomSource random, int safeLimit) {
+    public static BlockPos generateRandomSurfacePosition(ServerLevel overworld, RandomSource random, int safeLimit) {
         // random.nextInt(N) 会生成 0 到 N-1 的随机数
         // 比如 safeLimit 是 10000，我们要生成 -10000 到 +10000 的数
         int x = random.nextInt(safeLimit * 2 + 1) - safeLimit;
         int z = random.nextInt(safeLimit * 2 + 1) - safeLimit;
-
-        // Y 轴先给 0 作为占位符。因为此时我们还不知道这个区块加没加载，绝对不能强行去取高度！
-        return new BlockPos(x, 0, z);
+        // 获取当前空洞中心的高度
+        int y = overworld.getChunkSource().getGenerator().getBaseHeight(
+                x,
+                z,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                overworld,
+                overworld.getChunkSource().randomState()
+        );
+        return new BlockPos(x, y, z);
     }
 
     public static double getHorizontalDistanceSqr(BlockPos pos1, BlockPos pos2) {

@@ -6,6 +6,8 @@ import com.example.examplemod.common.data.savedata.HollowAttributeSaveData;
 import com.example.examplemod.common.data.syncpacket.HollowAttributeSyncPacket;
 import com.example.examplemod.common.registration.ModBiomes;
 import com.example.examplemod.common.registration.ModMessages;
+import com.example.examplemod.common.service.BiomeService;
+import com.example.examplemod.common.service.impl.BiomeServiceImpl;
 import com.example.examplemod.common.utils.BiomeUtils;
 import com.example.examplemod.common.utils.MathUtils;
 import net.minecraft.core.BlockPos;
@@ -14,6 +16,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -23,6 +26,7 @@ import java.util.List;
 
 @Mod.EventBusSubscriber(modid = ExampleMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class PlayerTickEvent {
+    private static BiomeService biomeService = new BiomeServiceImpl();
     private static Long tickCount = 0L;
     // 24000 48000
     private static int nextGenerationTime = MathUtils.getRandomIntInRange(RandomSource.create(), 24000, 48000);
@@ -45,7 +49,7 @@ public class PlayerTickEvent {
             for (HollowAttributeDTO hollowAttributeDTO : hollowAttributeDTOList) {
                 // 获取当前空洞和玩家的距离
                 double distance = BiomeUtils.getHorizontalDistanceSqr(player.blockPosition(), hollowAttributeDTO.getCenterPos());
-                // 判断是否已经加载以及是否是最近的
+                // 判断是否是最近的
                 if (distance < minDistance) {
                     // 更新最近的空洞数据
                     nearestHollow = hollowAttributeDTO;
@@ -55,23 +59,6 @@ public class PlayerTickEvent {
             }
             // 有离当前玩家已加载的空洞
             if (nearestHollow != null) {
-                // 获取当前空洞中心的高度
-                int y = overworld.getChunkSource().getGenerator().getBaseHeight(
-                        nearestHollow.getCenterPos().getX(),
-                        nearestHollow.getCenterPos().getZ(),
-                        Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                        overworld,
-                        overworld.getChunkSource().randomState()
-                );
-                // 生成新的空洞中心（带有y轴坐标的）
-                BlockPos newCenterPos = new BlockPos(
-                        nearestHollow.getCenterPos().getX(),
-                        y,
-                        nearestHollow.getCenterPos().getZ()
-                );
-                System.out.println("y：" + y);
-                // 设置新的空洞中心
-                nearestHollow.setCenterPos(newCenterPos);
                 System.out.println("nearestHollow：" + nearestHollow);
                 // 修改当前空洞范围内的群系
                 BiomeUtils.forceSetBiomeInCylinder(
@@ -85,32 +72,16 @@ public class PlayerTickEvent {
             }
         }
         // 生成新的空洞
-        if (tickCount % nextGenerationTime == -1) {
-            HollowAttributeSaveData hollowAttributeSaveData = HollowAttributeSaveData.get(overworld);
-            HollowAttributeDTO hollowAttributeDTO = new HollowAttributeDTO();
-            // 生成随机坐标
-            BlockPos centerPos = BiomeUtils.generateRandomSurfacePosition(overworld.getRandom(), 20000);
-            // 设置空洞中心坐标
-            hollowAttributeDTO.setCenterPos(centerPos);
-            // 设置空洞半径
-            hollowAttributeDTO.setRadius(MathUtils.getRandomIntInRange(RandomSource.create(), 100, 300));
-            // 设置空洞名称
-            hollowAttributeDTO.setHollowName("未知空洞");
-            // 将新空洞添加到空洞列表中
-            hollowAttributeSaveData.getHollowAttributeDTOList().add(hollowAttributeDTO);
-            // 就当前磁盘数据状态设置为脏数据，后续会自动就内存数据保存到磁盘
-            hollowAttributeSaveData.setDirty();
+        if (tickCount % nextGenerationTime == 0) {
+            // 生成新的空洞
+            HollowAttributeDTO hollowAttributeDTO = biomeService.generateRandomHollow(
+                    overworld,
+                    "未知空洞",
+                    null
+            );
+            // 更新下次刷新空洞的时间
+            nextGenerationTime = MathUtils.getRandomIntInRange(RandomSource.create(), 24000, 48000);
             System.out.println("生成新的空洞：" + hollowAttributeDTO);
-        }
-        if (tickCount % 1200 == 0) {
-            HollowAttributeSaveData hollowAttributeSaveData = HollowAttributeSaveData.get(overworld);
-            for (HollowAttributeDTO hollowAttributeDTO : hollowAttributeSaveData.getHollowAttributeDTOList()) {
-                System.out.println("到" +
-                        hollowAttributeDTO +
-                        "的距离是：" +
-                        BiomeUtils.getHorizontalDistanceSqr(player.blockPosition(), hollowAttributeDTO.getCenterPos())
-                );
-            }
         }
         tickCount++;
     }
