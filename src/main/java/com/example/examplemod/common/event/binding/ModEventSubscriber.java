@@ -2,8 +2,9 @@ package com.example.examplemod.common.event.binding;
 
 import com.example.examplemod.ExampleMod;
 import com.example.examplemod.common.registration.ModEntities;
-import com.example.examplemod.entity.tyrfing.TyrfingAttributes;
+import com.example.examplemod.entity.dullahan.DullahanEntity;
 import com.example.examplemod.common.registration.ModItems;
+import com.example.examplemod.entity.tyrfing.TyrfingEntity;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
@@ -16,24 +17,31 @@ import net.minecraftforge.fml.common.Mod;
 @Mod.EventBusSubscriber(modid = ExampleMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public class ModEventSubscriber {
     /**
-     * 把createAttributes绑定到你的实体上（绑定tyrfing的属性）
+     * 把属性绑定到实体上
      * @param event 接受的消息
      */
     @SubscribeEvent
     public static void entityAttributeEvent(EntityAttributeCreationEvent event) {
-        event.put(ModEntities.TYRFING.get(), TyrfingAttributes.createAttributes().build());
+        event.put(ModEntities.TYRFING.get(), TyrfingEntity.createAttributes().build());
+        event.put(ModEntities.DULLAHAN.get(), DullahanEntity.createAttributes().build());
     }
 
     /**
-     * 将tyrfing的生成蛋放到创造的物品栏中
+     * 将物品添加到创造物品栏中
      * @param event 接受的消息
      */
     @SubscribeEvent
     public static void addCreative(BuildCreativeModeTabContentsEvent event) {
         // 检查当前是不是操作的生成蛋的标签页
         if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
-            // 将刷怪蛋加进去
+            // 将tyrfing的生成蛋放到创造的生成蛋栏中
             event.accept(ModItems.TYRFING_SPAWN_EGG);
+            // 将dullahan的生成蛋放到创造的生成蛋栏中
+            event.accept(ModItems.DULLAHAN_SPAWN_EGG);
+        }
+        else if (event.getTabKey() == CreativeModeTabs.COMBAT) {
+            // 将电棍添加到创造的武器栏中
+            event.accept(ModItems.SIMPLE_SWORD);
         }
     }
 }

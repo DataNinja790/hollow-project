@@ -8,7 +8,7 @@ import software.bernie.geckolib.model.GeoModel;
  * tyrfing渲染类，每一帧都会渲染一次，来这里拿素材
  */
 public class TyrfingModel extends GeoModel<TyrfingEntity> {
-    // 提交创建出来，直接复用，减少内存开销
+    // 提前创建出来，直接复用，减少内存开销
     private final ResourceLocation geoRl = new ResourceLocation(ExampleMod.MOD_ID, TyrfingConfig.GEO_PATH);
     private final ResourceLocation textureRl = new ResourceLocation(ExampleMod.MOD_ID, TyrfingConfig.TEXTURE_PATH);
     private final ResourceLocation animationRl = new ResourceLocation(ExampleMod.MOD_ID, TyrfingConfig.ANIMATION_PATH);

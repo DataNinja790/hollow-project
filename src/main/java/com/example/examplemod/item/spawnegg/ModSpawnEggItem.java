@@ -12,10 +12,10 @@ import java.util.function.Supplier;
 public class ModSpawnEggItem extends ForgeSpawnEggItem {
     /**
      *
-     * @param entityTypeIn 实体类型
-     * @param primaryColorIn 蛋的底色
-     * @param secondaryColorIn 蛋的点缀色
-     * @param builder 基础属性配置
+     * @param entityTypeIn      实体类型
+     * @param primaryColorIn    蛋的底色
+     * @param secondaryColorIn  蛋的点缀色
+     * @param builder           基础属性配置
      */
     public ModSpawnEggItem(Supplier<? extends EntityType<? extends Mob>> entityTypeIn,
                            int primaryColorIn,

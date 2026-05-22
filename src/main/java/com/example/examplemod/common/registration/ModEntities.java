@@ -1,6 +1,8 @@
 package com.example.examplemod.common.registration;
 
 import com.example.examplemod.ExampleMod;
+import com.example.examplemod.entity.dullahan.DullahanConfig;
+import com.example.examplemod.entity.dullahan.DullahanEntity;
 import com.example.examplemod.entity.tyrfing.TyrfingConfig;
 import com.example.examplemod.entity.tyrfing.TyrfingEntity;
 import net.minecraft.world.entity.EntityType;
@@ -24,9 +26,20 @@ public class ModEntities {
                     () -> EntityType.Builder
                             .of(TyrfingEntity::new, MobCategory.MONSTER)
                             // 设置大小：宽0.6，高1.8
-                            .sized(0.6f, 1.8f)
+                            .sized(TyrfingConfig.WIDTH, TyrfingConfig.HEIGHT)
                             // 这里的字符串也是 ID，通常和上面保持一致
                             .build(TyrfingConfig.ENTITY_ID)
+            );
+
+    // 注册dullahan
+    public static final RegistryObject<EntityType<DullahanEntity>> DULLAHAN =
+            ENTITY_TYPES.register(DullahanConfig.DULLAHAN_ID,
+                    () -> EntityType.Builder
+                            .of(DullahanEntity::new, MobCategory.MONSTER)
+                            // 设置大小：宽0.6，高1.8
+                            .sized(DullahanConfig.WIDTH, DullahanConfig.HEIGHT)
+                            // 这里的字符串也是 ID，通常和上面保持一致
+                            .build(DullahanConfig.DULLAHAN_ID)
             );
 
     /**

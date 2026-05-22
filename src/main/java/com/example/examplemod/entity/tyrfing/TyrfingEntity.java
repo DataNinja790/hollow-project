@@ -7,6 +7,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
@@ -70,6 +71,8 @@ public class TyrfingEntity extends Monster implements GeoEntity {
      */
     @Override
     protected void registerGoals() {
+        // 如果死亡了直接返回
+        if (!this.isAlive()) return;
         super.registerGoals();
         // 核心攻击逻辑，让生物寻找并攻击距离最近的玩家
         this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(
@@ -81,7 +84,7 @@ public class TyrfingEntity extends Monster implements GeoEntity {
         // 攻击其它的生物
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(
                 this, LivingEntity.class,
-                TyrfingAttributes.TARGET_SCAN_INTERVAL,
+                TyrfingConfig.TARGET_SCAN_INTERVAL,
                 false,
                 false,
                 (entity) -> entity instanceof Mob && !(entity instanceof TyrfingEntity))
@@ -90,30 +93,30 @@ public class TyrfingEntity extends Monster implements GeoEntity {
         // 近战攻击，当靠近目标时，执行近战攻击（挥动手臂并造成伤害）
         this.goalSelector.addGoal(2, new MeleeAttackGoal(
                 this,
-                TyrfingAttributes.ATTACK_CHASE_MULTIPLIER,
+                TyrfingConfig.ATTACK_CHASE_MULTIPLIER,
                 false));
 
         // 随机走动，不攻击时，让它像普通生物一样到处逛逛
         this.goalSelector.addGoal(3, new WaterAvoidingRandomStrollGoal(
                 this,
-                TyrfingAttributes.STROLL_SPEED_MODIFIER)
+                TyrfingConfig.STROLL_SPEED_MODIFIER)
         );
 
         // 看向玩家，让它时不时转头看向附近的玩家（增加互动感）
         this.goalSelector.addGoal(4, new LookAtPlayerGoal(
                 this,
                 Player.class,
-                TyrfingAttributes.LOOK_DISTANCE)
+                TyrfingConfig.LOOK_DISTANCE)
         );
 
         // 被攻击后反击，如果它被其他生物打了，会转头去攻击那个生物
         this.targetSelector.addGoal(2, new HurtByTargetGoal(this));
 
-        // 1. 最高优先级：近战攻击 AI
+        // 最高优先级：近战攻击 AI
         this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.2D, false) {
 
             @Override
-            protected double getAttackReachSqr(LivingEntity enemy) {
+            protected double getAttackReachSqr(@NotNull LivingEntity enemy) {
                 // 🎯 核心控制点：返回攻击距离的“平方值”
                 // 你想要 3 格的攻击距离，3 的平方就是 9.0
                 return 9.0D;
@@ -148,6 +151,8 @@ public class TyrfingEntity extends Monster implements GeoEntity {
     public void tick() {
         // 调用父类方法，保证 AI 和物理引擎正常工作
         super.tick();
+        // 如果死亡了直接返回
+        if (!this.isAlive()) return;
 
         // 逻辑只在服务端运行，防止客户端同步抖动
         if (!this.level().isClientSide) {
@@ -206,12 +211,12 @@ public class TyrfingEntity extends Monster implements GeoEntity {
 
     /**
      * 动画控制器
-     * @param controllers 构造器
+     * @param controllerRegistrar 构造器
      */
     @Override
-    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllerRegistrar) {
         // 控制器
-        controllers.add(new AnimationController<>(
+        controllerRegistrar.add(new AnimationController<>(
                 this,
                 TyrfingConfig.CONTROLLER_NAME,
                 5,
@@ -219,9 +224,9 @@ public class TyrfingEntity extends Monster implements GeoEntity {
     }
 
     /**
-     * 基础移动状态判断 (走、跑、停)
+     * 状态判断播放动画
      * @param event 当前实体的信息
-     * @return 是否继续动画
+     * @return      是否继续动画
      */
     private PlayState predicate(AnimationState<TyrfingEntity> event) {
         if (!this.entityData.get(ATTACK_COUNT).equals(-1L)) {
@@ -245,6 +250,22 @@ public class TyrfingEntity extends Monster implements GeoEntity {
             event.getController().setAnimation(RawAnimation.begin().thenLoop(TyrfingConfig.STANDBY_ANIMATION));
         }
         return PlayState.CONTINUE;
+    }
+
+    /**
+     * 必须有这个静态方法创建属性
+     * @return 实体属性
+     */
+    public static AttributeSupplier.Builder createAttributes() {
+        return Mob.createMobAttributes()
+                // 设置初始血量上线
+                .add(Attributes.MAX_HEALTH, TyrfingConfig.DEFAULT_MAX_HEALTH)
+                // 设置初始移动速度
+                .add(Attributes.MOVEMENT_SPEED, TyrfingConfig.DEFAULT_MOVEMENT_SPEED)
+                // 设置初始伤害
+                .add(Attributes.ATTACK_DAMAGE, TyrfingConfig.DEFAULT_ATTACK_DAMAGE)
+                // 设置初始追踪范围
+                .add(Attributes.FOLLOW_RANGE, TyrfingConfig.DEFAULT_FOLLOW_RANGE);
     }
 
     /**

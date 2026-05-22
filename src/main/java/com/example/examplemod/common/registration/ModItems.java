@@ -1,10 +1,14 @@
 package com.example.examplemod.common.registration;
 
 import com.example.examplemod.ExampleMod;
+import com.example.examplemod.common.constant.ItemConstant;
+import com.example.examplemod.entity.dullahan.DullahanConfig;
 import com.example.examplemod.entity.tyrfing.TyrfingConfig;
 import com.example.examplemod.item.spawnegg.ModSpawnEggItem;
 import com.example.examplemod.item.spawnegg.SpawnEggHelper;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.SwordItem;
+import net.minecraft.world.item.Tiers;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -24,6 +28,23 @@ public class ModItems {
             TyrfingConfig.EGG_PRIMARY,
             TyrfingConfig.EGG_SECONDARY
     );
+
+    // tyrfing的生成蛋
+    public static final RegistryObject<ModSpawnEggItem> DULLAHAN_SPAWN_EGG = SpawnEggHelper.registerEgg(
+            DullahanConfig.DULLAHAN_ID,
+            ModEntities.DULLAHAN,
+            DullahanConfig.EGG_PRIMARY,
+            DullahanConfig.EGG_SECONDARY
+    );
+
+    // 电棍
+    public static final RegistryObject<Item> SIMPLE_SWORD = ITEMS.register(ItemConstant.STUN_BATON,
+            () -> new SwordItem(
+                    Tiers.IRON,                 // 直接白嫖原版的铁制等级（决定了耐久是250，能修补等）
+                    3,                          // 额外攻击力（铁剑基础攻击力是 3，加起来总伤害是 6）
+                    -2.4f,                      // 攻速修正（固定填 -2.4f，这样最终攻速就是标准的 1.6）
+                    new Item.Properties()       // 物品基础属性
+            ));
 
     /**
      * 把这个注册器挂载到模组总线上

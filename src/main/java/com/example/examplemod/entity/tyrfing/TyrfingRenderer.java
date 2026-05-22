@@ -13,6 +13,7 @@ public class TyrfingRenderer extends GeoEntityRenderer<TyrfingEntity> {
      */
     public TyrfingRenderer(EntityRendererProvider.Context renderManager) {
         super(renderManager, new TyrfingModel());
-        this.shadowRadius = 0.5f; // 脚底下的阴影大小
+        // 脚底下的阴影大小
+        this.shadowRadius = 0.5f;
     }
 }
