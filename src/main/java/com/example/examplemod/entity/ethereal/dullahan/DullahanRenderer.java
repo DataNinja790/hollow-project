@@ -1,4 +1,4 @@
-package com.example.examplemod.entity.dullahan;
+package com.example.examplemod.entity.ethereal.dullahan;
 
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;

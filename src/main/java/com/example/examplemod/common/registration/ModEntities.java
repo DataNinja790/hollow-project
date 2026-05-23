@@ -1,10 +1,10 @@
 package com.example.examplemod.common.registration;
 
 import com.example.examplemod.ExampleMod;
-import com.example.examplemod.entity.dullahan.DullahanConfig;
-import com.example.examplemod.entity.dullahan.DullahanEntity;
-import com.example.examplemod.entity.tyrfing.TyrfingConfig;
-import com.example.examplemod.entity.tyrfing.TyrfingEntity;
+import com.example.examplemod.entity.ethereal.dullahan.DullahanConfig;
+import com.example.examplemod.entity.ethereal.dullahan.DullahanEntity;
+import com.example.examplemod.entity.ethereal.tyrfing.TyrfingConfig;
+import com.example.examplemod.entity.ethereal.tyrfing.TyrfingEntity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraftforge.eventbus.api.IEventBus;

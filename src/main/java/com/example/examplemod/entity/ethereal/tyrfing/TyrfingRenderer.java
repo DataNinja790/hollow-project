@@ -1,4 +1,4 @@
-package com.example.examplemod.entity.tyrfing;
+package com.example.examplemod.entity.ethereal.tyrfing;
 
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;

@@ -1,4 +1,4 @@
-package com.example.examplemod.entity.tyrfing;
+package com.example.examplemod.entity.ethereal.tyrfing;
 
 import com.example.examplemod.common.utils.ResourceUtils;
 

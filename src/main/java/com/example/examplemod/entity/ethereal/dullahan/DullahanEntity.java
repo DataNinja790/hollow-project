@@ -1,10 +1,13 @@
-package com.example.examplemod.entity.dullahan;
+package com.example.examplemod.entity.ethereal.dullahan;
 
-import com.example.examplemod.entity.tyrfing.TyrfingConfig;
-import com.example.examplemod.entity.tyrfing.TyrfingEntity;
+import com.example.examplemod.entity.ethereal.BaseEtherealEntity;
+import com.example.examplemod.entity.ethereal.tyrfing.TyrfingConfig;
+import com.example.examplemod.entity.ethereal.tyrfing.TyrfingEntity;
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
@@ -15,6 +18,9 @@ import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.NotNull;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.core.animation.AnimatableManager;
@@ -24,7 +30,7 @@ import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
-public class DullahanEntity extends Monster implements GeoEntity {
+public class DullahanEntity extends BaseEtherealEntity implements GeoEntity {
     // 初始化动画缓存
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
@@ -51,7 +57,7 @@ public class DullahanEntity extends Monster implements GeoEntity {
                 TyrfingConfig.TARGET_SCAN_INTERVAL,
                 false,
                 false,
-                (entity) -> entity instanceof Mob && !(entity instanceof TyrfingEntity))
+                (entity) -> entity instanceof Mob && !(entity instanceof BaseEtherealEntity))
         );
 
         // 近战攻击，当靠近目标时，执行近战攻击（挥动手臂并造成伤害）
@@ -93,6 +99,21 @@ public class DullahanEntity extends Monster implements GeoEntity {
 
         // 其他 AI（如游荡、看玩家）
         this.goalSelector.addGoal(2, new WaterAvoidingRandomStrollGoal(this, 1.0D));
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+    }
+
+    @Override
+    public float getWalkTargetValue(@NotNull BlockPos pPos, @NotNull LevelReader pLevel) {
+        return super.getWalkTargetValue(pPos, pLevel);
+    }
+
+    @Override
+    public void move(@NotNull MoverType pType, @NotNull Vec3 pPos) {
+        super.move(pType, pPos);
     }
 
     @Override

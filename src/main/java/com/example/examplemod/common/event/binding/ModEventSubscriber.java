@@ -2,9 +2,9 @@ package com.example.examplemod.common.event.binding;
 
 import com.example.examplemod.ExampleMod;
 import com.example.examplemod.common.registration.ModEntities;
-import com.example.examplemod.entity.dullahan.DullahanEntity;
+import com.example.examplemod.entity.ethereal.dullahan.DullahanEntity;
 import com.example.examplemod.common.registration.ModItems;
-import com.example.examplemod.entity.tyrfing.TyrfingEntity;
+import com.example.examplemod.entity.ethereal.tyrfing.TyrfingEntity;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;

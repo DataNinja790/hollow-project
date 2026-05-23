@@ -2,9 +2,8 @@ package com.example.examplemod.client.event.binding;
 
 import com.example.examplemod.ExampleMod;
 import com.example.examplemod.common.registration.ModEntities;
-import com.example.examplemod.entity.dullahan.DullahanEntity;
-import com.example.examplemod.entity.dullahan.DullahanRenderer;
-import com.example.examplemod.entity.tyrfing.TyrfingRenderer;
+import com.example.examplemod.entity.ethereal.dullahan.DullahanRenderer;
+import com.example.examplemod.entity.ethereal.tyrfing.TyrfingRenderer;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;

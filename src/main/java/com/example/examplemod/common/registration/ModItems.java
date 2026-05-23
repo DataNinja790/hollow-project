@@ -2,8 +2,8 @@ package com.example.examplemod.common.registration;
 
 import com.example.examplemod.ExampleMod;
 import com.example.examplemod.common.constant.ItemConstant;
-import com.example.examplemod.entity.dullahan.DullahanConfig;
-import com.example.examplemod.entity.tyrfing.TyrfingConfig;
+import com.example.examplemod.entity.ethereal.dullahan.DullahanConfig;
+import com.example.examplemod.entity.ethereal.tyrfing.TyrfingConfig;
 import com.example.examplemod.item.spawnegg.ModSpawnEggItem;
 import com.example.examplemod.item.spawnegg.SpawnEggHelper;
 import net.minecraft.world.item.Item;

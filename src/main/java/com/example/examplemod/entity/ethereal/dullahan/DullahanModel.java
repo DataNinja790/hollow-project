@@ -1,4 +1,4 @@
-package com.example.examplemod.entity.dullahan;
+package com.example.examplemod.entity.ethereal.dullahan;
 
 import com.example.examplemod.ExampleMod;
 import net.minecraft.resources.ResourceLocation;
