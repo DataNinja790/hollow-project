@@ -29,4 +29,12 @@ public class ResourceUtils {
     public static String getEntityGeoPath(String entityId) {
         return ResourceConstant.ENTITY_GEO_PATH + entityId + ResourceConstant.ENTITY_GEO_SUFFIX;
     }
+
+    /**
+     * 生成一份空的动画文件路径
+     * @return          实体动画文件路径
+     */
+    public static String getEntityAnimationPath() {
+        return getEntityAnimationPath("empty");
+    }
 }

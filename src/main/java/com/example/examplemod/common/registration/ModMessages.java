@@ -1,7 +1,7 @@
 package com.example.examplemod.common.registration;
 
 import com.example.examplemod.ExampleMod;
-import com.example.examplemod.common.data.syncpacket.HollowAttributeSyncPacket;
+import com.example.examplemod.common.data.syncpacket.AgentAttributeSyncPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.network.NetworkDirection;
@@ -15,16 +15,16 @@ public class ModMessages {
             .networkProtocolVersion(() -> "1.0")
             .clientAcceptedVersions(s -> true)
             .serverAcceptedVersions(s -> true)
-            .simpleChannel();;
+            .simpleChannel();
     private static int packetId = 0; // 包的唯一 ID
 
     // 注册数据包
     public static void register() {
-        // 添加HollowAttributeSyncPacket数据包
-        INSTANCE.messageBuilder(HollowAttributeSyncPacket.class, packetId++, NetworkDirection.PLAY_TO_CLIENT)
-                .decoder(HollowAttributeSyncPacket::new)                    // 怎么拆包
-                .encoder(HollowAttributeSyncPacket::toBytes)                // 怎么打包
-                .consumerMainThread(HollowAttributeSyncPacket::handle)      // 收到后交给谁处理
+        // 添加AgentAttributeSyncPacker数据包
+        INSTANCE.messageBuilder(AgentAttributeSyncPacket.class, packetId++, NetworkDirection.PLAY_TO_CLIENT)
+                .decoder(AgentAttributeSyncPacket::decode)                      // 怎么拆包
+                .encoder(AgentAttributeSyncPacket::encode)                      // 怎么打包
+                .consumerMainThread(AgentAttributeSyncPacket::handle)           // 收到后交给谁处理
                 .add();
     }
 

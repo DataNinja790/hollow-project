@@ -556,7 +556,7 @@
  - 43.1.40 [1.19.x] Fix PlayerInteractEvent.EntityInteractSpecific not cancelling on a server (#9079)
  - 43.1.39 Fix canceling phantom spawns preventing any further attempts that tick. (#9041)
  - 43.1.38 Rename fluid type milk translation keys (#9077)
- - 43.1.37 Fix minecart speed with water (#9076)
+ - 43.1.37 Fix minecart speedModifier with water (#9076)
  - 43.1.36 Add a cancellable event that gets fired when a Totem of Undying is used (#9069)
  - 43.1.35 Fix performance issue and logging when resource caching is enabled (#9029)
  - 43.1.34 Fix NPE when feeding wolves and cats (#9074)

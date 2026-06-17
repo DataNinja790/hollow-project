@@ -1,12 +1,17 @@
 package com.example.examplemod.client.event.handler;
 
 import com.example.examplemod.ExampleMod;
+import com.example.examplemod.client.data.ClientState;
 import com.example.examplemod.client.renderer.CustomRenderTypes;
-import com.example.examplemod.common.data.dto.HollowAttributeDTO;
+import com.example.examplemod.common.data.AgentAttributeData;
+import com.example.examplemod.common.data.HollowAttributeData;
+import com.example.examplemod.common.data.capability.AgentAttributeCapability;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RenderLevelStageEvent;
@@ -16,24 +21,39 @@ import org.joml.Matrix4f;
 
 @Mod.EventBusSubscriber(modid = ExampleMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public class ClientForgeEvents {
-    public static HollowAttributeDTO hollowAttributeDTO = null;
-
     @SubscribeEvent
     public static void onRenderLevel(RenderLevelStageEvent event) {
         if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES) return;
-
         Minecraft mc = Minecraft.getInstance();
-        if (mc.level == null || hollowAttributeDTO == null) return;
+        if (mc.level == null) return;
+        // 获取当前玩家对象
+        LocalPlayer player = mc.player;
+        if (player == null) return;
+        // 获取当前玩家的距离最近空洞的数据，并渲染出来
+        player.getCapability(AgentAttributeCapability.AGENT_ATTRIBUTE_CAPABILITY).ifPresent(agentAttributeData -> {
+            HollowAttributeData nearestHollow = agentAttributeData.getNearestHollow();
+            // 判断是否存在距离玩家最近的空洞数据
+            if (nearestHollow == null) return;
+            // 画空洞特效
+            drawHollowOverlay(event, nearestHollow.getCenterPos(), nearestHollow.getRadius());
+        });
+    }
 
-        // 1. 基础配置
-        BlockPos center = hollowAttributeDTO.getCenterPos();
+    /**
+     * 渲染空洞特效
+     * @param event
+     * @param center
+     * @param radius
+     */
+    private static void drawHollowOverlay(RenderLevelStageEvent event, BlockPos center, double radius) {
+        if (event == null || center == null || radius <= 0) return;
         float targetWorldX = center.getX();
         float targetWorldY = center.getY();
         float targetWorldZ = center.getZ();
-        double radius = hollowAttributeDTO.getRadius();
         float maxAlpha = 0.85f; // 球体原本的最大透明度
 
         // 2. 获取位置与基础距离
+        Minecraft mc = Minecraft.getInstance();
         Vec3 cameraPos = mc.gameRenderer.getMainCamera().getPosition();
         Vec3 targetPos = new Vec3(targetWorldX, targetWorldY, targetWorldZ);
         double distanceToTarget = cameraPos.distanceTo(targetPos);
@@ -130,6 +150,18 @@ public class ClientForgeEvents {
         poseStack.popPose();
     }
 
+    /**
+     * 辅助渲染空洞特效
+     * @param builder
+     * @param matrix
+     * @param x
+     * @param y
+     * @param z
+     * @param r
+     * @param g
+     * @param b
+     * @param a
+     */
     private static void writeVertex(VertexConsumer builder, Matrix4f matrix, double x, double y, double z, float r, float g, float b, float a) {
         builder.vertex(matrix, (float) x, (float) y, (float) z)
                 .color(r, g, b, a)

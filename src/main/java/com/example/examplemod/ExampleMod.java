@@ -1,15 +1,9 @@
 package com.example.examplemod;
 
-import com.example.examplemod.common.constant.BiomeNameConstant;
-import com.example.examplemod.common.region.HollowRegion;
-import com.example.examplemod.common.registration.ModBiomes;
-import com.example.examplemod.common.registration.ModEntities;
-import com.example.examplemod.common.registration.ModItems;
-import com.example.examplemod.common.registration.ModMessages;
+import com.example.examplemod.common.registration.*;
 import com.mojang.logging.LogUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
@@ -35,7 +29,6 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import org.slf4j.Logger;
 import software.bernie.geckolib.GeckoLib;
-import terrablender.api.Regions;
 
 // The value here should match an entry in the META-INF/mods.toml file
 @Mod(ExampleMod.MOD_ID)
@@ -98,6 +91,10 @@ public class ExampleMod
         ModItems.register(modEventBus);
         // 注册群系
         ModBiomes.register();
+        // 注册状态
+        ModEffects.register(modEventBus);
+        // 注册自定义标签页
+        ModCreativeTabs.register(modEventBus);
     }
 
     private void commonSetup(final FMLCommonSetupEvent event)

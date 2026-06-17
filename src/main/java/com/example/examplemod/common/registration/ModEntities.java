@@ -1,10 +1,14 @@
 package com.example.examplemod.common.registration;
 
 import com.example.examplemod.ExampleMod;
-import com.example.examplemod.entity.ethereal.dullahan.DullahanConfig;
-import com.example.examplemod.entity.ethereal.dullahan.DullahanEntity;
-import com.example.examplemod.entity.ethereal.tyrfing.TyrfingConfig;
-import com.example.examplemod.entity.ethereal.tyrfing.TyrfingEntity;
+import com.example.examplemod.entity.monster.ethereal.dullahan.DullahanConfig;
+import com.example.examplemod.entity.monster.ethereal.dullahan.DullahanEntity;
+import com.example.examplemod.entity.monster.ethereal.tyrfing.TyrfingConfig;
+import com.example.examplemod.entity.monster.ethereal.tyrfing.TyrfingEntity;
+import com.example.examplemod.entity.monster.humanoid.hollow_thug_assault.HollowThugAssaultConfig;
+import com.example.examplemod.entity.monster.humanoid.hollow_thug_assault.HollowThugAssaultEntity;
+import com.example.examplemod.entity.trap.ethercrystal.EtherCrystalConfig;
+import com.example.examplemod.entity.trap.ethercrystal.EtherCrystalTrap;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -40,6 +44,26 @@ public class ModEntities {
                             .sized(DullahanConfig.WIDTH, DullahanConfig.HEIGHT)
                             // 这里的字符串也是 ID，通常和上面保持一致
                             .build(DullahanConfig.DULLAHAN_ID)
+            );
+
+    // 注册hollow_thug_assault
+    public static final RegistryObject<EntityType<HollowThugAssaultEntity>> HOLLOW_THUG_ASSAULT =
+            ENTITY_TYPES.register(HollowThugAssaultConfig.ID,
+                    () -> EntityType.Builder
+                            .of(HollowThugAssaultEntity::new, MobCategory.MONSTER)
+                            // 设置大小：宽0.6，高1.8
+                            .sized(HollowThugAssaultConfig.WIDTH, HollowThugAssaultConfig.HEIGHT)
+                            // 这里的字符串也是 ID，通常和上面保持一致
+                            .build(HollowThugAssaultConfig.ID)
+            );
+
+    public static final RegistryObject<EntityType<EtherCrystalTrap>> ETHER_CRYSTAL =
+            ENTITY_TYPES.register(EtherCrystalConfig.ETHER_CRYSTAL_ID,
+                    () -> EntityType.Builder
+                            .<EtherCrystalTrap>of(EtherCrystalTrap::new, MobCategory.MONSTER)
+                            .sized(EtherCrystalConfig.WIDTH, EtherCrystalConfig.HEIGHT)
+                            // 这里的字符串也是 ID，通常和上面保持一致
+                            .build(EtherCrystalConfig.ETHER_CRYSTAL_ID)
             );
 
     /**

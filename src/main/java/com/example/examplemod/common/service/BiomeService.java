@@ -1,8 +1,8 @@
 package com.example.examplemod.common.service;
 
-import com.example.examplemod.common.data.dto.HollowAttributeDTO;
+import com.example.examplemod.common.data.HollowAttributeData;
 import net.minecraft.server.level.ServerLevel;
 
 public interface BiomeService {
-    HollowAttributeDTO generateRandomHollow(ServerLevel overworld, String hollowName, Integer radius);
+    HollowAttributeData generateRandomHollow(ServerLevel overworld, String hollowName, Integer radius);
 }
