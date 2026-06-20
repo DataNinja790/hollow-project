@@ -2,6 +2,8 @@ package com.example.examplemod.client.event.binding;
 
 import com.example.examplemod.ExampleMod;
 import com.example.examplemod.common.registration.ModEntities;
+import com.example.examplemod.entity.monster.ethereal.blastspider.BlastSpiderEntity;
+import com.example.examplemod.entity.monster.ethereal.blastspider.BlastSpiderRenderer;
 import com.example.examplemod.entity.monster.ethereal.dullahan.DullahanRenderer;
 import com.example.examplemod.entity.monster.ethereal.tyrfing.TyrfingRenderer;
 import com.example.examplemod.entity.monster.humanoid.hollow_thug_assault.HollowThugAssaultRenderer;
@@ -27,5 +29,6 @@ public class ClientModEvents {
         event.registerEntityRenderer(ModEntities.DULLAHAN.get(), DullahanRenderer::new);
         event.registerEntityRenderer(ModEntities.HOLLOW_THUG_ASSAULT.get(), HollowThugAssaultRenderer::new);
         event.registerEntityRenderer(ModEntities.ETHER_CRYSTAL.get(), EtherCrystalRenderer::new);
+        event.registerEntityRenderer(ModEntities.BLAST_SPIDER.get(), BlastSpiderRenderer::new);
     }
 }

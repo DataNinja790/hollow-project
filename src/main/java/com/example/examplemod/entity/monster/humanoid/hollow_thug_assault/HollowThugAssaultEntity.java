@@ -1,8 +1,8 @@
 package com.example.examplemod.entity.monster.humanoid.hollow_thug_assault;
 
 import com.example.examplemod.entity.monster.ethereal.BaseEtherealEntity;
-import com.example.examplemod.entity.monster.ethereal.dullahan.DullahanConfig;
-import com.example.examplemod.entity.monster.ethereal.tyrfing.TyrfingConfig;
+import com.example.examplemod.entity.monster.humanoid.hollow_thug_assault.goal.ThugAssaultBasicAttackGoal;
+import com.example.examplemod.entity.monster.humanoid.hollow_thug_assault.goal.ThugAssaultChaseGoal;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -11,8 +11,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
-import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
@@ -28,20 +28,27 @@ import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
-import static com.example.examplemod.entity.monster.ethereal.tyrfing.TyrfingConfig.RUN_ANIMATION_LENGTH;
-import static net.minecraft.server.MinecraftServer.MS_PER_TICK;
+import static com.example.examplemod.entity.monster.humanoid.hollow_thug_assault.HollowThugAssaultConfig.STANDBY_STATUS;
 
 public class HollowThugAssaultEntity extends Monster implements GeoEntity {
     // 初始化动画缓存
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
-    // 奔跑计数器，-1表示没有处于奔跑，大于等于0处于奔跑（一次奔跑持续1秒左右）
-    private static final EntityDataAccessor<Long> RUN_COUNT = SynchedEntityData.defineId(
-            HollowThugAssaultEntity.class,
-            EntityDataSerializers.LONG);
+    // 客户端实体状态
+    public static final EntityDataAccessor<Byte> CLIENT_STATUS =
+            SynchedEntityData.defineId(HollowThugAssaultEntity.class, EntityDataSerializers.BYTE);
 
+    // 服务端实体状态
+    private byte serverStatus;
+
+    /**
+     * 有参构造
+     * @param pEntityType 参数
+     * @param pLevel      参数
+     */
     public HollowThugAssaultEntity(EntityType<? extends Monster> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
+        serverStatus = STANDBY_STATUS;
     }
 
     /**
@@ -50,8 +57,7 @@ public class HollowThugAssaultEntity extends Monster implements GeoEntity {
     @Override
     protected void defineSynchedData() {
         super.defineSynchedData();
-        // 控制怪物是否跑步，-1时不是奔跑，大于-1时奔跑
-        this.entityData.define(RUN_COUNT, -1L);
+        entityData.define(CLIENT_STATUS, STANDBY_STATUS);
     }
 
     /**
@@ -60,90 +66,79 @@ public class HollowThugAssaultEntity extends Monster implements GeoEntity {
     @Override
     protected void registerGoals() {
         super.registerGoals();
-        // 核心攻击逻辑，让生物寻找并攻击距离最近的玩家
-        this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(
-                this,
-                Player.class,
-                false)
-        );
+        // 浮在水面上
+        goalSelector.addGoal(0, new FloatGoal(this));
 
-        // 攻击其它的生物
-        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(
+        // 锁定玩家为攻击目标
+        targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, false));
+
+        // 锁定其它的生物
+        targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(
                 this, LivingEntity.class,
-                TyrfingConfig.TARGET_SCAN_INTERVAL,
+                HollowThugAssaultConfig.TARGET_SCAN_INTERVAL,
                 false,
                 false,
                 (entity) -> entity instanceof Mob && !(entity instanceof BaseEtherealEntity))
         );
 
-        // 近战攻击，当靠近目标时，执行近战攻击（挥动手臂并造成伤害）
-        this.goalSelector.addGoal(2, new MeleeAttackGoal(
-                this,
-                TyrfingConfig.ATTACK_CHASE_MULTIPLIER,
-                false));
+        // 普通攻击
+        goalSelector.addGoal(3, new ThugAssaultBasicAttackGoal(this, HollowThugAssaultConfig.ATTACK_RADIUS));
+
+        // 追击
+        goalSelector.addGoal(4, new ThugAssaultChaseGoal(this, HollowThugAssaultConfig.ATTACK_CHASE_MULTIPLIER));
+
+        // 如果被攻击，将攻击者设定我攻击目标
+        targetSelector.addGoal(5, new HurtByTargetGoal(this));
 
         // 随机走动，不攻击时，让它像普通生物一样到处逛逛
-        this.goalSelector.addGoal(3, new WaterAvoidingRandomStrollGoal(
-                this,
-                TyrfingConfig.STROLL_SPEED_MODIFIER)
-        );
+        goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, HollowThugAssaultConfig.STROLL_SPEED_MODIFIER));
 
         // 看向玩家，让它时不时转头看向附近的玩家（增加互动感）
-        this.goalSelector.addGoal(4, new LookAtPlayerGoal(
-                this,
-                Player.class,
-                TyrfingConfig.LOOK_DISTANCE)
-        );
-
-        // 被攻击后反击，如果它被其他生物打了，会转头去攻击那个生物
-        this.targetSelector.addGoal(2, new HurtByTargetGoal(this));
-
-        // 最高优先级：近战攻击 AI
-        this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.2D, false) {
-
-            @Override
-            protected double getAttackReachSqr(LivingEntity enemy) {
-                // 🎯 核心控制点：返回攻击距离的“平方值”
-                // 你想要 3 格的攻击距离，3 的平方就是 9.0
-                return 1.0;
-
-                // 更加严谨专业的工业级写法（考虑目标体型，防止打大体型Boss时手短）：
-                // double attackDistance = 3.0D + enemy.getBbWidth();
-                // return attackDistance * attackDistance;
-            }
-        });
-
-        // 其他 AI（如游荡、看玩家）
-        this.goalSelector.addGoal(2, new WaterAvoidingRandomStrollGoal(this, 1.0D));
+        goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, HollowThugAssaultConfig.LOOK_DISTANCE));
     }
 
+    /**
+     * 每一刻执行的方法
+     */
     @Override
     public void tick() {
-        // 调用父类方法，保证 AI 和物理引擎正常工作
-        super.tick();
-        Long runCount = this.entityData.get(RUN_COUNT);
-        // 触发奔跑
-        if (runCount.equals(-1L) && this.getTarget() != null) {
-            this.entityData.set(RUN_COUNT, 0L);
+        if (this.level().isClientSide) {
+            clientTick();
         }
-        // 奔跑结束（持续1秒）
-        else if (runCount.equals(RUN_ANIMATION_LENGTH / MS_PER_TICK)) {
-            this.entityData.set(RUN_COUNT, -1L);
-        }
-        // 奔跑中，计数加1
-        else if (!runCount.equals(-1L)) {
-            this.entityData.set(RUN_COUNT, ++runCount);
+        else {
+            serverTick();
         }
     }
 
+    /**
+     * 客户端的tick方法
+     */
+    public void clientTick() {
+        super.tick();
+    }
+
+    /**
+     * 服务器端的tick方法
+     */
+    public void serverTick() {
+        super.tick();
+        if (serverStatus != entityData.get(CLIENT_STATUS)) {
+            entityData.set(CLIENT_STATUS, serverStatus);
+        }
+    }
+
+    /**
+     * 动画控制器的注册
+     * @param controllerRegistrar 注册器
+     */
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllerRegistrar) {
         // 基础控制器
         controllerRegistrar.add(new AnimationController<>(
                 this,
-                HollowThugAssaultConfig.BASE_CONTROLLER_NAME,
+                HollowThugAssaultConfig.ANIMATION_CONTROLLER_NAME,
                 5,
-                this::basePredicate));
+                this::predicate));
     }
 
     /**
@@ -151,23 +146,30 @@ public class HollowThugAssaultEntity extends Monster implements GeoEntity {
      * @param event 当前实体的信息
      * @return      是否继续动画
      */
-    private PlayState basePredicate(AnimationState<HollowThugAssaultEntity> event) {
-        if (event.isMoving()) {
-            Long runCount = this.entityData.get(RUN_COUNT);
-            if (!runCount.equals(-1L)) {
-                // 奔跑状态
-                event.getController().setAnimation(RawAnimation.begin().thenLoop(HollowThugAssaultConfig.RUN_ANIMATION));
-            }
-            else {
-                // 闲逛状态
-                //event.getController().setAnimation(RawAnimation.begin().thenLoop(HollowThugAssaultConfig.WANDE_ANIMATION));
-            }
+    private PlayState predicate(AnimationState<HollowThugAssaultEntity> event) {
+        byte start = entityData.get(CLIENT_STATUS);
+        if (start == HollowThugAssaultConfig.BASIC_ATTACK_STATUS) {
+            event.getController().setAnimation(RawAnimation.begin().thenLoop(HollowThugAssaultConfig.BASIC_ATTACK_ANIMATION));
+        }
+        else if (start == HollowThugAssaultConfig.CHASE_STATUS) {
+            event.getController().setAnimation(RawAnimation.begin().thenLoop(HollowThugAssaultConfig.CHASE_ANIMATION));
+        }
+        else if (event.isMoving()) {
+            event.getController().setAnimation(RawAnimation.begin().thenLoop(HollowThugAssaultConfig.WALK_ANIMATION));
         }
         else {
-            // 待机状态
             event.getController().setAnimation(RawAnimation.begin().thenLoop(HollowThugAssaultConfig.STANDBY_ANIMATION));
         }
         return PlayState.CONTINUE;
+    }
+
+    /**
+     * 当前动画的缓存返回
+     * @return 动画缓存
+     */
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+        return cache;
     }
 
     /**
@@ -177,17 +179,51 @@ public class HollowThugAssaultEntity extends Monster implements GeoEntity {
     public static AttributeSupplier.Builder createAttributes() {
         return Mob.createMobAttributes()
                 // 设置初始血量上线
-                .add(Attributes.MAX_HEALTH, HollowThugAssaultConfig.DEFAULT_MAX_HEALTH)
+                .add(Attributes.MAX_HEALTH, HollowThugAssaultConfig.MAX_HEALTH)
                 // 设置初始移动速度
-                .add(Attributes.MOVEMENT_SPEED, HollowThugAssaultConfig.DEFAULT_MOVEMENT_SPEED)
+                .add(Attributes.MOVEMENT_SPEED, HollowThugAssaultConfig.MOVEMENT_SPEED)
                 // 设置初始伤害
-                .add(Attributes.ATTACK_DAMAGE, HollowThugAssaultConfig.DEFAULT_ATTACK_DAMAGE)
+                .add(Attributes.ATTACK_DAMAGE, HollowThugAssaultConfig.ATTACK_DAMAGE)
                 // 设置初始追踪范围
-                .add(Attributes.FOLLOW_RANGE, HollowThugAssaultConfig.DEFAULT_FOLLOW_RANGE);
+                .add(Attributes.FOLLOW_RANGE, HollowThugAssaultConfig.FOLLOW_RANGE)
+                // 设置击退抗性
+                .add(Attributes.KNOCKBACK_RESISTANCE, HollowThugAssaultConfig.KNOCKBACK_RESISTANCE);
     }
 
-    @Override
-    public AnimatableInstanceCache getAnimatableInstanceCache() {
-        return cache;
+    /**
+     * 对当前攻击目标造成
+     * @param hurt      伤害
+     * @param repel     击退多少（单位：格）
+     * @param scope     出害范围（单位：格）
+     */
+    public void hitTarget(float hurt, double repel, double scope) {
+        // 获取当前锁定的目标
+        LivingEntity target = getTarget();
+        // 检查目标是否在范围内且目标存活
+        if (target != null && distanceToSqr(target) <= scope) {
+            // 执行伤害判定
+            target.hurt(damageSources().mobAttack(this), hurt);
+            // 击退效果
+            target.knockback(repel, this.getX() - target.getX(), this.getZ() - target.getZ());
+        }
+    }
+
+    /**
+     * 对当前攻击目标造成（伤害是默认值）
+     * @param repel   击退多少（单位：格）
+     * @param scope   出害范围（单位：格）
+     */
+    public void hitTarget(double repel, double scope) {
+        System.out.println("伤害：" + getAttributeValue(Attributes.ATTACK_DAMAGE));
+        hitTarget((float) getAttributeValue(Attributes.ATTACK_DAMAGE), repel, scope);
+    }
+
+    public byte getServerStatus() {
+        return serverStatus;
+    }
+
+    public void setServerStatus(byte serverStatus) {
+        System.out.println("暴徒修改了状态，从 " + this.serverStatus + " 转变到 " + serverStatus);
+        this.serverStatus = serverStatus;
     }
 }

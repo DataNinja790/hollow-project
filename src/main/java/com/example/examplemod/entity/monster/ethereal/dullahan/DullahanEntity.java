@@ -168,16 +168,16 @@ public class DullahanEntity extends BaseEtherealEntity implements GeoEntity {
 
     /**
      * 动画控制器
-     * @param controllerRegistrar
+     * @param controllerRegistrar 参数
      */
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllerRegistrar) {
-        // 基础控制器
+        // 动画控制器
         controllerRegistrar.add(new AnimationController<>(
                 this,
                 DullahanConfig.ANIMATION_CONTROLLER_NAME,
                 5,
-                this::basePredicate));
+                this::predicate));
     }
 
     /**
@@ -185,7 +185,7 @@ public class DullahanEntity extends BaseEtherealEntity implements GeoEntity {
      * @param event 当前实体的信息
      * @return      是否继续动画
      */
-    private PlayState basePredicate(AnimationState<DullahanEntity> event) {
+    private PlayState predicate(AnimationState<DullahanEntity> event) {
         byte start = entityData.get(CLIENT_STATUS);
         boolean isDash = entityData.get(CLIENT_IS_DASH);
         AnimationController<?> controller = event.getController();
@@ -226,15 +226,15 @@ public class DullahanEntity extends BaseEtherealEntity implements GeoEntity {
     public static AttributeSupplier.Builder createAttributes() {
         return Mob.createMobAttributes()
                 // 设置初始血量上线
-                .add(Attributes.MAX_HEALTH, DullahanConfig.DULLAHAN_MAX_HEALTH)
+                .add(Attributes.MAX_HEALTH, DullahanConfig.MAX_HEALTH)
                 // 设置初始移动速度
-                .add(Attributes.MOVEMENT_SPEED, DULLAHAN_MOVEMENT_SPEED)
+                .add(Attributes.MOVEMENT_SPEED, MOVEMENT_SPEED)
                 // 设置初始伤害
-                .add(Attributes.ATTACK_DAMAGE, DullahanConfig.DULLAHAN_ATTACK_DAMAGE)
+                .add(Attributes.ATTACK_DAMAGE, DullahanConfig.ATTACK_DAMAGE)
                 // 设置初始追踪范围
-                .add(Attributes.FOLLOW_RANGE, DullahanConfig.DULLAHAN_FOLLOW_RANGE)
+                .add(Attributes.FOLLOW_RANGE, DullahanConfig.FOLLOW_RANGE)
                 // 设置击退抗性
-                .add(Attributes.KNOCKBACK_RESISTANCE, DULLAHAN_KNOCKBACK_RESISTANCE);
+                .add(Attributes.KNOCKBACK_RESISTANCE, KNOCKBACK_RESISTANCE);
     }
 
     /**
@@ -258,6 +258,9 @@ public class DullahanEntity extends BaseEtherealEntity implements GeoEntity {
 
     /**
      * 对当前攻击目标造成
+     * @param hurt      伤害
+     * @param repel     击退多少（单位：格）
+     * @param scope     出害范围（单位：格）
      */
     public void hitTarget(float hurt, double repel, double scope) {
         // 获取当前锁定的目标
@@ -273,6 +276,8 @@ public class DullahanEntity extends BaseEtherealEntity implements GeoEntity {
 
     /**
      * 对当前攻击目标造成（伤害是默认值）
+     * @param repel   击退多少（单位：格）
+     * @param scope   出害范围（单位：格）
      */
     public void hitTarget(double repel, double scope) {
         System.out.println("伤害：" + getAttributeValue(Attributes.ATTACK_DAMAGE));
@@ -281,8 +286,8 @@ public class DullahanEntity extends BaseEtherealEntity implements GeoEntity {
 
     /**
      * 调试方法
-     * @param status
-     * @return
+     * @param status   状态
+     * @return         状态的名称
      */
     private String getStatusName(byte status) {
         return switch (status) {

@@ -7,15 +7,15 @@ public class DullahanConfig {
     public final static String DULLAHAN_ID = "dullahan";
 
     // 实体属性
-    public final static Double DULLAHAN_MAX_HEALTH = 400.0D;                // 初始血量
-    public final static float DULLAHAN_MOVEMENT_SPEED = 0.22F;              // 初始移动速度
-    public final static Double DULLAHAN_ATTACK_DAMAGE = 40.0D;              // 初始伤害
-    public final static Double DULLAHAN_FOLLOW_RANGE = 25.0D;               // 初始追踪范围
-    public static final double DULLAHAN_KNOCKBACK_RESISTANCE = 1D;          // 初始击退抗性（为100%，霸体）
+    public final static Double MAX_HEALTH = 400.0D;                // 初始血量
+    public final static float MOVEMENT_SPEED = 0.22F;              // 初始移动速度
+    public final static Double ATTACK_DAMAGE = 40.0D;              // 初始伤害
+    public final static Double FOLLOW_RANGE = 25.0D;               // 初始追踪范围
+    public static final double KNOCKBACK_RESISTANCE = 1D;          // 初始击退抗性（为100%，霸体）
     public static final float ATTACK_CHASE_MULTIPLIER = 4F;                 // 攻击状态下的ai移速倍率
     public static final Float LOOK_DISTANCE = 10.0F;                        // 注视距离（单位是格子）
     public static final Double STROLL_SPEED_MODIFIER = 1.0D;                // 怪物在闲逛状态下的ai速度倍率
-    public static final Integer TARGET_SCAN_INTERVAL = 10;                  // 扫描周围其它生物的时间间隔
+    public static final Integer TARGET_SCAN_INTERVAL = 10;                  // 扫描周围其它生物的时间间隔（单位刻）
 
     // mc中建模的高和宽
     public static final float WIDTH = 1.5f;
@@ -39,6 +39,12 @@ public class DullahanConfig {
     public static final String SHIELD_SWEEP_ATTACK_ANIMATION = "shield_sweep_attack";       // 举盾砸击攻击动画
     public static final String CHARGING_THRUST_ATTACK_ANIMATION = "charging_thrust_attack"; // 举剑冲刺攻击动画
 
+    // 动画时长（毫秒）
+    public static final int BASIC_ATTACK_ANIMATION_LENGTH = 1800;
+    public static final int SHIELD_BASH_ATTACK_LENGTH = 2667;
+    public static final int SHIELD_SWEEP_ATTACK_LENGTH = 3000;
+    public static final int CHARGING_THRUST_ATTACK_LENGTH = 6000;
+
     // 实体状态
     public static final byte STANDBY_STATUS = -1;                           // 待机状态（默认是这个状态，如果没有其它的goal在处理的话）
     public static final byte CHASE_STATUS = 0;                              // 追击状态
@@ -46,13 +52,6 @@ public class DullahanConfig {
     public static final byte SHIELD_BASH_ATTACK_STATUS = 2;                 // 举盾冲刺攻击状态
     public static final byte SHIELD_SWEEP_ATTACK_STATUS = 3;                // 举盾砸击攻击状态
     public static final byte CHARGING_THRUST_ATTACK_STATUS = 4;             // 举剑冲刺攻击状态
-
-    // 动画时长（毫秒）
-    public static final int BASIC_ATTACK_ANIMATION_LENGTH = 1800;
-    public static final int RUN_ANIMATION_LENGTH = 1100;
-    public static final int SHIELD_BASH_ATTACK_LENGTH = 2667;
-    public static final int SHIELD_SWEEP_ATTACK_LENGTH = 3000;
-    public static final int CHARGING_THRUST_ATTACK_LENGTH = 6000;
 
     // 攻击出伤害的是在哪一刻
     public static final int BASIC_ATTACK_DAMAGE_TICK = 18;          // 普通攻击

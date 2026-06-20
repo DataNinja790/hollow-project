@@ -2,6 +2,7 @@ package com.example.examplemod.common.event.binding;
 
 import com.example.examplemod.ExampleMod;
 import com.example.examplemod.common.registration.ModEntities;
+import com.example.examplemod.entity.monster.ethereal.blastspider.BlastSpiderEntity;
 import com.example.examplemod.entity.monster.ethereal.dullahan.DullahanEntity;
 import com.example.examplemod.entity.monster.ethereal.tyrfing.TyrfingEntity;
 import com.example.examplemod.entity.monster.humanoid.hollow_thug_assault.HollowThugAssaultEntity;
@@ -23,5 +24,6 @@ public class ModEventSubscriber {
         event.put(ModEntities.TYRFING.get(), TyrfingEntity.createAttributes().build());
         event.put(ModEntities.DULLAHAN.get(), DullahanEntity.createAttributes().build());
         event.put(ModEntities.HOLLOW_THUG_ASSAULT.get(), HollowThugAssaultEntity.createAttributes().build());
+        event.put(ModEntities.BLAST_SPIDER.get(), BlastSpiderEntity.createAttributes().build());
     }
 }

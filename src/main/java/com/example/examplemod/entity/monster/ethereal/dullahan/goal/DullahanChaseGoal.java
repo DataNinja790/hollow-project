@@ -57,14 +57,13 @@ public class DullahanChaseGoal extends Goal {
         double baseSpeed = this.dullahanEntity.getAttributeValue(Attributes.MOVEMENT_SPEED);
         // 只有当目标位置改变了足够多的距离时，才重算路径
         if (target.distanceToSqr(lastTargetPos) > 3.0D) {
-            this.dullahanEntity.getNavigation().moveTo(target, this.speedModifier * baseSpeed * 2);
+            this.dullahanEntity.getNavigation().moveTo(target, speedModifier * baseSpeed * 2);
             lastTargetPos = target.position();
         }
     }
 
     @Override
     public void stop() {
-        System.out.print("chase stopped");
         dullahanEntity.getNavigation().stop();
         dullahanEntity.setServerStatus(STANDBY_STATUS);
     }

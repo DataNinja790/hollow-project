@@ -1,6 +1,8 @@
 package com.example.examplemod.common.registration;
 
 import com.example.examplemod.ExampleMod;
+import com.example.examplemod.entity.monster.ethereal.blastspider.BlastSpiderConfig;
+import com.example.examplemod.entity.monster.ethereal.blastspider.BlastSpiderEntity;
 import com.example.examplemod.entity.monster.ethereal.dullahan.DullahanConfig;
 import com.example.examplemod.entity.monster.ethereal.dullahan.DullahanEntity;
 import com.example.examplemod.entity.monster.ethereal.tyrfing.TyrfingConfig;
@@ -57,6 +59,7 @@ public class ModEntities {
                             .build(HollowThugAssaultConfig.ID)
             );
 
+    // 注册杜拉罕攻击中的以太结晶
     public static final RegistryObject<EntityType<EtherCrystalTrap>> ETHER_CRYSTAL =
             ENTITY_TYPES.register(EtherCrystalConfig.ETHER_CRYSTAL_ID,
                     () -> EntityType.Builder
@@ -64,6 +67,16 @@ public class ModEntities {
                             .sized(EtherCrystalConfig.WIDTH, EtherCrystalConfig.HEIGHT)
                             // 这里的字符串也是 ID，通常和上面保持一致
                             .build(EtherCrystalConfig.ETHER_CRYSTAL_ID)
+            );
+
+    // 注册爆炸蜘蛛
+    public static final RegistryObject<EntityType<BlastSpiderEntity>> BLAST_SPIDER =
+            ENTITY_TYPES.register(BlastSpiderConfig.BLAST_SPIDER_ID,
+                    () -> EntityType.Builder
+                            .of(BlastSpiderEntity::new, MobCategory.MONSTER)
+                            .sized(BlastSpiderConfig.WIDTH, BlastSpiderConfig.HEIGHT)
+                            // 这里的字符串也是 ID，通常和上面保持一致
+                            .build(BlastSpiderConfig.BLAST_SPIDER_ID)
             );
 
     /**
