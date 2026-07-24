@@ -52,6 +52,15 @@ public class DullahanEntity extends BaseEtherealEntity implements GeoEntity {
     // 下一次使用的攻击方式
     private Byte nextAttackStyle;
 
+    // 动画缓存常量
+    private static final RawAnimation CHARGING_THRUST_ATTACK_ANIM = RawAnimation.begin().thenLoop(DullahanConfig.CHARGING_THRUST_ATTACK_ANIMATION);
+    private static final RawAnimation SHIELD_SWEEP_ATTACK_ANIM = RawAnimation.begin().thenLoop(DullahanConfig.SHIELD_SWEEP_ATTACK_ANIMATION);
+    private static final RawAnimation SHIELD_BASH_ATTACK_ANIM = RawAnimation.begin().thenLoop(DullahanConfig.SHIELD_BASH_ATTACK_ANIMATION);
+    private static final RawAnimation BASIC_ATTACK_ANIM = RawAnimation.begin().thenLoop(DullahanConfig.BASIC_ATTACK_ANIMATION);
+    private static final RawAnimation CHASE_ANIM = RawAnimation.begin().thenLoop(DullahanConfig.CHASE_ANIMATION);
+    private static final RawAnimation WANDER_ANIM = RawAnimation.begin().thenLoop(DullahanConfig.WANDER_ANIMATION);
+    private static final RawAnimation STANDBY_ANIM = RawAnimation.begin().thenLoop(DullahanConfig.STANDBY_ANIMATION);
+
     /**
      * 构造方法
      * @param pEntityType
@@ -91,14 +100,14 @@ public class DullahanEntity extends BaseEtherealEntity implements GeoEntity {
         goalSelector.addGoal(0, new FloatGoal(this));
 
         // 锁定玩家为攻击目标
-        targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, false));
+        targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, true));
 
         // 锁定其它的生物
         targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(
                 this, LivingEntity.class,
                 TARGET_SCAN_INTERVAL,
-                false,
-                false,
+                true,
+                true,
                 (entity) -> entity instanceof Mob && !(entity instanceof BaseEtherealEntity))
         );
 
@@ -158,12 +167,6 @@ public class DullahanEntity extends BaseEtherealEntity implements GeoEntity {
         if (serverIsDash != entityData.get(CLIENT_IS_DASH)) {
             entityData.set(CLIENT_IS_DASH, serverIsDash);
         }
-        System.out.print("状态是：" + getStatusName(serverStatus) + "  目标是：" + getTarget());
-        if (serverStatus == CHASE_STATUS) {
-            System.out.print("  攻击方式是：" + nextAttackStyle);
-        }
-        System.out.print("  是否暂停动画：" + serverIsDash);
-        System.out.println();
     }
 
     /**
@@ -196,25 +199,19 @@ public class DullahanEntity extends BaseEtherealEntity implements GeoEntity {
             controller.setAnimationSpeed(1.0D);
         }
         if (start == CHARGING_THRUST_ATTACK_STATUS) {
-            event.getController().setAnimation(RawAnimation.begin().thenLoop(DullahanConfig.CHARGING_THRUST_ATTACK_ANIMATION));
-        }
-        else if (start == SHIELD_SWEEP_ATTACK_STATUS) {
-            event.getController().setAnimation(RawAnimation.begin().thenLoop(DullahanConfig.SHIELD_SWEEP_ATTACK_ANIMATION));
-        }
-        else if (start == SHIELD_BASH_ATTACK_STATUS) {
-            event.getController().setAnimation(RawAnimation.begin().thenLoop(DullahanConfig.SHIELD_BASH_ATTACK_ANIMATION));
-        }
-        else if (start == BASIC_ATTACK_STATUS) {
-            event.getController().setAnimation(RawAnimation.begin().thenLoop(DullahanConfig.BASIC_ATTACK_ANIMATION));
-        }
-        else if (start == CHASE_STATUS) {
-            event.getController().setAnimation(RawAnimation.begin().thenLoop(DullahanConfig.CHASE_ANIMATION));
-        }
-        else if (event.isMoving()) {
-            event.getController().setAnimation(RawAnimation.begin().thenLoop(DullahanConfig.WANDER_ANIMATION));
-        }
-        else {
-            event.getController().setAnimation(RawAnimation.begin().thenLoop(DullahanConfig.STANDBY_ANIMATION));
+            controller.setAnimation(CHARGING_THRUST_ATTACK_ANIM);
+        } else if (start == SHIELD_SWEEP_ATTACK_STATUS) {
+            controller.setAnimation(SHIELD_SWEEP_ATTACK_ANIM);
+        } else if (start == SHIELD_BASH_ATTACK_STATUS) {
+            controller.setAnimation(SHIELD_BASH_ATTACK_ANIM);
+        } else if (start == BASIC_ATTACK_STATUS) {
+            controller.setAnimation(BASIC_ATTACK_ANIM);
+        } else if (start == CHASE_STATUS) {
+            controller.setAnimation(CHASE_ANIM);
+        } else if (event.isMoving()) {
+            controller.setAnimation(WANDER_ANIM);
+        } else {
+            controller.setAnimation(STANDBY_ANIM);
         }
         return PlayState.CONTINUE;
     }
@@ -280,7 +277,6 @@ public class DullahanEntity extends BaseEtherealEntity implements GeoEntity {
      * @param scope   出害范围（单位：格）
      */
     public void hitTarget(double repel, double scope) {
-        System.out.println("伤害：" + getAttributeValue(Attributes.ATTACK_DAMAGE));
         hitTarget((float) getAttributeValue(Attributes.ATTACK_DAMAGE), repel, scope);
     }
 
@@ -305,21 +301,6 @@ public class DullahanEntity extends BaseEtherealEntity implements GeoEntity {
     }
 
     public void setServerStatus(byte serverStatus) {
-        // 获取当前线程的完整堆栈
-        StackTraceElement[] stackTrace = Thread.currentThread().getStackTrace();
-
-        // stackTrace[0] 是 getStackTrace 方法本身
-        // stackTrace[1] 是 checkCaller 方法本身
-        // stackTrace[2] 就是调用 checkCaller 的那个方法
-        if (stackTrace.length > 2) {
-            StackTraceElement caller = stackTrace[2];
-            System.out.println(">>> 被调用！调用者类: " + caller.getClassName());
-            System.out.println(">>> 被调用！调用者方法: " + caller.getMethodName());
-            System.out.println(">>> 被调用！所在行号: " + caller.getLineNumber());
-            System.out.println("状态修改了，从 " + getStatusName(this.serverStatus) + " 变化成 " + getStatusName(serverStatus));
-            System.out.println("所在tick：" + tickCount);
-            System.out.println();
-        }
         this.serverStatus = serverStatus;
     }
 

@@ -18,7 +18,7 @@ public class DullahanShieldBashAttackGoal extends Goal {
     private int tickCount;
 
     public DullahanShieldBashAttackGoal(DullahanEntity dullahanEntity) {
-        setFlags(EnumSet.of(Flag.MOVE));
+        setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
         this.dullahanEntity = dullahanEntity;
         tickCount = -1;
     }
@@ -46,6 +46,9 @@ public class DullahanShieldBashAttackGoal extends Goal {
 
     @Override
     public void tick() {
+        if (dullahanEntity.getTarget() != null) {
+            dullahanEntity.getLookControl().setLookAt(dullahanEntity.getTarget(), 30.0F, 30.0F);
+        }
         // 进入冲刺
         if (!dullahanEntity.isServerIsDash() && tickCount == SHIELD_BASH_ATTACK_DASH_TICK / 2) {
             // 设置为处于冲刺

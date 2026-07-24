@@ -21,13 +21,12 @@ public class ThugAssaultBasicAttackGoal extends Goal {
         this.attackRadius = attackRadius;
         tickCount = -1;
         // 占用移动，防止其它的行为导致移动
-        this.setFlags(EnumSet.of(Flag.MOVE));
+        this.setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
     }
 
     @Override
     public boolean canUse() {
         LivingEntity target = hollowThugAssaultEntity.getTarget();
-        System.out.println(target != null && hollowThugAssaultEntity.distanceToSqr(target) <= attackRadius);
         return target != null
                 && target.isAlive()
                 && hollowThugAssaultEntity.distanceToSqr(target) <= attackRadius;
@@ -46,6 +45,9 @@ public class ThugAssaultBasicAttackGoal extends Goal {
 
     @Override
     public void tick() {
+        if (hollowThugAssaultEntity.getTarget() != null) {
+            hollowThugAssaultEntity.getLookControl().setLookAt(hollowThugAssaultEntity.getTarget(), 30.0F, 30.0F);
+        }
         if (tickCount == HollowThugAssaultConfig.BASIC_ATTACK_DAMAGE_TICK) {
             hollowThugAssaultEntity.hitTarget(1F, attackRadius);
         }

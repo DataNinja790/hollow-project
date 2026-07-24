@@ -5,7 +5,7 @@
 			"loop": true,
 			"animation_length": 2,
 			"bones": {
-				"Tryfing": {
+				"dullahan": {
 					"rotation": {
 						"vector": [0, 30, 0]
 					},
@@ -375,7 +375,7 @@
 			"loop": true,
 			"animation_length": 2,
 			"bones": {
-				"Tryfing": {
+				"dullahan": {
 					"rotation": {
 						"vector": [0, 30, 0]
 					},
@@ -857,7 +857,7 @@
 			"loop": true,
 			"animation_length": 1,
 			"bones": {
-				"Tryfing": {
+				"dullahan": {
 					"rotation": {
 						"vector": [0, 30, 0]
 					},
@@ -1366,7 +1366,7 @@
 		"charging_thrust_attack": {
 			"animation_length": 6,
 			"bones": {
-				"Tryfing": {
+				"dullahan": {
 					"rotation": {
 						"0.0": {
 							"vector": [0, 30, 0]
@@ -2297,7 +2297,7 @@
 		"shield_sweep_attack": {
 			"animation_length": 3,
 			"bones": {
-				"Tryfing": {
+				"dullahan": {
 					"rotation": {
 						"0.0": {
 							"vector": [0, 30, 0]
@@ -3284,7 +3284,7 @@
 		"shield_bash_attack": {
 			"animation_length": 2.6667,
 			"bones": {
-				"Tryfing": {
+				"dullahan": {
 					"rotation": {
 						"0.0": {
 							"vector": [0, 30, 0]
@@ -3997,7 +3997,7 @@
 		"basic_attack": {
 			"animation_length": 1.75,
 			"bones": {
-				"Tryfing": {
+				"dullahan": {
 					"rotation": {
 						"0.0": {
 							"vector": [0, 30, 0]

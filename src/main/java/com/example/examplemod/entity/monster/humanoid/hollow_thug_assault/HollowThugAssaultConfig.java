@@ -4,7 +4,7 @@ import com.example.examplemod.common.utils.ResourceUtils;
 
 public class HollowThugAssaultConfig {
     // 杜拉罕的注册名称
-    public final static String ID = "hollow_thug_assault";
+    public final static String HOLLOW_THUG_ASSAULT_ID = "hollow_thug_assault";
 
     // 实体属性
     public final static Double MAX_HEALTH = 40.0D;                      // 初始血量
@@ -20,22 +20,22 @@ public class HollowThugAssaultConfig {
 
     // 刷怪蛋的颜色配置
     public static final int EGG_PRIMARY = 0x000000;     // 底色
-    public static final int EGG_SECONDARY = 0x00ff00;   // 点缀色
+    public static final int EGG_SECONDARY = 0xFFFF00;   // 点缀色
 
     // mc中建模的高和宽
     public static final float WIDTH = 0.6f;
     public static final float HEIGHT = 1.5f;
 
     // 素材地址
-    public final static String GEO_PATH = ResourceUtils.getEntityGeoPath(ID);
-    public final static String ANIMATION_PATH = ResourceUtils.getEntityAnimationPath(ID);
-    public final static String TEXTURE_PATH = ResourceUtils.getEntityTexturePath(ID);
+    public final static String GEO_PATH = ResourceUtils.getEntityGeoPath(HOLLOW_THUG_ASSAULT_ID);
+    public final static String ANIMATION_PATH = ResourceUtils.getEntityAnimationPath(HOLLOW_THUG_ASSAULT_ID);
+    public final static String TEXTURE_PATH = ResourceUtils.getEntityTexturePath(HOLLOW_THUG_ASSAULT_ID);
 
     // 动画名称
-    public static final String CHASE_ANIMATION = "chase";                       // 追击动画
-    public static final String WALK_ANIMATION = "walk";                         // 闲逛行走动画
-    public static final String STANDBY_ANIMATION = "standby";                   // 待机动画
-    public static final String BASIC_ATTACK_ANIMATION = "basic_attack";                // 普通攻击动画
+    public static final String CHASE_ANIMATION = "run";                                 // 追击动画
+    public static final String WALK_ANIMATION = "walk";                                 // 闲逛行走动画
+    public static final String STANDBY_ANIMATION = "standby";                           // 待机动画
+    public static final String BASIC_ATTACK_ANIMATION = "attack";                       // 普通攻击动画
 
     // 动画时长
     public static final int BASIC_ATTACK_ANIMATION_LENGTH = 2000;
@@ -44,7 +44,7 @@ public class HollowThugAssaultConfig {
     public static final int BASIC_ATTACK_DAMAGE_TICK = 10;
 
     // 动画控制器名称
-    public static final String ANIMATION_CONTROLLER_NAME = ID + "_animation_controller";       // 基础动画控制（行走动画）
+    public static final String ANIMATION_CONTROLLER_NAME = HOLLOW_THUG_ASSAULT_ID + "_animation_controller";       // 基础动画控制（行走动画）
 
     // 实体状态
     public static final byte STANDBY_STATUS = -1;                   // 待机状态

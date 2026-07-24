@@ -25,7 +25,7 @@ public class BlastSpiderConfig {
 
     // 刷怪蛋的颜色配置
     public static final int EGG_PRIMARY = 0x000000;     // 底色
-    public static final int EGG_SECONDARY = 0x00ff00;   // 点缀色
+    public static final int EGG_SECONDARY = 0x00FFFF;   // 点缀色
 
     // 素材路径
     public final static String GEO_PATH = ResourceUtils.getEntityGeoPath(BLAST_SPIDER_ID);

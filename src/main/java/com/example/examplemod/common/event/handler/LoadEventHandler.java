@@ -3,8 +3,7 @@ package com.example.examplemod.common.event.handler;
 import com.example.examplemod.ExampleMod;
 import com.example.examplemod.common.data.HollowAttributeData;
 import com.example.examplemod.common.data.savedata.HollowManagerSaveData;
-import com.example.examplemod.common.service.BiomeService;
-import com.example.examplemod.common.service.impl.BiomeServiceImpl;
+import com.example.examplemod.common.utils.BiomeUtils;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.event.level.LevelEvent;
@@ -14,16 +13,13 @@ import net.minecraftforge.fml.common.Mod;
 import java.util.List;
 
 @Mod.EventBusSubscriber(modid = ExampleMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
-public class LoadEvent {
-    private static final BiomeService biomeService = new BiomeServiceImpl();
-
+public class LoadEventHandler {
     /**
      * 世界加载后立马执行的初始化
      * @param event 当前世界
      */
     @SubscribeEvent
     public static void onWorldLoad(LevelEvent.Load event) {
-        System.out.println("初始化世界");
         // 确保是服务器端，如果是客户端直接返回
         if (event.getLevel().isClientSide()) return;
         // 获取当前世界
@@ -36,7 +32,7 @@ public class LoadEvent {
                 hollowManagerSaveData.getHollowManagerData().getHollowAttributeDataList();
         // 如果当前世界没有空洞数据，则生成第一个空洞（0号空洞）
         if (hollowAttributeDataList.isEmpty()) {
-            biomeService.generateRandomHollow(
+            BiomeUtils.generateRandomHollow(
                     serverLevel,
                     "零号空洞",
                     500

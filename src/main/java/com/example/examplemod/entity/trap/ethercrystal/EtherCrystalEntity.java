@@ -20,13 +20,13 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 
 import java.util.List;
 
-public class EtherCrystalTrap extends Entity implements GeoEntity {
+public class EtherCrystalEntity extends Entity implements GeoEntity {
     // 当前动画缓存
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
     // 客户端当前以太结晶的序号
     public static final EntityDataAccessor<Byte> CLIENT_ORDER_NUMBER =
-            SynchedEntityData.defineId(EtherCrystalTrap.class, EntityDataSerializers.BYTE);
+            SynchedEntityData.defineId(EtherCrystalEntity.class, EntityDataSerializers.BYTE);
 
     // 服务端当前以太结晶的序号
     private final byte serverOrderNumber;
@@ -34,12 +34,12 @@ public class EtherCrystalTrap extends Entity implements GeoEntity {
     // 存活倒计时
     private int remainingLifeTick = 40;
 
-    public EtherCrystalTrap(EntityType<?> pEntityType, Level pLevel) {
+    public EtherCrystalEntity(EntityType<?> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
         serverOrderNumber = 0;
     }
 
-    public EtherCrystalTrap(EntityType<?> pEntityType, Level pLevel, byte serverOrderNumber) {
+    public EtherCrystalEntity(EntityType<?> pEntityType, Level pLevel, byte serverOrderNumber) {
         super(pEntityType, pLevel);
         this.serverOrderNumber = serverOrderNumber;
     }
@@ -64,7 +64,6 @@ public class EtherCrystalTrap extends Entity implements GeoEntity {
     }
 
     private void serverTick() {
-        System.out.println("EtherCrystalTrap::serverTick：" + serverOrderNumber);
         if (serverOrderNumber != entityData.get(CLIENT_ORDER_NUMBER)) {
             entityData.set(CLIENT_ORDER_NUMBER, serverOrderNumber);
         }

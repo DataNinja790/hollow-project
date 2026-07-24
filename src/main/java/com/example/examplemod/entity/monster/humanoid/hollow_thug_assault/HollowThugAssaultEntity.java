@@ -41,6 +41,12 @@ public class HollowThugAssaultEntity extends Monster implements GeoEntity {
     // 服务端实体状态
     private byte serverStatus;
 
+    // 动画缓存常量
+    private static final RawAnimation BASIC_ATTACK_ANIM = RawAnimation.begin().thenLoop(HollowThugAssaultConfig.BASIC_ATTACK_ANIMATION);
+    private static final RawAnimation CHASE_ANIM = RawAnimation.begin().thenLoop(HollowThugAssaultConfig.CHASE_ANIMATION);
+    private static final RawAnimation WALK_ANIM = RawAnimation.begin().thenLoop(HollowThugAssaultConfig.WALK_ANIMATION);
+    private static final RawAnimation STANDBY_ANIM = RawAnimation.begin().thenLoop(HollowThugAssaultConfig.STANDBY_ANIMATION);
+
     /**
      * 有参构造
      * @param pEntityType 参数
@@ -70,15 +76,16 @@ public class HollowThugAssaultEntity extends Monster implements GeoEntity {
         goalSelector.addGoal(0, new FloatGoal(this));
 
         // 锁定玩家为攻击目标
-        targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, false));
+        targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, true));
 
         // 锁定其它的生物
         targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(
                 this, LivingEntity.class,
                 HollowThugAssaultConfig.TARGET_SCAN_INTERVAL,
-                false,
-                false,
-                (entity) -> entity instanceof Mob && !(entity instanceof BaseEtherealEntity))
+                true,
+                true,
+                (entity) -> entity instanceof Mob
+                        && !(entity instanceof HollowThugAssaultEntity))
         );
 
         // 普通攻击
@@ -148,17 +155,15 @@ public class HollowThugAssaultEntity extends Monster implements GeoEntity {
      */
     private PlayState predicate(AnimationState<HollowThugAssaultEntity> event) {
         byte start = entityData.get(CLIENT_STATUS);
+        AnimationController<?> controller = event.getController();
         if (start == HollowThugAssaultConfig.BASIC_ATTACK_STATUS) {
-            event.getController().setAnimation(RawAnimation.begin().thenLoop(HollowThugAssaultConfig.BASIC_ATTACK_ANIMATION));
-        }
-        else if (start == HollowThugAssaultConfig.CHASE_STATUS) {
-            event.getController().setAnimation(RawAnimation.begin().thenLoop(HollowThugAssaultConfig.CHASE_ANIMATION));
-        }
-        else if (event.isMoving()) {
-            event.getController().setAnimation(RawAnimation.begin().thenLoop(HollowThugAssaultConfig.WALK_ANIMATION));
-        }
-        else {
-            event.getController().setAnimation(RawAnimation.begin().thenLoop(HollowThugAssaultConfig.STANDBY_ANIMATION));
+            controller.setAnimation(BASIC_ATTACK_ANIM);
+        } else if (start == HollowThugAssaultConfig.CHASE_STATUS) {
+            controller.setAnimation(CHASE_ANIM);
+        } else if (event.isMoving()) {
+            controller.setAnimation(WALK_ANIM);
+        } else {
+            controller.setAnimation(STANDBY_ANIM);
         }
         return PlayState.CONTINUE;
     }
@@ -214,7 +219,6 @@ public class HollowThugAssaultEntity extends Monster implements GeoEntity {
      * @param scope   出害范围（单位：格）
      */
     public void hitTarget(double repel, double scope) {
-        System.out.println("伤害：" + getAttributeValue(Attributes.ATTACK_DAMAGE));
         hitTarget((float) getAttributeValue(Attributes.ATTACK_DAMAGE), repel, scope);
     }
 
@@ -223,7 +227,6 @@ public class HollowThugAssaultEntity extends Monster implements GeoEntity {
     }
 
     public void setServerStatus(byte serverStatus) {
-        System.out.println("暴徒修改了状态，从 " + this.serverStatus + " 转变到 " + serverStatus);
         this.serverStatus = serverStatus;
     }
 }

@@ -1,11 +1,10 @@
 package com.example.examplemod.entity.trap.ethercrystal;
 
 import com.example.examplemod.ExampleMod;
-import com.example.examplemod.entity.monster.ethereal.dullahan.DullahanConfig;
 import net.minecraft.resources.ResourceLocation;
 import software.bernie.geckolib.model.GeoModel;
 
-public class EtherCrystalModel extends GeoModel<EtherCrystalTrap> {
+public class EtherCrystalModel extends GeoModel<EtherCrystalEntity> {
     private final ResourceLocation geo0Rl = new ResourceLocation(ExampleMod.MOD_ID, EtherCrystalConfig.GEO0_PATH);
     private final ResourceLocation geo1Rl = new ResourceLocation(ExampleMod.MOD_ID, EtherCrystalConfig.GEO1_PATH);
     private final ResourceLocation geo2Rl = new ResourceLocation(ExampleMod.MOD_ID, EtherCrystalConfig.GEO2_PATH);
@@ -19,9 +18,8 @@ public class EtherCrystalModel extends GeoModel<EtherCrystalTrap> {
     private final ResourceLocation animationRl = new ResourceLocation(ExampleMod.MOD_ID, EtherCrystalConfig.ANIMATION_PATH);
 
     @Override
-    public ResourceLocation getModelResource(EtherCrystalTrap etherCrystalTrap) {
-        byte orderNumber = etherCrystalTrap.getEntityData().get(EtherCrystalTrap.CLIENT_ORDER_NUMBER);
-        System.out.println(orderNumber);
+    public ResourceLocation getModelResource(EtherCrystalEntity etherCrystalEntity) {
+        byte orderNumber = etherCrystalEntity.getEntityData().get(EtherCrystalEntity.CLIENT_ORDER_NUMBER);
         if (orderNumber == 0) {
             return geo0Rl;
         }
@@ -35,8 +33,8 @@ public class EtherCrystalModel extends GeoModel<EtherCrystalTrap> {
     }
 
     @Override
-    public ResourceLocation getTextureResource(EtherCrystalTrap etherCrystalTrap) {
-        byte orderNumber = etherCrystalTrap.getEntityData().get(EtherCrystalTrap.CLIENT_ORDER_NUMBER);
+    public ResourceLocation getTextureResource(EtherCrystalEntity etherCrystalEntity) {
+        byte orderNumber = etherCrystalEntity.getEntityData().get(EtherCrystalEntity.CLIENT_ORDER_NUMBER);
         if (orderNumber == 0) {
             return texture0Rl;
         }
@@ -50,7 +48,7 @@ public class EtherCrystalModel extends GeoModel<EtherCrystalTrap> {
     }
 
     @Override
-    public ResourceLocation getAnimationResource(EtherCrystalTrap etherCrystalTrap) {
+    public ResourceLocation getAnimationResource(EtherCrystalEntity etherCrystalEntity) {
         return animationRl;
     }
 }

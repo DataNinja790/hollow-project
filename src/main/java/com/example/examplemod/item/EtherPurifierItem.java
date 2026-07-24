@@ -11,6 +11,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import com.example.examplemod.common.data.capability.AgentAttributeCapability;
+import org.jetbrains.annotations.NotNull;
 
 import static com.example.examplemod.common.data.capability.AgentAttributeCapability.AGENT_ATTRIBUTE_CAPABILITY;
 
@@ -21,7 +22,9 @@ public class EtherPurifierItem extends Item {
 
     // 当玩家右键点击时触发
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+    public @NotNull InteractionResultHolder<ItemStack> use(@NotNull Level level,
+                                                           Player player,
+                                                           @NotNull InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         AgentAttributeData agentAttributeData = player.getCapability(AGENT_ATTRIBUTE_CAPABILITY).resolve().get();
         // 检查玩家身上是否有以太腐蚀的进度条

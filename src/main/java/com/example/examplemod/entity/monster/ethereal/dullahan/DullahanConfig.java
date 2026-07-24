@@ -7,11 +7,11 @@ public class DullahanConfig {
     public final static String DULLAHAN_ID = "dullahan";
 
     // 实体属性
-    public final static Double MAX_HEALTH = 400.0D;                // 初始血量
-    public final static float MOVEMENT_SPEED = 0.22F;              // 初始移动速度
-    public final static Double ATTACK_DAMAGE = 40.0D;              // 初始伤害
-    public final static Double FOLLOW_RANGE = 25.0D;               // 初始追踪范围
-    public static final double KNOCKBACK_RESISTANCE = 1D;          // 初始击退抗性（为100%，霸体）
+    public final static Double MAX_HEALTH = 400.0D;                         // 初始血量
+    public final static float MOVEMENT_SPEED = 0.22F;                       // 初始移动速度
+    public final static Double ATTACK_DAMAGE = 40.0D;                       // 初始伤害
+    public final static Double FOLLOW_RANGE = 25.0D;                        // 初始追踪范围
+    public static final double KNOCKBACK_RESISTANCE = 1D;                   // 初始击退抗性（为100%，霸体）
     public static final float ATTACK_CHASE_MULTIPLIER = 4F;                 // 攻击状态下的ai移速倍率
     public static final Float LOOK_DISTANCE = 10.0F;                        // 注视距离（单位是格子）
     public static final Double STROLL_SPEED_MODIFIER = 1.0D;                // 怪物在闲逛状态下的ai速度倍率

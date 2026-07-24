@@ -488,7 +488,7 @@
 				}
 			}
 		},
-		"chase": {
+		"run": {
 			"loop": true,
 			"animation_length": 1,
 			"bones": {
@@ -699,7 +699,7 @@
 				}
 			}
 		},
-		"basic_attack": {
+		"attack": {
 			"animation_length": 2,
 			"bones": {
 				"Lleg": {

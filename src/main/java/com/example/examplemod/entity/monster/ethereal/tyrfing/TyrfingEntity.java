@@ -28,6 +28,7 @@ import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
+import static com.example.examplemod.entity.monster.ethereal.dullahan.DullahanConfig.KNOCKBACK_RESISTANCE;
 import static com.example.examplemod.entity.monster.ethereal.tyrfing.TyrfingConfig.ATTACK_1_ANIMATION_LENGTH;
 import static com.example.examplemod.entity.monster.ethereal.tyrfing.TyrfingConfig.RUN_ANIMATION_LENGTH;
 import static net.minecraft.server.MinecraftServer.MS_PER_TICK;
@@ -47,6 +48,12 @@ public class TyrfingEntity extends BaseEtherealEntity implements GeoEntity {
     // 攻击动画计数器，-1表示没有处于攻击动画播放中，大于等于0处于攻击动画播放中（一次攻击动画持续2.75秒左右）
     private static final EntityDataAccessor<Long> ATTACK_COUNT =
             SynchedEntityData.defineId(TyrfingEntity.class, EntityDataSerializers.LONG);
+
+    // 动画缓存常量
+    private static final RawAnimation ATTACK_1_ANIM = RawAnimation.begin().thenPlay(TyrfingConfig.ATTACK_1_ANIMATION);
+    private static final RawAnimation RUN_ANIM      = RawAnimation.begin().thenLoop(TyrfingConfig.RUN_ANIMATION);
+    private static final RawAnimation WALK_ANIM     = RawAnimation.begin().thenLoop(TyrfingConfig.WALK_ANIMATION);
+    private static final RawAnimation STANDBY_ANIM  = RawAnimation.begin().thenLoop(TyrfingConfig.STANDBY_ANIMATION);
 
     /**
      * 构造方法，直接调用父类构造方法
@@ -83,15 +90,15 @@ public class TyrfingEntity extends BaseEtherealEntity implements GeoEntity {
         this.targetSelector.addGoal(0, new NearestAttackableTargetGoal<>(
                 this,
                 Player.class,
-                false)
+                true)
         );
 
         // 攻击其它的生物
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(
                 this, LivingEntity.class,
                 TyrfingConfig.TARGET_SCAN_INTERVAL,
-                false,
-                false,
+                true,
+                true,
                 (entity) -> entity instanceof Mob && !(entity instanceof BaseEtherealEntity))
         );
 
@@ -206,6 +213,9 @@ public class TyrfingEntity extends BaseEtherealEntity implements GeoEntity {
         }
         // 攻击中，计数加1，并停止怪物移动
         else if (!attackCount.equals(-1L)) {
+            if (getTarget() != null) {
+                getLookControl().setLookAt(getTarget(), 30.0F, 30.0F);
+            }
             this.entityData.set(ATTACK_COUNT, ++attackCount);
             // 设置怪物没有移动
             this.setDeltaMovement(0, this.getDeltaMovement().y, 0);
@@ -250,23 +260,23 @@ public class TyrfingEntity extends BaseEtherealEntity implements GeoEntity {
     private PlayState predicate(AnimationState<TyrfingEntity> event) {
         if (!this.entityData.get(ATTACK_COUNT).equals(-1L)) {
             // 攻击状态
-            event.getController().setAnimation(RawAnimation.begin().thenPlay(TyrfingConfig.ATTACK_1_ANIMATION));
+            event.getController().setAnimation(ATTACK_1_ANIM);
         }
         else if (event.isMoving()) {
             // 移动状态
             Long runCount = this.entityData.get(RUN_COUNT);
             if (!runCount.equals(-1L)) {
                 // 奔跑状态
-                event.getController().setAnimation(RawAnimation.begin().thenLoop(TyrfingConfig.RUN_ANIMATION));
+                event.getController().setAnimation(RUN_ANIM);
             }
             else {
                 // 闲逛状态
-                event.getController().setAnimation(RawAnimation.begin().thenLoop(TyrfingConfig.WALK_ANIMATION));
+                event.getController().setAnimation(WALK_ANIM);
             }
         }
         else {
             // 待机状态
-            event.getController().setAnimation(RawAnimation.begin().thenLoop(TyrfingConfig.STANDBY_ANIMATION));
+            event.getController().setAnimation(STANDBY_ANIM);
         }
         return PlayState.CONTINUE;
     }
@@ -284,7 +294,9 @@ public class TyrfingEntity extends BaseEtherealEntity implements GeoEntity {
                 // 设置初始伤害
                 .add(Attributes.ATTACK_DAMAGE, TyrfingConfig.DEFAULT_ATTACK_DAMAGE)
                 // 设置初始追踪范围
-                .add(Attributes.FOLLOW_RANGE, TyrfingConfig.DEFAULT_FOLLOW_RANGE);
+                .add(Attributes.FOLLOW_RANGE, TyrfingConfig.DEFAULT_FOLLOW_RANGE)
+                // 设置击退抗性
+                .add(Attributes.KNOCKBACK_RESISTANCE, TyrfingConfig.KNOCKBACK_RESISTANCE);
     }
 
     /**

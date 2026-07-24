@@ -2,10 +2,9 @@ package com.example.examplemod.entity.monster.ethereal.dullahan.goal;
 
 import com.example.examplemod.common.registration.ModEntities;
 import com.example.examplemod.entity.monster.ethereal.dullahan.DullahanEntity;
-import com.example.examplemod.entity.trap.ethercrystal.EtherCrystalTrap;
+import com.example.examplemod.entity.trap.ethercrystal.EtherCrystalEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -25,13 +24,13 @@ public class DullahanShieldSweepAttackGoal extends Goal {
     // 攻击计数器
     private int tickCount;
     // 以太结晶列表
-    private final List<EtherCrystalTrap> etherCrystalTrapList;
+    private final List<EtherCrystalEntity> etherCrystalEntityList;
 
     public DullahanShieldSweepAttackGoal(DullahanEntity dullahanEntity) {
-        setFlags(EnumSet.of(Flag.MOVE));
+        setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
         this.dullahanEntity = dullahanEntity;
         tickCount = -1;
-        etherCrystalTrapList = new ArrayList<>(4);
+        etherCrystalEntityList = new ArrayList<>(4);
     }
 
     @Override
@@ -48,7 +47,7 @@ public class DullahanShieldSweepAttackGoal extends Goal {
     public void start() {
         // 初始化以太结晶
         for (int i = 0; i < 4; i++) {
-            etherCrystalTrapList.add(new EtherCrystalTrap(ModEntities.ETHER_CRYSTAL.get(), dullahanEntity.level(), (byte) i));
+            etherCrystalEntityList.add(new EtherCrystalEntity(ModEntities.ETHER_CRYSTAL.get(), dullahanEntity.level(), (byte) i));
         }
         // 设置状态为举盾砸击攻击状态
         dullahanEntity.setServerStatus(dullahanEntity.getNextAttackStyle());
@@ -65,6 +64,9 @@ public class DullahanShieldSweepAttackGoal extends Goal {
 
     @Override
     public void tick() {
+        if (dullahanEntity.getTarget() != null) {
+            dullahanEntity.getLookControl().setLookAt(dullahanEntity.getTarget(), 30.0F, 30.0F);
+        }
         if (tickCount == SHIELD_SWEEP_ATTACK_DAMAGE_TICK / 2) {
             // 造成伤害
             dullahanEntity.hitTarget(1D, 16D);
@@ -72,11 +74,11 @@ public class DullahanShieldSweepAttackGoal extends Goal {
         if (tickCount == 40 / 2) {
             Vec3 lookVec = dullahanEntity.getViewVector(1.0F);
             Vec3 eyePos = dullahanEntity.getEyePosition();
-            for (int i = 0; i < etherCrystalTrapList.size(); i++) {
+            for (int i = 0; i < etherCrystalEntityList.size(); i++) {
                 Vec3 spawnPos = eyePos.add(lookVec.scale(i + 2));
                 spawnPos = findGroundPos(dullahanEntity.level(), spawnPos);
-                etherCrystalTrapList.get(i).setPos(spawnPos.x, spawnPos.y, spawnPos.z);
-                dullahanEntity.level().addFreshEntity(etherCrystalTrapList.get(i));
+                etherCrystalEntityList.get(i).setPos(spawnPos.x, spawnPos.y, spawnPos.z);
+                dullahanEntity.level().addFreshEntity(etherCrystalEntityList.get(i));
             }
         }
         tickCount++;
@@ -85,7 +87,7 @@ public class DullahanShieldSweepAttackGoal extends Goal {
     @Override
     public void stop() {
         dullahanEntity.setServerStatus(STANDBY_STATUS);
-        etherCrystalTrapList.clear();
+        etherCrystalEntityList.clear();
         tickCount = -1;
     }
 

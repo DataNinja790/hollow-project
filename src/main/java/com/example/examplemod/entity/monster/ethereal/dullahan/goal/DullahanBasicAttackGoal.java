@@ -19,7 +19,7 @@ public class DullahanBasicAttackGoal extends Goal {
     public DullahanBasicAttackGoal(DullahanEntity dullahanEntity) {
         this.dullahanEntity = dullahanEntity;
         // 占用移动，防止其它的行为导致移动
-        this.setFlags(EnumSet.of(Flag.MOVE));
+        this.setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
         tickCount = -1;
     }
 
@@ -47,6 +47,9 @@ public class DullahanBasicAttackGoal extends Goal {
 
     @Override
     public void tick() {
+        if (dullahanEntity.getTarget() != null) {
+            dullahanEntity.getLookControl().setLookAt(dullahanEntity.getTarget(), 30.0F, 30.0F);
+        }
         if (tickCount == BASIC_ATTACK_DAMAGE_TICK / 2) {
             // 获取当前锁定的目标
             LivingEntity target = dullahanEntity.getTarget();

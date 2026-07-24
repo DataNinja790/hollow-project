@@ -11,6 +11,7 @@ public class AgentAttributeData implements Data {
     private Long etherCorruptionTickCount;              // 以太侵蚀tick计数器
     private Long removeEtherCorruptionTickCount;        // 清除以太侵蚀的tick计数器
     private HollowAttributeData nearestHollow;          // 距离玩家最近的空洞数据
+    private float armorEtherRes;                        // 盔甲带来的以太侵蚀抗性
 
     /**
      * 无参构造方法
@@ -23,6 +24,7 @@ public class AgentAttributeData implements Data {
         etherCorruptionTickCount = 1L;
         removeEtherCorruptionTickCount = 1L;
         nearestHollow = null;
+        armorEtherRes = 0f;
     }
 
     /**
@@ -51,6 +53,7 @@ public class AgentAttributeData implements Data {
         if (nearestHollow != null) {
             nearestHollow.saveNBT(tag);
         }
+        tag.putFloat("armorEtherRes", armorEtherRes);
     }
 
     /**
@@ -66,6 +69,7 @@ public class AgentAttributeData implements Data {
         removeEtherCorruptionTickCount = tag.getLong("removeEtherCorruptionTickCount");
         this.nearestHollow = new HollowAttributeData();
         this.nearestHollow.loadNBT(tag);
+        this.armorEtherRes = tag.getFloat("armorEtherRes");
     }
 
     /**
@@ -82,6 +86,7 @@ public class AgentAttributeData implements Data {
         if (nearestHollow != null) {
             nearestHollow.encode(buffer);
         }
+        buffer.writeFloat(armorEtherRes);
     }
 
     /**
@@ -97,6 +102,7 @@ public class AgentAttributeData implements Data {
         removeEtherCorruptionTickCount = buffer.readLong();
         nearestHollow = new HollowAttributeData();
         nearestHollow.decode(buffer);
+        armorEtherRes = buffer.readFloat();
     }
 
     @Override
@@ -108,7 +114,8 @@ public class AgentAttributeData implements Data {
                 ", hollowExplorationTickCount=" + hollowExplorationTickCount +
                 ", etherCorruptionTickCount=" + etherCorruptionTickCount +
                 ", removeEtherCorruptionTickCount=" + removeEtherCorruptionTickCount +
-                ", nearestHollo" + nearestHollow + '\'' +
+                ", nearestHollo=" + nearestHollow +
+                ", armorEtherRes=" + armorEtherRes +
                 '}';
     }
 
@@ -154,6 +161,14 @@ public class AgentAttributeData implements Data {
 
     public void setRemoveEtherCorruptionTickCount(Long removeEtherCorruptionTickCount) {
         this.removeEtherCorruptionTickCount = removeEtherCorruptionTickCount;
+    }
+
+    public float getArmorEtherRes() {
+        return armorEtherRes;
+    }
+
+    public void setArmorEtherRes(float armorEtherRes) {
+        this.armorEtherRes = armorEtherRes;
     }
 
     public HollowAttributeData getNearestHollow() {

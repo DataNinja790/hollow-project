@@ -60,7 +60,10 @@ public class HollowAttributeData implements Data {
 
     @Override
     public String toString() {
-        return "HollowAttributeData{" + "centerPos=" + centerPos + ", radius=" + radius + ", hollowName=" + hollowName + '}';
+        return "HollowAttributeData{" +
+                "centerPos=" + centerPos +
+                ", radius=" + radius +
+                ", hollowName=" + hollowName +'}';
     }
 
     @Override

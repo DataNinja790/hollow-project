@@ -44,6 +44,12 @@ public class BlastSpiderEntity extends BaseEtherealEntity implements GeoEntity {
     // 下一次使用的攻击方式
     private Byte nextAttackStyle;
 
+    // 动画缓存常量
+    private static final RawAnimation NOW_BOOM_ATTACK_ANIM = RawAnimation.begin().thenLoop(BlastSpiderConfig.NOW_BOOM_ATTACK_ANIMATION);
+    private static final RawAnimation BOOM_ATTACK_ANIM = RawAnimation.begin().thenLoop(BlastSpiderConfig.BOOM_ATTACK_ANIMATION);
+    private static final RawAnimation WANDER_ANIM  = RawAnimation.begin().thenLoop(BlastSpiderConfig.WANDER_ANIMATION);
+    private static final RawAnimation STANDBY_ANIM = RawAnimation.begin().thenLoop(BlastSpiderConfig.STANDBY_ANIMATION);
+
     /**
      * 有参构造
      * @param pEntityType   参数
@@ -77,14 +83,14 @@ public class BlastSpiderEntity extends BaseEtherealEntity implements GeoEntity {
         goalSelector.addGoal(0, new FloatGoal(this));
 
         // 锁定玩家为攻击目标
-        targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, false));
+        targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, true));
 
         // 锁定其它的生物
         targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(
                 this, LivingEntity.class,
                 BlastSpiderConfig.TARGET_SCAN_INTERVAL,
-                false,
-                false,
+                true,
+                true,
                 (entity) -> entity instanceof Mob && !(entity instanceof BaseEtherealEntity))
         );
 
@@ -158,17 +164,15 @@ public class BlastSpiderEntity extends BaseEtherealEntity implements GeoEntity {
      */
     private PlayState predicate(AnimationState<BlastSpiderEntity> event) {
         byte start = entityData.get(CLIENT_STATUS);
+        AnimationController<?> controller = event.getController();
         if (start == BlastSpiderConfig.NOW_BOOM_STATUS) {
-            event.getController().setAnimation(RawAnimation.begin().thenLoop(BlastSpiderConfig.NOW_BOOM_ATTACK_ANIMATION));
-        }
-        else if (start == BlastSpiderConfig.BOOM_STATUS) {
-            event.getController().setAnimation(RawAnimation.begin().thenLoop(BlastSpiderConfig.BOOM_ATTACK_ANIMATION));
-        }
-        else if (event.isMoving()) {
-            event.getController().setAnimation(RawAnimation.begin().thenLoop(BlastSpiderConfig.WANDER_ANIMATION));
-        }
-        else {
-            event.getController().setAnimation(RawAnimation.begin().thenLoop(BlastSpiderConfig.STANDBY_ANIMATION));
+            controller.setAnimation(NOW_BOOM_ATTACK_ANIM);
+        } else if (start == BlastSpiderConfig.BOOM_STATUS) {
+            controller.setAnimation(BOOM_ATTACK_ANIM);
+        } else if (event.isMoving()) {
+            controller.setAnimation(WANDER_ANIM);
+        } else {
+            controller.setAnimation(STANDBY_ANIM);
         }
         return PlayState.CONTINUE;
     }
@@ -205,7 +209,6 @@ public class BlastSpiderEntity extends BaseEtherealEntity implements GeoEntity {
     }
 
     public void setServerStatus(byte serverStatus) {
-        System.out.println("爆炸蜘蛛修改了状态，从 " + this.serverStatus + " 转变到 " + serverStatus);
         this.serverStatus = serverStatus;
     }
 

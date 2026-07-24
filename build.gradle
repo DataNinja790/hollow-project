@@ -59,10 +59,16 @@ minecraft {
 
     // Default run configurations.
     // These can be tweaked, removed, or duplicated as needed.
+    mixin {
+        add sourceSets.main, "examplemod.mixins.json"
+    }
     runs {
         // applies to all the run configs below
         configureEach {
             workingDirectory project.file('run')
+
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapPattern', '0'
 
             // Recommended logging data for a userdev environment
             // The markers can be added/remove as needed separated by commas.
@@ -86,11 +92,15 @@ minecraft {
         client {
             // Comma-separated list of namespaces to load gametests from. Empty = all namespaces.
             property 'forge.enabledGameTestNamespaces', mod_id
+
+            arg "-mixin.config=examplemod.mixins.json"
         }
 
         server {
             property 'forge.enabledGameTestNamespaces', mod_id
             args '--nogui'
+
+            arg "-mixin.config=examplemod.mixins.json"
         }
 
         // This run config launches GameTestServer and runs all registered gametests, then exits.
@@ -168,7 +178,7 @@ dependencies {
     // http://www.gradle.org/docs/current/userguide/dependency_management.html
     implementation fg.deobf("software.bernie.geckolib:geckolib-forge-${minecraft_version}:${geckolib_version}")
     implementation("com.eliotlash.mclib:mclib:20")
-    implementation fg.deobf("com.github.glitchfiend:TerraBlender-forge:1.20.1-3.0.1.7")
+    //implementation fg.deobf("com.github.glitchfiend:TerraBlender-forge:1.20.1-3.0.1.7")
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.
@@ -200,7 +210,8 @@ tasks.named('jar', Jar).configure {
                 'Implementation-Title'    : project.name,
                 'Implementation-Version'  : project.jar.archiveVersion,
                 'Implementation-Vendor'   : mod_authors,
-                'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
+                'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ"),
+                "MixinConfigs"            : "examplemod.mixins.json"
         ])
     }
 
@@ -230,4 +241,10 @@ publishing {
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
     options.compilerArgs << "-Xlint:-removal"
+}
+
+mixin {
+    // 这将自动在生成的 jar 内部创建 "examplemod.refmap.json"
+    add sourceSets.main, "examplemod.mixins.json"
+    config "examplemod.mixins.json"
 }
