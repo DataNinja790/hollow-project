@@ -47,7 +47,7 @@ public class DullahanChargingThrustAttackGoal extends Goal {
     @Override
     public void tick() {
         if (dullahanEntity.getTarget() != null) {
-            dullahanEntity.getLookControl().setLookAt(dullahanEntity.getTarget(), 30.0F, 30.0F);
+            dullahanEntity.getLookControl().setLookAt(dullahanEntity.getTarget(), 90.0F, 0.0F);
         }
         if (!dullahanEntity.isServerIsDash() && tickCount == 4 * 20 / 2) {
             // 开始冲刺
@@ -65,8 +65,8 @@ public class DullahanChargingThrustAttackGoal extends Goal {
         }
         if (dullahanEntity.isServerIsDash()) {
             LivingEntity target = dullahanEntity.getTarget();
-            if (target != null && dullahanEntity.distanceToSqr(target) <= 64D) {
-                dullahanEntity.hitTarget(1D, 64);
+            if (target != null && dullahanEntity.distanceToSqr(target) <= 100D) {
+                dullahanEntity.hitTarget(1D, 100);
             }
             if (dullahanEntity.isPhysicallyMoving()) {
                 // 如果以及停下来了，就调整为没有在冲刺

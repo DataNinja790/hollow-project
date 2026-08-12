@@ -46,7 +46,7 @@ public class ThugAssaultBasicAttackGoal extends Goal {
     @Override
     public void tick() {
         if (hollowThugAssaultEntity.getTarget() != null) {
-            hollowThugAssaultEntity.getLookControl().setLookAt(hollowThugAssaultEntity.getTarget(), 30.0F, 30.0F);
+            hollowThugAssaultEntity.getLookControl().setLookAt(hollowThugAssaultEntity.getTarget(), 90f, 0f);
         }
         if (tickCount == HollowThugAssaultConfig.BASIC_ATTACK_DAMAGE_TICK) {
             hollowThugAssaultEntity.hitTarget(1F, attackRadius);

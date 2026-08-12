@@ -48,7 +48,7 @@ public class DullahanBasicAttackGoal extends Goal {
     @Override
     public void tick() {
         if (dullahanEntity.getTarget() != null) {
-            dullahanEntity.getLookControl().setLookAt(dullahanEntity.getTarget(), 30.0F, 30.0F);
+            dullahanEntity.getLookControl().setLookAt(dullahanEntity.getTarget(), 90.0F, 0.0F);
         }
         if (tickCount == BASIC_ATTACK_DAMAGE_TICK / 2) {
             // 获取当前锁定的目标

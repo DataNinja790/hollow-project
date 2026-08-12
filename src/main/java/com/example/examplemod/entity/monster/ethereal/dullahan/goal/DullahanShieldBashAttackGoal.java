@@ -47,7 +47,7 @@ public class DullahanShieldBashAttackGoal extends Goal {
     @Override
     public void tick() {
         if (dullahanEntity.getTarget() != null) {
-            dullahanEntity.getLookControl().setLookAt(dullahanEntity.getTarget(), 30.0F, 30.0F);
+            dullahanEntity.getLookControl().setLookAt(dullahanEntity.getTarget(), 90.0F, 0.0F);
         }
         // 进入冲刺
         if (!dullahanEntity.isServerIsDash() && tickCount == SHIELD_BASH_ATTACK_DASH_TICK / 2) {
@@ -67,7 +67,7 @@ public class DullahanShieldBashAttackGoal extends Goal {
             LivingEntity target = dullahanEntity.getTarget();
             if (target != null && dullahanEntity.distanceToSqr(target) <= 1D) {
                 // 造成伤害
-                dullahanEntity.hitTarget(8D, 1D);
+                dullahanEntity.hitTarget(9D, 1D);
                 dullahanEntity.setDeltaMovement(new Vec3(0, 0, 0));
             }
             if (!dullahanEntity.isPhysicallyMoving()) {
