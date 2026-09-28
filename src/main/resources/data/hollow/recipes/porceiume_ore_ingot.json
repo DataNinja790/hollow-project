@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "hollow:porceiume_raw_ore"
+  },
+  "result": "hollow:porceiume_ore_ingot",
+  "experience": 0.7,
+  "cookingtime": 200
+}

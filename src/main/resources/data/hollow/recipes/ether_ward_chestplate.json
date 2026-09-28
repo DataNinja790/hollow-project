@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "X X",
+    "XXX",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "hollow:porceiume_ore_ingot"
+    }
+  },
+  "result": {
+    "item": "hollow:ether_ward_chestplate",
+    "count": 1
+  }
+}

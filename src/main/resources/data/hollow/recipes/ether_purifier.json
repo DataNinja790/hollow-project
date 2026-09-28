@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " X ",
+    " Y ",
+    " Z "
+  ],
+  "key": {
+    "X": {
+      "item": "hollow:mild_ether_crystal"
+    },
+    "Y": {
+      "item": "minecraft:gunpowder"
+    },
+    "Z": {
+      "item": "minecraft:glass_bottle"
+    }
+  },
+  "result": {
+    "item": "hollow:ether_purifier",
+    "count": 1
+  }
+}

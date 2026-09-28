@@ -60,7 +60,7 @@ minecraft {
     // Default run configurations.
     // These can be tweaked, removed, or duplicated as needed.
     mixin {
-        add sourceSets.main, "examplemod.mixins.json"
+        add sourceSets.main, "hollow.mixins.json"
     }
     runs {
         // applies to all the run configs below
@@ -93,14 +93,14 @@ minecraft {
             // Comma-separated list of namespaces to load gametests from. Empty = all namespaces.
             property 'forge.enabledGameTestNamespaces', mod_id
 
-            arg "-mixin.config=examplemod.mixins.json"
+            arg "-mixin.config=hollow.mixins.json"
         }
 
         server {
             property 'forge.enabledGameTestNamespaces', mod_id
             args '--nogui'
 
-            arg "-mixin.config=examplemod.mixins.json"
+            arg "-mixin.config=hollow.mixins.json"
         }
 
         // This run config launches GameTestServer and runs all registered gametests, then exits.
@@ -245,6 +245,6 @@ tasks.withType(JavaCompile).configureEach {
 
 mixin {
     // 这将自动在生成的 jar 内部创建 "examplemod.refmap.json"
-    add sourceSets.main, "examplemod.mixins.json"
-    config "examplemod.mixins.json"
+    add sourceSets.main, "hollow.mixins.json"
+    config "hollow.mixins.json"
 }
