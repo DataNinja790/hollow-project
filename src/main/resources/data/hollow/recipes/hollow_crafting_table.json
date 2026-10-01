@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "XXX",
+    "XXX",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "hollow:lumite_ore"
+    }
+  },
+  "result": {
+    "item": "hollow:hollow_crafting_table",
+    "count": 1
+  }
+}

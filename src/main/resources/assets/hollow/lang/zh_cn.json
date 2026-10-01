@@ -23,5 +23,7 @@
   "item.hollow.corruption_inhlbliting_medicine":"阻蚀药剂",
   "item.hollow.corruption_resistance_medicine":"抗蚀药剂",
   "item.hollow.corruption_purge_medicine":"祛蚀药剂",
-  "item.hollow.corruption_cleanse_medicine":"净蚀药剂"
+  "item.hollow.corruption_cleanse_medicine":"净蚀药剂",
+  "block.hollow.hollow_crafting_table": "空洞合成台",
+  "container.hollow.hollow_crafting_table": "空洞合成台"
 }

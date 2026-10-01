@@ -18,7 +18,7 @@ public class ModCreativeTabs {
     public static final RegistryObject<CreativeModeTab> ETHER_TAB = CREATIVE_MODE_TABS.register("ether_tab", () ->
             CreativeModeTab.builder()
                     .title(Component.translatable("item_group.ether_tab"))
-                    .icon(() -> new ItemStack(ModItems.ETHER_PURIFIER.get())) // 你的图标物品
+                    .icon(() -> new ItemStack(ModItems.HOLLOW_CRAFTING_TABLE.get())) // 你的图标物品
                     .displayItems((params, output) -> {
                         // 在这里以“通用”方式添加你的物品
                         // 减少以太侵蚀的物品
@@ -69,6 +69,8 @@ public class ModCreativeTabs {
                         output.accept(ModItems.CORRUPTION_PURGE_MEDICINE.get());
                         //净蚀药剂
                         output.accept(ModItems.CORRUPTION_CLEANSE_MEDICINE.get());
+                        //模组工作台
+                        output.accept(ModItems.HOLLOW_CRAFTING_TABLE.get());
                     })
                     .build());
 

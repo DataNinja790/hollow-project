@@ -1,0 +1,8 @@
+{
+  "type": "hollow:hollow_crafting",
+  "inputs": [
+    { "ingredient": { "item": "hollow:lumite_crystal" }, "count": 3 },
+    { "ingredient": { "item": "hollow:weak_acid_solution" }, "count": 3 }
+  ],
+  "result": { "item": "hollow:corruption_cleanse_medicine", "count": 1 }
+}

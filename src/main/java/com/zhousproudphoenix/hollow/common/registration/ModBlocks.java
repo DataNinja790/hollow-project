@@ -1,11 +1,13 @@
 package com.zhousproudphoenix.hollow.common.registration;
 
 import com.zhousproudphoenix.hollow.Hollow;
+import com.zhousproudphoenix.hollow.common.block.HollowCraftingTableBlock;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
@@ -42,6 +44,16 @@ public class ModBlocks {
                             .requiresCorrectToolForDrops(),
                     UniformInt.of(2, 5)
             ));
+    //模组工作台
+    public static final RegistryObject<HollowCraftingTableBlock> HOLLOW_CRAFTING_TABLE =
+            BLOCKS.register("hollow_crafting_table",
+                    () -> new HollowCraftingTableBlock(
+                            BlockBehaviour.Properties.of()
+                                    .mapColor(MapColor.WOOD)
+                                    .instrument(NoteBlockInstrument.BASS)
+                                    .strength(2.5f)
+                                    .sound(SoundType.WOOD)
+                    ));
 
     /**
      * 把这个注册器挂载到模组总线上

@@ -11,7 +11,7 @@
   "hollow.configuration.magicNumberIntroduction": "Magic Number Text",
   "hollow.configuration.magicNumber": "Magic Number",
 
-  "item_group.ether_tab": "Hollow",,
+  "item_group.ether_tab": "Hollow",
   "item.hollow.tyrfing_spawn_egg": "Tyrfing Spawn Egg",
   "item.hollow.dullahan_spawn_egg": "Dullahan Spawn Egg",
   "item.hollow.blast_spider_spawn_egg": "Blastcrawler Spawn Egg",
@@ -35,5 +35,7 @@
   "item.hollow.corruption_inhlbliting_medicine":"Corruption Inhlbliting Medicine",
   "item.hollow.corruption_resistance_medicine":"Corruption Resistance Medicine",
   "item.hollow.corruption_purge_medicine":"Corruption Purge Medicine",
-  "item.hollow.corruption_cleanse_medicine":"Corruption Cleanse Medicine"
+  "item.hollow.corruption_cleanse_medicine":"Corruption Cleanse Medicine",
+  "block.hollow.hollow_crafting_table": "Hollow Crafting Table",
+  "container.hollow.hollow_crafting_table": "Hollow Crafting Table"
 }

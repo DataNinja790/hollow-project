@@ -158,6 +158,11 @@ public class ModItems {
                             .stacksTo(16)       // 可以堆叠，方便玩家携带
                             .rarity(Rarity.UNCOMMON))       // 设定为“黄色”品质
             );
+    // 方块物品：必须显式 new BlockItem
+    public static final RegistryObject<Item> HOLLOW_CRAFTING_TABLE =
+            ITEMS.register("hollow_crafting_table",
+                    () -> new BlockItem(ModBlocks.HOLLOW_CRAFTING_TABLE.get(),
+                            new Item.Properties()));
     /**
      * 把这个注册器挂载到模组总线上
      * @param eventBus 参数

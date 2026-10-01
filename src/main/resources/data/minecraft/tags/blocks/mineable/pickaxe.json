@@ -1,7 +1,8 @@
 {
   "replace": false,
   "values": [
-    "examplemod:lumite_ore",
-    "examplemod:porceiume_ore_block"
+    "hollow:lumite_ore",
+    "hollow:porceiume_ore_block",
+    "hollow:hollow_crafting_table"
   ]
 }

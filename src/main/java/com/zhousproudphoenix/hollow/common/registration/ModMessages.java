@@ -1,6 +1,7 @@
 package com.zhousproudphoenix.hollow.common.registration;
 
 import com.zhousproudphoenix.hollow.Hollow;
+import com.zhousproudphoenix.hollow.common.data.RecipePayload.SelectHollowRecipePayload;
 import com.zhousproudphoenix.hollow.common.data.syncpacket.AgentAttributeSyncPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
@@ -26,10 +27,21 @@ public class ModMessages {
                 .encoder(AgentAttributeSyncPacket::encode)                      // 怎么打包
                 .consumerMainThread(AgentAttributeSyncPacket::handle)           // 收到后交给谁处理
                 .add();
+        // 客户端 → 服务端：切换合成台选中的配方
+        INSTANCE.messageBuilder(SelectHollowRecipePayload.class, packetId++, NetworkDirection.PLAY_TO_SERVER)
+                .decoder(SelectHollowRecipePayload::decode)
+                .encoder(SelectHollowRecipePayload::encode)
+                .consumerMainThread(SelectHollowRecipePayload::handle)
+                .add();
+    }
+    /** 客户端 → 服务端：切换合成台选中的配方 */
+    public static void sendSelectRecipe(net.minecraft.core.BlockPos pos, int index) {
+        INSTANCE.sendToServer(new SelectHollowRecipePayload(pos, index));
     }
 
     // 封装一个发包给特定玩家的方法
     public static void sendToPlayer(Object message, ServerPlayer player) {
         INSTANCE.send(PacketDistributor.PLAYER.with(() -> player), message);
     }
+
 }

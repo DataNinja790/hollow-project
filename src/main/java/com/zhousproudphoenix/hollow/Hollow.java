@@ -72,6 +72,12 @@ public class Hollow
         ModEffects.register(modEventBus);
         // 注册自定义标签页
         ModCreativeTabs.register(modEventBus);
+
+        //合成台注册
+        ModBlockEntities.BLOCK_ENTITIES.register(modEventBus);
+        ModMenus.MENUS.register(modEventBus);
+        ModRecipes.RECIPE_TYPES.register(modEventBus);
+        ModRecipes.RECIPE_SERIALIZERS.register(modEventBus);
     }
 
     private void commonSetup(final FMLCommonSetupEvent event)

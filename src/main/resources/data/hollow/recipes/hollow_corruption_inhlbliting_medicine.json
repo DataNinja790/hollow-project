@@ -1,0 +1,7 @@
+{
+  "type": "hollow:hollow_crafting",
+  "inputs": [
+    { "ingredient": { "item": "hollow:basic_drug_powder" }, "count": 1 }
+  ],
+  "result": { "item": "hollow:corruption_inhlbliting_medicine", "count": 1 }
+}

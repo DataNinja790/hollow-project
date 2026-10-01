@@ -1,0 +1,7 @@
+{
+  "type": "hollow:hollow_crafting",
+  "inputs": [
+    { "ingredient": { "item": "hollow:corruption_remover_jr" }, "count": 2 }
+  ],
+  "result": { "item": "hollow:corruption_resistance_medicine", "count": 1 }
+}
