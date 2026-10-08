@@ -114,15 +114,17 @@ public class HollowCraftingTableMenu extends AbstractContainerMenu {
                         blockEntity.getItem(0), blockEntity.getItem(1),
                         blockEntity.getItem(2), blockEntity.getItem(3)
                 ));
-
-        return new ArrayList<>(level.getRecipeManager()
+        List<HollowCraftingRecipe> recipes = new ArrayList<>(level.getRecipeManager()
                 .getRecipesFor(ModRecipes.HOLLOW_CRAFTING.get(), input, level));
+        recipes.sort((a, b) -> b.getId().compareTo(a.getId()));
+        return recipes;
     }
 
     // =========================================================
     // 供 Screen 使用
     // =========================================================
     public List<HollowCraftingRecipe> getRecipes() {
+        System.out.println("client: " + clientRecipes);
         return level.isClientSide ? clientRecipes : blockEntity.getMatchedRecipes();
     }
 

@@ -72,13 +72,12 @@ public class HollowCraftingTableBlockEntity extends BlockEntity
         List<HollowCraftingRecipe> found = new ArrayList<>();
 
         // 1.20.1：getAllRecipesFor 返回 List<HollowCraftingRecipe>
-        for (HollowCraftingRecipe recipe : level.getRecipeManager()
-                .getAllRecipesFor(ModRecipes.HOLLOW_CRAFTING.get())) {
+        for (HollowCraftingRecipe recipe : level.getRecipeManager().getAllRecipesFor(ModRecipes.HOLLOW_CRAFTING.get())) {
             if (recipe.matches(input, level)) {
                 found.add(recipe);
             }
         }
-
+        found.sort((a, b) -> b.getId().compareTo(a.getId()));
         this.matchedRecipes = found;
 
         if (selectedRecipe >= matchedRecipes.size()) {
@@ -90,10 +89,11 @@ public class HollowCraftingTableBlockEntity extends BlockEntity
 
     private void updateResultSlot() {
         ItemStack result = ItemStack.EMPTY;
-        if (level != null && !matchedRecipes.isEmpty()
+        if (level != null
+                && !matchedRecipes.isEmpty()
                 && selectedRecipe >= 0 && selectedRecipe < matchedRecipes.size()) {
-            result = matchedRecipes.get(selectedRecipe)
-                    .getResultItem(level.registryAccess()).copy();
+            System.out.println("server: " + matchedRecipes);
+            result = matchedRecipes.get(selectedRecipe).getResultItem(level.registryAccess()).copy();
         }
         if (!ItemStack.matches(items.get(RESULT_SLOT), result)) {
             items.set(RESULT_SLOT, result);

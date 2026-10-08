@@ -144,19 +144,19 @@ public class ModItems {
                             .stacksTo(16)       // 可以堆叠，方便玩家携带
                             .rarity(Rarity.RARE))        // 设定为“青色”品质
             );
-    //祛蚀药剂
-    public  static final RegistryObject<CorruptionPurgeMedicineItem> CORRUPTION_PURGE_MEDICINE =
-            ITEMS.register("corruption_purge_medicine",() -> new CorruptionPurgeMedicineItem(
-                    new Item.Properties()
-                            .stacksTo(16)       // 可以堆叠，方便玩家携带
-                            .rarity(Rarity.EPIC))        // 设定为“紫色”品质
-            );
     //净蚀药剂
     public  static final RegistryObject<CorruptionCleanseMedichineItem> CORRUPTION_CLEANSE_MEDICINE =
             ITEMS.register("corruption_cleanse_medicine",() -> new CorruptionCleanseMedichineItem(
                     new Item.Properties()
                             .stacksTo(16)       // 可以堆叠，方便玩家携带
                             .rarity(Rarity.UNCOMMON))       // 设定为“黄色”品质
+            );
+    //祛蚀药剂
+    public  static final RegistryObject<CorruptionPurgeMedicineItem> CORRUPTION_PURGE_MEDICINE =
+            ITEMS.register("corruption_purge_medicine",() -> new CorruptionPurgeMedicineItem(
+                    new Item.Properties()
+                            .stacksTo(16)       // 可以堆叠，方便玩家携带
+                            .rarity(Rarity.EPIC))        // 设定为“紫色”品质
             );
     // 方块物品：必须显式 new BlockItem
     public static final RegistryObject<Item> HOLLOW_CRAFTING_TABLE =

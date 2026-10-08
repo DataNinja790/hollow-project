@@ -102,6 +102,7 @@ public class HollowCraftingTableScreen extends AbstractContainerScreen<HollowCra
 
             // ★ 用缓存的 registryAccess
             ItemStack icon = r.getResultItem(registryAccess);
+            System.out.println(icon.getHoverName().getString() + " " + i);
             int iconX = listAbsX + 4;
             int iconY = rowY + (ROW_H - 1 - 16) / 2 + 1;
             g.renderItem(icon, iconX, iconY);

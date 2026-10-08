@@ -135,4 +135,9 @@ public class HollowCraftingRecipe implements Recipe<Container> {
             buf.writeItem(recipe.result);
         }
     }
+
+    @Override
+    public String toString() {
+        return id.toString();
+    }
 }
