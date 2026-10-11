@@ -1,7 +1,7 @@
 package com.zhousproudphoenix.hollow.common.event.handler;
 
 import com.zhousproudphoenix.hollow.Hollow;
-import com.zhousproudphoenix.hollow.common.data.capability.AgentAttributeCapability;
+import com.zhousproudphoenix.hollow.common.capability.AgentAttributeCapability;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;

@@ -3,12 +3,12 @@ package com.zhousproudphoenix.hollow.common.event.handler;
 import com.zhousproudphoenix.hollow.Hollow;
 import com.zhousproudphoenix.hollow.common.data.AgentAttributeData;
 import com.zhousproudphoenix.hollow.common.data.HollowAttributeData;
-import com.zhousproudphoenix.hollow.common.data.savedata.HollowManagerSaveData;
-import com.zhousproudphoenix.hollow.common.data.syncpacket.AgentAttributeSyncPacket;
-import com.zhousproudphoenix.hollow.common.registration.ModBiomes;
-import com.zhousproudphoenix.hollow.common.registration.ModBlocks;
-import com.zhousproudphoenix.hollow.common.registration.ModEffects;
-import com.zhousproudphoenix.hollow.common.registration.ModMessages;
+import com.zhousproudphoenix.hollow.common.savedata.HollowManagerSaveData;
+import com.zhousproudphoenix.hollow.common.syncpacket.AgentAttributeSyncPacket;
+import com.zhousproudphoenix.hollow.common.registration.BiomesRegistration;
+import com.zhousproudphoenix.hollow.common.registration.BlocksRegistration;
+import com.zhousproudphoenix.hollow.common.registration.EffectsRegistration;
+import com.zhousproudphoenix.hollow.common.registration.MessagesRegistration;
 import com.zhousproudphoenix.hollow.common.utils.BiomeUtils;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceKey;
@@ -23,7 +23,7 @@ import net.minecraftforge.fml.common.Mod;
 import java.util.List;
 import java.util.Objects;
 
-import static com.zhousproudphoenix.hollow.common.data.capability.AgentAttributeCapability.AGENT_ATTRIBUTE_CAPABILITY;
+import static com.zhousproudphoenix.hollow.common.capability.AgentAttributeCapability.AGENT_ATTRIBUTE_CAPABILITY;
 
 @Mod.EventBusSubscriber(modid = Hollow.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class PlayerTickEventHandler {
@@ -91,12 +91,12 @@ public class PlayerTickEventHandler {
                         overworld,
                         nearestHollow.getCenterPos(),
                         nearestHollow.getRadius(),
-                        ModBiomes.HOLLOW_BIOME,
-                        ModBlocks.PORCEIUME_ORE_BLOCK.get().defaultBlockState(),
+                        BiomesRegistration.HOLLOW_BIOME,
+                        BlocksRegistration.PORCEIUME_ORE_BLOCK.get().defaultBlockState(),
                         0.01f
                 );
                 // 通知前端画空洞特效
-                ModMessages.sendToPlayer(new AgentAttributeSyncPacket(agentAttributeData), (ServerPlayer) player);
+                MessagesRegistration.sendToPlayer(new AgentAttributeSyncPacket(agentAttributeData), (ServerPlayer) player);
             }
             // 重置搜索距离玩家最近的tick
             if (agentAttributeData != null) {
@@ -107,7 +107,7 @@ public class PlayerTickEventHandler {
         if (agentAttributeData != null) {
             if (agentAttributeData.getEtherCorruption() >= 2) {
                 MobEffectInstance infiniteEffect = new MobEffectInstance(
-                        ModEffects.ETHER_CORRUPTION.get(),
+                        EffectsRegistration.ETHER_CORRUPTION.get(),
                         -1,        // -1 代表无限，玩家不死或不主动移除就会一直存在
                         1,                  // 等级
                         false,              // isAmbient
@@ -118,7 +118,7 @@ public class PlayerTickEventHandler {
                 player.addEffect(infiniteEffect);
             }
             else {
-                player.removeEffect(ModEffects.ETHER_CORRUPTION.get());
+                player.removeEffect(EffectsRegistration.ETHER_CORRUPTION.get());
             }
         }
         // 获取当前位置的生物群系信息
@@ -134,7 +134,7 @@ public class PlayerTickEventHandler {
                 agentAttributeData.setRemoveEtherCorruptionTickCount(0L);
             }
             // 判断是不是在空洞群系，如果是给以太侵蚀tick计数器加一
-            else if (biomeKey.equals(ModBiomes.HOLLOW_BIOME) && agentAttributeData.getEtherCorruption() < 100) {
+            else if (biomeKey.equals(BiomesRegistration.HOLLOW_BIOME) && agentAttributeData.getEtherCorruption() < 100) {
                 // 判断以太侵蚀tick是否等待上限，达到了加1以太侵蚀
                 if (etherCorruptionTickCount == etherCorruptionRate * (etherRes + armorEtherRes)) {
                     // 重置以太侵蚀的计数器
@@ -142,12 +142,12 @@ public class PlayerTickEventHandler {
                     // 让以太侵蚀加1
                     agentAttributeData.setEtherCorruption(agentAttributeData.getEtherCorruption() + 1);
                     // 通知客户端以太侵蚀变化了
-                    ModMessages.sendToPlayer(new AgentAttributeSyncPacket(agentAttributeData), (ServerPlayer) player);
+                    MessagesRegistration.sendToPlayer(new AgentAttributeSyncPacket(agentAttributeData), (ServerPlayer) player);
                 }
                 // 侵蚀计数加1
                 agentAttributeData.setEtherCorruptionTickCount(agentAttributeData.getEtherCorruptionTickCount() + 1);
             }
-            else if (!biomeKey.equals(ModBiomes.HOLLOW_BIOME) && agentAttributeData.getEtherCorruption() > 0) {
+            else if (!biomeKey.equals(BiomesRegistration.HOLLOW_BIOME) && agentAttributeData.getEtherCorruption() > 0) {
                 // 判断当前实体是否可以减少1点以太侵蚀
                 if (agentAttributeData.getRemoveEtherCorruptionTickCount() % 100 == 0) {
                     // 重置移除以太侵蚀的计数器
@@ -155,7 +155,7 @@ public class PlayerTickEventHandler {
                     // 让以太侵蚀减1
                     agentAttributeData.setEtherCorruption(agentAttributeData.getEtherCorruption() - 1);
                     // 通知客户端以太侵蚀变化了
-                    ModMessages.sendToPlayer(new AgentAttributeSyncPacket(agentAttributeData), (ServerPlayer) player);
+                    MessagesRegistration.sendToPlayer(new AgentAttributeSyncPacket(agentAttributeData), (ServerPlayer) player);
                 }
                 // 移除以太侵蚀的计数加1
                 agentAttributeData.setRemoveEtherCorruptionTickCount(agentAttributeData.getRemoveEtherCorruptionTickCount() + 1);

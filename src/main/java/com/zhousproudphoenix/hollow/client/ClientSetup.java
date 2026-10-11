@@ -2,7 +2,7 @@ package com.zhousproudphoenix.hollow.client;
 
 import com.zhousproudphoenix.hollow.Hollow;
 import com.zhousproudphoenix.hollow.client.screen.HollowCraftingTableScreen;
-import com.zhousproudphoenix.hollow.common.registration.ModMenus;
+import com.zhousproudphoenix.hollow.common.registration.MenusRegistration;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -20,7 +20,7 @@ public class ClientSetup {
         // 必须 enqueueWork，否则 RegistryObject 可能还没填充
         event.enqueueWork(() -> {
             MenuScreens.register(
-                    ModMenus.HOLLOW_CRAFTING_TABLE.get(),
+                    MenusRegistration.HOLLOW_CRAFTING_TABLE.get(),
                     HollowCraftingTableScreen::new
             );
         });

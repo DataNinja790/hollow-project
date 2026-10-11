@@ -63,21 +63,21 @@ public class Hollow
         context.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
 
         // 注册实体
-        ModEntities.register(modEventBus);
+        EntitiesRegistration.register(modEventBus);
         // 注册方块
-        ModBlocks.register(modEventBus);
+        BlocksRegistration.register(modEventBus);
         // 注册物品
-        ModItems.register(modEventBus);
+        ItemsRegistration.register(modEventBus);
         // 注册状态
-        ModEffects.register(modEventBus);
+        EffectsRegistration.register(modEventBus);
         // 注册自定义标签页
-        ModCreativeTabs.register(modEventBus);
+        CreativeTabsRegistration.register(modEventBus);
 
         //合成台注册
-        ModBlockEntities.BLOCK_ENTITIES.register(modEventBus);
-        ModMenus.MENUS.register(modEventBus);
-        ModRecipes.RECIPE_TYPES.register(modEventBus);
-        ModRecipes.RECIPE_SERIALIZERS.register(modEventBus);
+        BlockEntitiesRegistration.BLOCK_ENTITIES.register(modEventBus);
+        MenusRegistration.MENUS.register(modEventBus);
+        RecipesRegistration.RECIPE_TYPES.register(modEventBus);
+        RecipesRegistration.RECIPE_SERIALIZERS.register(modEventBus);
     }
 
     private void commonSetup(final FMLCommonSetupEvent event)
@@ -86,7 +86,7 @@ public class Hollow
             GeckoLib.initialize();
             LOGGER.info("GeckoLib initialized successfully!");
             // 注册网络包
-            ModMessages.register();
+            MessagesRegistration.register();
         });
         // Some common setup code
         LOGGER.info("HELLO FROM COMMON SETUP");

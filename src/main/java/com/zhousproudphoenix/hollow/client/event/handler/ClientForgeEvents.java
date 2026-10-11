@@ -3,7 +3,7 @@ package com.zhousproudphoenix.hollow.client.event.handler;
 import com.zhousproudphoenix.hollow.Hollow;
 import com.zhousproudphoenix.hollow.client.renderer.CustomRenderTypes;
 import com.zhousproudphoenix.hollow.common.data.HollowAttributeData;
-import com.zhousproudphoenix.hollow.common.data.capability.AgentAttributeCapability;
+import com.zhousproudphoenix.hollow.common.capability.AgentAttributeCapability;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;

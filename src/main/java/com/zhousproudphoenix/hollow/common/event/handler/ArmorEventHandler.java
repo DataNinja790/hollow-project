@@ -1,9 +1,9 @@
 package com.zhousproudphoenix.hollow.common.event.handler;
 
 import com.zhousproudphoenix.hollow.Hollow;
-import com.zhousproudphoenix.hollow.common.data.capability.AgentAttributeCapability;
-import com.zhousproudphoenix.hollow.item.EtherWardArmor;
-import com.zhousproudphoenix.hollow.item.EtherWardArmorItem;
+import com.zhousproudphoenix.hollow.common.capability.AgentAttributeCapability;
+import com.zhousproudphoenix.hollow.common.item.EtherWardArmor;
+import com.zhousproudphoenix.hollow.common.item.EtherWardArmorItem;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ArmorItem;

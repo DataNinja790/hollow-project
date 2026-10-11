@@ -1,7 +1,7 @@
 package com.zhousproudphoenix.hollow.common.utils;
 
 import com.zhousproudphoenix.hollow.common.data.HollowAttributeData;
-import com.zhousproudphoenix.hollow.common.data.savedata.HollowManagerSaveData;
+import com.zhousproudphoenix.hollow.common.savedata.HollowManagerSaveData;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
@@ -142,25 +142,6 @@ public class BiomeUtils {
             });
         }
     }
-
-//    public static BlockPos getRandomSurfacePos(ServerLevel level, BlockPos center, int minRadius, int maxRadius) {
-//        // 使用当前世界的随机器，保证随机种子的一致性
-//        RandomSource random = level.getRandom();
-//
-//        // 1. 使用极坐标算法（圆环随机）：这样能保证坐标均匀分布在一个圆环区域内
-//        double angle = random.nextDouble() * 2 * Math.PI; // 随机角度 (0 ~ 360度)
-//        int distance = minRadius + random.nextInt(maxRadius - minRadius + 1); // 随机距离
-//
-//        // 算出了最终的 X 和 Z
-//        int targetX = center.getX() + (int) (Math.cos(angle) * distance);
-//        int targetZ = center.getZ() + (int) (Math.sin(angle) * distance);
-//
-//        // 2. 🎯 核心黑科技：利用原版高度图，从天上下降扫描，找到真实的物理地表！
-//        // MOTION_BLOCKING_NO_LEAVES 意思是：忽略树叶，但碰到石头、泥土、木头等实体方块就停下
-//        int targetY = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, targetX, targetZ);
-//
-//        return new BlockPos(targetX, targetY, targetZ);
-//    }
 
     public static BlockPos generateRandomSurfacePosition(ServerLevel overworld, RandomSource random, int safeLimit) {
         // random.nextInt(N) 会生成 0 到 N-1 的随机数

@@ -4,9 +4,9 @@ import com.zhousproudphoenix.hollow.common.block.HollowCraftingTableBlockEntity;
 import com.zhousproudphoenix.hollow.common.recipe.CountedIngredient;
 import com.zhousproudphoenix.hollow.common.recipe.HollowCraftingRecipe;
 import com.zhousproudphoenix.hollow.common.recipe.HollowCraftingRecipeInput;
-import com.zhousproudphoenix.hollow.common.registration.ModMenus;
-import com.zhousproudphoenix.hollow.common.registration.ModMessages;
-import com.zhousproudphoenix.hollow.common.registration.ModRecipes;
+import com.zhousproudphoenix.hollow.common.registration.MenusRegistration;
+import com.zhousproudphoenix.hollow.common.registration.MessagesRegistration;
+import com.zhousproudphoenix.hollow.common.registration.RecipesRegistration;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
@@ -47,7 +47,7 @@ public class HollowCraftingTableMenu extends AbstractContainerMenu {
     // 服务端构造
     // =========================================================
     public HollowCraftingTableMenu(int id, Inventory playerInv, HollowCraftingTableBlockEntity be) {
-        super(ModMenus.HOLLOW_CRAFTING_TABLE.get(), id);
+        super(MenusRegistration.HOLLOW_CRAFTING_TABLE.get(), id);
         this.blockEntity = be;
         this.level = playerInv.player.level();
 
@@ -115,7 +115,7 @@ public class HollowCraftingTableMenu extends AbstractContainerMenu {
                         blockEntity.getItem(2), blockEntity.getItem(3)
                 ));
         List<HollowCraftingRecipe> recipes = new ArrayList<>(level.getRecipeManager()
-                .getRecipesFor(ModRecipes.HOLLOW_CRAFTING.get(), input, level));
+                .getRecipesFor(RecipesRegistration.HOLLOW_CRAFTING.get(), input, level));
         recipes.sort((a, b) -> b.getId().compareTo(a.getId()));
         return recipes;
     }
@@ -143,7 +143,7 @@ public class HollowCraftingTableMenu extends AbstractContainerMenu {
 
         if (level.isClientSide) {
             clientSelected = index;
-            ModMessages.sendSelectRecipe(blockEntity.getBlockPos(), index);
+            MessagesRegistration.sendSelectRecipe(blockEntity.getBlockPos(), index);
         } else {
             blockEntity.setSelectedRecipe(index);
         }

@@ -2,7 +2,7 @@ package com.zhousproudphoenix.hollow.common.event.handler;
 
 import com.zhousproudphoenix.hollow.Hollow;
 import com.zhousproudphoenix.hollow.common.data.HollowAttributeData;
-import com.zhousproudphoenix.hollow.common.data.savedata.HollowManagerSaveData;
+import com.zhousproudphoenix.hollow.common.savedata.HollowManagerSaveData;
 import com.zhousproudphoenix.hollow.common.utils.BiomeUtils;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;

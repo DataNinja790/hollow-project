@@ -2,8 +2,8 @@ package com.zhousproudphoenix.hollow.common.block;
 
 import com.zhousproudphoenix.hollow.common.recipe.HollowCraftingRecipe;
 import com.zhousproudphoenix.hollow.common.recipe.HollowCraftingRecipeInput;
-import com.zhousproudphoenix.hollow.common.registration.ModBlockEntities;
-import com.zhousproudphoenix.hollow.common.registration.ModRecipes;
+import com.zhousproudphoenix.hollow.common.registration.BlockEntitiesRegistration;
+import com.zhousproudphoenix.hollow.common.registration.RecipesRegistration;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -36,7 +36,7 @@ public class HollowCraftingTableBlockEntity extends BlockEntity
     private int lastInputHash = 0;
 
     public HollowCraftingTableBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlockEntities.HOLLOW_CRAFTING_TABLE.get(), pos, state);
+        super(BlockEntitiesRegistration.HOLLOW_CRAFTING_TABLE.get(), pos, state);
     }
 
     // ---------------------------------------------------------
@@ -72,7 +72,7 @@ public class HollowCraftingTableBlockEntity extends BlockEntity
         List<HollowCraftingRecipe> found = new ArrayList<>();
 
         // 1.20.1：getAllRecipesFor 返回 List<HollowCraftingRecipe>
-        for (HollowCraftingRecipe recipe : level.getRecipeManager().getAllRecipesFor(ModRecipes.HOLLOW_CRAFTING.get())) {
+        for (HollowCraftingRecipe recipe : level.getRecipeManager().getAllRecipesFor(RecipesRegistration.HOLLOW_CRAFTING.get())) {
             if (recipe.matches(input, level)) {
                 found.add(recipe);
             }

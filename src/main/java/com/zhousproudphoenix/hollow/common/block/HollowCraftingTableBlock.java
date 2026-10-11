@@ -1,6 +1,6 @@
 package com.zhousproudphoenix.hollow.common.block;
 
-import com.zhousproudphoenix.hollow.common.registration.ModBlockEntities;
+import com.zhousproudphoenix.hollow.common.registration.BlockEntitiesRegistration;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -40,7 +40,7 @@ public class HollowCraftingTableBlock extends BaseEntityBlock {
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state,
                                                                   BlockEntityType<T> type) {
         if (level.isClientSide) return null;
-        return createTickerHelper(type, ModBlockEntities.HOLLOW_CRAFTING_TABLE.get(),
+        return createTickerHelper(type, BlockEntitiesRegistration.HOLLOW_CRAFTING_TABLE.get(),
                 (lvl, pos, st, be) -> be.serverTick());
     }
 

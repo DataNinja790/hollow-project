@@ -1,6 +1,7 @@
 package com.zhousproudphoenix.hollow.common.data;
 
 import com.zhousproudphoenix.hollow.common.utils.MathUtils;
+import lombok.Data;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
@@ -9,22 +10,16 @@ import net.minecraft.util.RandomSource;
 import java.util.ArrayList;
 import java.util.List;
 
-public class HollowManagerData implements Data {
+@Data
+public class HollowManagerData implements IData {
     private final List<HollowAttributeData> hollowAttributeDataList;
     private Integer nextHollowSpawnTick;
 
-    /**
-     * 无参构造
-     */
     public HollowManagerData() {
         hollowAttributeDataList = new ArrayList<>();
         nextHollowSpawnTick = MathUtils.getRandomIntInRange(RandomSource.create(), 24000, 48000);
     }
 
-    /**
-     * 存盘方法
-     * @param tag 存盘中转站
-     */
     @Override
     public void saveNBT(CompoundTag tag) {
         ListTag listTag = new ListTag();
@@ -37,10 +32,6 @@ public class HollowManagerData implements Data {
         tag.putInt("nextHollowSpawnTick", nextHollowSpawnTick);
     }
 
-    /**
-     * 从存盘读出来的方法
-     * @param tag 存盘中转站
-     */
     @Override
     public void loadNBT(CompoundTag tag) {
         hollowAttributeDataList.clear();
@@ -53,10 +44,6 @@ public class HollowManagerData implements Data {
         nextHollowSpawnTick = tag.getInt("nextHollowSpawnTick");
     }
 
-    /**
-     * 打包到网络包的方法
-     * @param buffer 网络包
-     */
     @Override
     public void encode(FriendlyByteBuf buffer) {
         buffer.writeInt(hollowAttributeDataList.size());
@@ -66,10 +53,6 @@ public class HollowManagerData implements Data {
         buffer.writeInt(nextHollowSpawnTick);
     }
 
-    /**
-     * 从网络包中解包
-     * @param buffer 网络包
-     */
     @Override
     public void decode(FriendlyByteBuf buffer) {
         hollowAttributeDataList.clear();
@@ -80,17 +63,5 @@ public class HollowManagerData implements Data {
             hollowAttributeDataList.add(data);
         }
         nextHollowSpawnTick = buffer.readInt();
-    }
-
-    public List<HollowAttributeData> getHollowAttributeDataList() {
-        return hollowAttributeDataList;
-    }
-
-    public Integer getNextHollowSpawnTick() {
-        return nextHollowSpawnTick;
-    }
-
-    public void setNextHollowSpawnTick(Integer nextHollowSpawnTick) {
-        this.nextHollowSpawnTick = nextHollowSpawnTick;
     }
 }

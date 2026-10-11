@@ -2,7 +2,7 @@ package com.zhousproudphoenix.hollow.client.event.handler;
 
 import com.zhousproudphoenix.hollow.Hollow;
 import com.zhousproudphoenix.hollow.client.data.ClientState;
-import com.zhousproudphoenix.hollow.common.data.capability.AgentAttributeCapability;
+import com.zhousproudphoenix.hollow.common.capability.AgentAttributeCapability;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.api.distmarker.Dist;

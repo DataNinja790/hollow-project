@@ -1,7 +1,7 @@
 package com.zhousproudphoenix.hollow.common.event.handler;
 
 import com.zhousproudphoenix.hollow.Hollow;
-import com.zhousproudphoenix.hollow.common.registration.ModEntities;
+import com.zhousproudphoenix.hollow.common.registration.EntitiesRegistration;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -15,7 +15,7 @@ public class ModEventsHandler {
     public static void registerSpawnPlacements(SpawnPlacementRegisterEvent event) {
         // 设置trying的生成规则
         event.register(
-                ModEntities.TYRFING.get(),
+                EntitiesRegistration.TYRFING.get(),
                 // 生成地点设置我陆地
                 SpawnPlacements.Type.ON_GROUND,
                 // 生成在最高固体方块表面
@@ -27,7 +27,7 @@ public class ModEventsHandler {
 
         // 设置dullahan的生成规则
         event.register(
-                ModEntities.DULLAHAN.get(),
+                EntitiesRegistration.DULLAHAN.get(),
                 SpawnPlacements.Type.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 Mob::checkMobSpawnRules,
@@ -36,7 +36,7 @@ public class ModEventsHandler {
 
         // 设置blast_spider的生成规则
         event.register(
-                ModEntities.BLAST_SPIDER.get(),
+                EntitiesRegistration.BLAST_SPIDER.get(),
                 SpawnPlacements.Type.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 Mob::checkMobSpawnRules,
@@ -45,7 +45,7 @@ public class ModEventsHandler {
 
         // 设置hollow_thug_assault的生成规则
         event.register(
-                ModEntities.HOLLOW_THUG_ASSAULT.get(),
+                EntitiesRegistration.HOLLOW_THUG_ASSAULT.get(),
                 SpawnPlacements.Type.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 Mob::checkMobSpawnRules,

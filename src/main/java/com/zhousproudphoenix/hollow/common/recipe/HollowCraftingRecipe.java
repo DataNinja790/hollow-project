@@ -3,7 +3,7 @@ package com.zhousproudphoenix.hollow.common.recipe;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import com.zhousproudphoenix.hollow.common.registration.ModRecipes;
+import com.zhousproudphoenix.hollow.common.registration.RecipesRegistration;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
@@ -87,12 +87,12 @@ public class HollowCraftingRecipe implements Recipe<Container> {
 
     @Override
     public RecipeSerializer<?> getSerializer() {
-        return ModRecipes.HOLLOW_CRAFTING_SERIALIZER.get();
+        return RecipesRegistration.HOLLOW_CRAFTING_SERIALIZER.get();
     }
 
     @Override
     public RecipeType<?> getType() {
-        return ModRecipes.HOLLOW_CRAFTING.get();
+        return RecipesRegistration.HOLLOW_CRAFTING.get();
     }
 
     // =========================================================
