@@ -1,15 +1,19 @@
 package com.zhousproudphoenix.hollow.common.savedata;
 
 import com.zhousproudphoenix.hollow.common.data.HollowManagerData;
+import lombok.Data;
+import lombok.Getter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.storage.DimensionDataStorage;
 import org.jetbrains.annotations.NotNull;
 
+@Getter
 public class HollowManagerSaveData extends SavedData {
     // 存储在磁盘中的文件名
-    private static final String DATA_KEY = "hollow_manager";
+    public static final String DATA_KEY = "hollow_manager";
+
     // 存储的数据
     private final HollowManagerData hollowManagerData;
 
@@ -52,10 +56,5 @@ public class HollowManagerSaveData extends SavedData {
         DimensionDataStorage storage = overworld.getDataStorage();
         // 如果存在当前需要的磁盘文件，则通过load方法加载出来，否则new一个并返回
         return storage.computeIfAbsent(HollowManagerSaveData::load, HollowManagerSaveData::new, DATA_KEY);
-    }
-
-    // get和set方法
-    public HollowManagerData getHollowManagerData() {
-        return hollowManagerData;
     }
 }

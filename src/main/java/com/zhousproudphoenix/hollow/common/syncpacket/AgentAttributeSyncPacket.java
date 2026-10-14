@@ -51,7 +51,7 @@ public class AgentAttributeSyncPacket {
             if (player != null) {
                 player.getCapability(AGENT_ATTRIBUTE_CAPABILITY).ifPresent(clientData -> {
                     clientData.setEtherCorruption(this.agentAttributeData.getEtherCorruption());
-                    clientData.setEtherCorruptionRate(this.agentAttributeData.getEtherCorruptionRate());
+                    clientData.setEtherCorruptionTickThreshold(this.agentAttributeData.getEtherCorruptionTickThreshold());
                     clientData.setEtherRes(this.agentAttributeData.getEtherRes());
                     clientData.setHollowExplorationTickCount(this.agentAttributeData.getHollowExplorationTickCount());
                     clientData.setEtherCorruptionTickCount(this.agentAttributeData.getEtherCorruptionTickCount());

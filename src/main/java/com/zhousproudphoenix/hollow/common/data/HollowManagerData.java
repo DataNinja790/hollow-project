@@ -12,8 +12,12 @@ import java.util.List;
 
 @Data
 public class HollowManagerData implements IData {
-    private final List<HollowAttributeData> hollowAttributeDataList;
-    private Integer nextHollowSpawnTick;
+    // NBT 键名常量
+    public static final String NBT_HOLLOW_ATTRIBUTE_DATA_LIST = "hollowAttributeDataList";
+    public static final String NBT_NEXT_HOLLOW_SPAWN_TICK = "nextHollowSpawnTick";
+
+    private final List<HollowAttributeData> hollowAttributeDataList;    // 空洞数据列表
+    private Integer nextHollowSpawnTick;                                // 下一次空洞生成的tick
 
     public HollowManagerData() {
         hollowAttributeDataList = new ArrayList<>();
@@ -25,23 +29,23 @@ public class HollowManagerData implements IData {
         ListTag listTag = new ListTag();
         for (HollowAttributeData data : hollowAttributeDataList) {
             CompoundTag itemTag = new CompoundTag();
-            data.saveNBT(itemTag); // 假设你的数据类有 saveNBT
+            data.saveNBT(itemTag);
             listTag.add(itemTag);
         }
-        tag.put("hollowAttributeDataList", listTag);
-        tag.putInt("nextHollowSpawnTick", nextHollowSpawnTick);
+        tag.put(NBT_HOLLOW_ATTRIBUTE_DATA_LIST, listTag);
+        tag.putInt(NBT_NEXT_HOLLOW_SPAWN_TICK, nextHollowSpawnTick);
     }
 
     @Override
     public void loadNBT(CompoundTag tag) {
         hollowAttributeDataList.clear();
-        ListTag listTag = tag.getList("hollowAttributeDataList", Tag.TAG_COMPOUND);
+        ListTag listTag = tag.getList(NBT_HOLLOW_ATTRIBUTE_DATA_LIST, Tag.TAG_COMPOUND);
         for (int i = 0; i < listTag.size(); i++) {
-            HollowAttributeData data = new HollowAttributeData();
-            data.loadNBT(listTag.getCompound(i));
-            hollowAttributeDataList.add(data);
+            HollowAttributeData hollowAttributeData = new HollowAttributeData();
+            hollowAttributeData.loadNBT(listTag.getCompound(i));
+            hollowAttributeDataList.add(hollowAttributeData);
         }
-        nextHollowSpawnTick = tag.getInt("nextHollowSpawnTick");
+        nextHollowSpawnTick = tag.getInt(NBT_NEXT_HOLLOW_SPAWN_TICK);
     }
 
     @Override

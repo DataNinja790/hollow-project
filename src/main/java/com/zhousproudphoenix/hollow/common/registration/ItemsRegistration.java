@@ -7,6 +7,7 @@ import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.dullahan.Dull
 import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.tyrfing.TyrfingConfig;
 import com.zhousproudphoenix.hollow.common.entity.monster.humanoid.hollow_thug_assault.HollowThugAssaultConfig;
 import com.zhousproudphoenix.hollow.common.item.*;
+import com.zhousproudphoenix.hollow.common.item.armoritem.etherward.EtherWardArmorItem;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.*;
@@ -102,19 +103,19 @@ public class ItemsRegistration {
 
     // 御以太头盔
     public static final RegistryObject<Item> ETHER_HELMET = ITEMS.register("ether_ward_helmet",
-            () -> new EtherWardArmorItem(EtherWardArmor.ETHER_WARD, ArmorItem.Type.HELMET, new Item.Properties()));
+            () -> new EtherWardArmorItem(ArmorItem.Type.HELMET, new Item.Properties()));
 
     // 御以太胸甲
     public static final RegistryObject<Item> ETHER_CHESTPLATE = ITEMS.register("ether_ward_chestplate",
-            () -> new EtherWardArmorItem(EtherWardArmor.ETHER_WARD, ArmorItem.Type.CHESTPLATE, new Item.Properties()));
+            () -> new EtherWardArmorItem(ArmorItem.Type.CHESTPLATE, new Item.Properties()));
 
     // 御以太腿甲
     public static final RegistryObject<Item> ETHER_LEGGINGS = ITEMS.register("ether_ward_leggings",
-            () -> new EtherWardArmorItem(EtherWardArmor.ETHER_WARD, ArmorItem.Type.LEGGINGS, new Item.Properties()));
+            () -> new EtherWardArmorItem(ArmorItem.Type.LEGGINGS, new Item.Properties()));
 
     // 御以太靴
     public static final RegistryObject<Item> ETHER_BOOTS = ITEMS.register("ether_ward_boots",
-            () -> new EtherWardArmorItem(EtherWardArmor.ETHER_WARD, ArmorItem.Type.BOOTS, new Item.Properties()));
+            () -> new EtherWardArmorItem(ArmorItem.Type.BOOTS, new Item.Properties()));
 
     //基础药粉末
     public  static final RegistryObject<Item> BASIC_DRUG_POWDER = ITEMS.register("basic_drug_powder",

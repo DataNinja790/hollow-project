@@ -1,4 +1,4 @@
-package com.zhousproudphoenix.hollow.common.event.binding;
+package com.zhousproudphoenix.hollow.common.event.handler;
 
 import com.zhousproudphoenix.hollow.Hollow;
 import com.zhousproudphoenix.hollow.common.registration.EntitiesRegistration;
@@ -14,7 +14,7 @@ import net.minecraftforge.fml.common.Mod;
  * id和属性绑定（如果是需要前后端数据一致的在这里绑定）
  */
 @Mod.EventBusSubscriber(modid = Hollow.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
-public class ModEventSubscriber {
+public class ModEventSubscriberHandler {
     /**
      * 把属性绑定到实体上
      * @param event 接受的消息

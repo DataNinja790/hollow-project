@@ -1,4 +1,4 @@
-package com.zhousproudphoenix.hollow.common.item;
+package com.zhousproudphoenix.hollow.common.item.armoritem.etherward;
 
 import com.zhousproudphoenix.hollow.Hollow;
 import com.zhousproudphoenix.hollow.common.registration.ItemsRegistration;
@@ -12,9 +12,18 @@ import org.jetbrains.annotations.NotNull;
 
 public enum EtherWardArmor implements ArmorMaterial {
     // 材质名称（全小写），总耐久系数，各部位防御力[靴子, 腿甲, 胸甲, 头盔]，附魔能力，装备音效，韧性，击退抗性，修复材料
-    ETHER_WARD("ether_ward", 33, new int[]{3, 6, 8, 3}, 15,
-            SoundEvents.ARMOR_EQUIP_DIAMOND, 2.0F, 0.0F,
-            () -> Ingredient.of(ItemsRegistration.MILD_ETHER_CRYSTAL.get()), new float[]{0.3f, 0.6f, 0.4f, 0.2f});
+    ETHER_WARD(
+            "ether_ward",
+            33, new int[] { 3, 6, 8, 3 },
+            15,
+            SoundEvents.ARMOR_EQUIP_DIAMOND,
+            2.0F,
+            0.0F,
+            () -> Ingredient.of(ItemsRegistration.MILD_ETHER_CRYSTAL.get()),
+            new float[] { 0.3f, 0.6f, 0.4f, 0.2f }
+    );
+
+    private static final int[] BASE_DURABILITY = new int[] { 13, 15, 16, 11 };
 
     private final String name;
     private final int durabilityMultiplier;
@@ -25,9 +34,6 @@ public enum EtherWardArmor implements ArmorMaterial {
     private final float knockbackResistance;
     private final MessagePassingQueue.Supplier<Ingredient> repairIngredient;
     private final float[] armorEtherRes;
-
-    // 对应原版 1.20.1 的各部位基础耐久度数组
-    private static final int[] BASE_DURABILITY = new int[]{13, 15, 16, 11};
 
     EtherWardArmor(String name,
                    int durabilityMultiplier,
