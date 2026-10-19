@@ -29,7 +29,8 @@ public class DullahanChaseGoal extends Goal {
 
     @Override
     public boolean canUse() {
-        return dullahanEntity.getTarget() != null;
+        LivingEntity target = this.dullahanEntity.getTarget();
+        return target != null && target.isAlive();
     }
 
     @Override
@@ -46,8 +47,7 @@ public class DullahanChaseGoal extends Goal {
     @Override
     public boolean canContinueToUse() {
         LivingEntity target = dullahanEntity.getTarget();
-        return target != null
-                && dullahanEntity.getServerStatus() == CHASE_STATUS;
+        return target != null && dullahanEntity.getServerStatus() == CHASE_STATUS;
     }
 
     @Override

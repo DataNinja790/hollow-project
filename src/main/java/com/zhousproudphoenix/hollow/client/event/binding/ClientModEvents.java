@@ -6,10 +6,10 @@ import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.blastspider.B
 import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.dullahan.DullahanRenderer;
 import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.tyrfing.TyrfingRenderer;
 import com.zhousproudphoenix.hollow.common.entity.monster.humanoid.hollow_thug_assault.HollowThugAssaultRenderer;
-import com.zhousproudphoenix.hollow.common.entity.tracker.hollowseeker.HollowSeekerConfig;
-import com.zhousproudphoenix.hollow.common.entity.tracker.hollowseeker.HollowSeekerModel;
-import com.zhousproudphoenix.hollow.common.entity.tracker.hollowseeker.HollowSeekerRenderer;
-import com.zhousproudphoenix.hollow.common.entity.trap.ethercrystal.EtherCrystalRenderer;
+import com.zhousproudphoenix.hollow.common.entity.projectile.hollowseeker.HollowSeekerConfig;
+import com.zhousproudphoenix.hollow.common.entity.projectile.hollowseeker.HollowSeekerModel;
+import com.zhousproudphoenix.hollow.common.entity.projectile.hollowseeker.HollowSeekerRenderer;
+import com.zhousproudphoenix.hollow.common.entity.misc.ethercrystal.EtherCrystalRenderer;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
@@ -17,7 +17,7 @@ import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-import static com.zhousproudphoenix.hollow.common.entity.tracker.hollowseeker.HollowSeekerConfig.HOLLOW_SEEKER_ID;
+import static com.zhousproudphoenix.hollow.common.entity.projectile.hollowseeker.HollowSeekerConfig.HOLLOW_SEEKER_ID;
 
 /**
  * id和渲染器绑定（所有的东西都是这里用id和渲染器绑定）

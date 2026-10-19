@@ -1,6 +1,6 @@
 package com.zhousproudphoenix.hollow.common.entity.monster.ethereal.blastspider;
 
-import com.zhousproudphoenix.hollow.common.utils.ResourceUtils;
+import com.zhousproudphoenix.hollow.common.util.ResourceUtils;
 
 public class BlastSpiderConfig {
     // 爆炸蜘蛛id

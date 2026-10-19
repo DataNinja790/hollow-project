@@ -9,10 +9,10 @@ import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.tyrfing.Tyrfi
 import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.tyrfing.TyrfingEntity;
 import com.zhousproudphoenix.hollow.common.entity.monster.humanoid.hollow_thug_assault.HollowThugAssaultConfig;
 import com.zhousproudphoenix.hollow.common.entity.monster.humanoid.hollow_thug_assault.HollowThugAssaultEntity;
-import com.zhousproudphoenix.hollow.common.entity.tracker.hollowseeker.HollowSeekerConfig;
-import com.zhousproudphoenix.hollow.common.entity.tracker.hollowseeker.HollowSeekerEntity;
-import com.zhousproudphoenix.hollow.common.entity.trap.ethercrystal.EtherCrystalConfig;
-import com.zhousproudphoenix.hollow.common.entity.trap.ethercrystal.EtherCrystalEntity;
+import com.zhousproudphoenix.hollow.common.entity.projectile.hollowseeker.HollowSeekerConfig;
+import com.zhousproudphoenix.hollow.common.entity.projectile.hollowseeker.HollowSeekerEntity;
+import com.zhousproudphoenix.hollow.common.entity.misc.ethercrystal.EtherCrystalConfig;
+import com.zhousproudphoenix.hollow.common.entity.misc.ethercrystal.EtherCrystalEntity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraftforge.eventbus.api.IEventBus;

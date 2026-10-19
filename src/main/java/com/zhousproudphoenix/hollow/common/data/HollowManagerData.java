@@ -1,6 +1,6 @@
 package com.zhousproudphoenix.hollow.common.data;
 
-import com.zhousproudphoenix.hollow.common.utils.MathUtils;
+import com.zhousproudphoenix.hollow.common.util.MathUtils;
 import lombok.Data;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;

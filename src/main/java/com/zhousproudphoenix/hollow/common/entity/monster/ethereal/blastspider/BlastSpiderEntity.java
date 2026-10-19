@@ -4,6 +4,7 @@ import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.BaseEtherealE
 import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.blastspider.goal.BlastSpiderBoomGoal;
 import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.blastspider.goal.BlastSpiderChaseGoal;
 import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.blastspider.goal.BlastSpiderNowBoomGoal;
+import lombok.Data;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -167,11 +168,14 @@ public class BlastSpiderEntity extends BaseEtherealEntity implements GeoEntity {
         AnimationController<?> controller = event.getController();
         if (start == BlastSpiderConfig.NOW_BOOM_STATUS) {
             controller.setAnimation(NOW_BOOM_ATTACK_ANIM);
-        } else if (start == BlastSpiderConfig.BOOM_STATUS) {
+        }
+        else if (start == BlastSpiderConfig.BOOM_STATUS) {
             controller.setAnimation(BOOM_ATTACK_ANIM);
-        } else if (event.isMoving()) {
+        }
+        else if (event.isMoving()) {
             controller.setAnimation(WANDER_ANIM);
-        } else {
+        }
+        else {
             controller.setAnimation(STANDBY_ANIM);
         }
         return PlayState.CONTINUE;

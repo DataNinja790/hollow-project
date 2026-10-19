@@ -1,8 +1,8 @@
 package com.zhousproudphoenix.hollow.common.registration;
 
 import com.zhousproudphoenix.hollow.Hollow;
-import com.zhousproudphoenix.hollow.common.RecipePayload.SelectHollowRecipePayload;
-import com.zhousproudphoenix.hollow.common.syncpacket.AgentAttributeSyncPacket;
+import com.zhousproudphoenix.hollow.common.network.recipepayload.SelectHollowRecipePayload;
+import com.zhousproudphoenix.hollow.common.network.syncpacket.AgentAttributeSyncPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.network.NetworkDirection;

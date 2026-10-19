@@ -2,7 +2,7 @@ package com.zhousproudphoenix.hollow.common.entity.monster.ethereal.dullahan.goa
 
 import com.zhousproudphoenix.hollow.common.registration.EntitiesRegistration;
 import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.dullahan.DullahanEntity;
-import com.zhousproudphoenix.hollow.common.entity.trap.ethercrystal.EtherCrystalEntity;
+import com.zhousproudphoenix.hollow.common.entity.misc.ethercrystal.EtherCrystalEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.Goal;

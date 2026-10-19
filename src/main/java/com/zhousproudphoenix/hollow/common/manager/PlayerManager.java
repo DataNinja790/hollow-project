@@ -1,6 +1,5 @@
 package com.zhousproudphoenix.hollow.common.manager;
 
-import com.mojang.authlib.Agent;
 import com.zhousproudphoenix.hollow.common.data.AgentAttributeData;
 import com.zhousproudphoenix.hollow.common.data.EtherCorruptionState;
 import com.zhousproudphoenix.hollow.common.data.HollowAttributeData;
@@ -9,9 +8,8 @@ import com.zhousproudphoenix.hollow.common.registration.BlocksRegistration;
 import com.zhousproudphoenix.hollow.common.registration.EffectsRegistration;
 import com.zhousproudphoenix.hollow.common.registration.MessagesRegistration;
 import com.zhousproudphoenix.hollow.common.savedata.HollowManagerSaveData;
-import com.zhousproudphoenix.hollow.common.syncpacket.AgentAttributeSyncPacket;
-import com.zhousproudphoenix.hollow.common.utils.BiomeUtils;
-import net.minecraft.resources.ResourceKey;
+import com.zhousproudphoenix.hollow.common.network.syncpacket.AgentAttributeSyncPacket;
+import com.zhousproudphoenix.hollow.common.util.BiomeUtils;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -19,7 +17,6 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.biome.Biome;
 import net.minecraftforge.common.util.LazyOptional;
 
 import javax.annotation.Nullable;

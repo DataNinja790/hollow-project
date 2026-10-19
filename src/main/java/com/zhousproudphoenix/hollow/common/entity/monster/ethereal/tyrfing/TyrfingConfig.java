@@ -1,6 +1,6 @@
 package com.zhousproudphoenix.hollow.common.entity.monster.ethereal.tyrfing;
 
-import com.zhousproudphoenix.hollow.common.utils.ResourceUtils;
+import com.zhousproudphoenix.hollow.common.util.ResourceUtils;
 
 public class TyrfingConfig {
     private TyrfingConfig() {}

@@ -38,8 +38,7 @@ public class BlastSpiderChaseGoal extends Goal {
     public void start() {
         lastTargetPos = Vec3.ZERO;
         blastSpiderEntity.setServerStatus(CHASE_STATUS);
-        // 设置接下来的攻击方式  random.nextInt(2) % 2 == 0 ? BOOM_STATUS : NOW_BOOM_STATUS
-        blastSpiderEntity.setNextAttackStyle(BOOM_STATUS);
+        blastSpiderEntity.setNextAttackStyle(random.nextInt(2) % 2 == 0 ? BOOM_STATUS : NOW_BOOM_STATUS);
     }
 
     @Override

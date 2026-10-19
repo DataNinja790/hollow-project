@@ -1,6 +1,6 @@
 package com.zhousproudphoenix.hollow.common.entity.monster.ethereal.dullahan;
 
-import com.zhousproudphoenix.hollow.common.utils.ResourceUtils;
+import com.zhousproudphoenix.hollow.common.util.ResourceUtils;
 
 public class DullahanConfig {
     // 杜拉罕的注册名称

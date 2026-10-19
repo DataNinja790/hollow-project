@@ -1,6 +1,6 @@
 package com.zhousproudphoenix.hollow.common.entity.monster.humanoid.hollow_thug_assault;
 
-import com.zhousproudphoenix.hollow.common.utils.ResourceUtils;
+import com.zhousproudphoenix.hollow.common.util.ResourceUtils;
 
 public class HollowThugAssaultConfig {
     // 杜拉罕的注册名称

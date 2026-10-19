@@ -1,7 +1,7 @@
 package com.zhousproudphoenix.hollow.common.item;
 
 import com.zhousproudphoenix.hollow.common.savedata.HollowManagerSaveData;
-import com.zhousproudphoenix.hollow.common.entity.tracker.hollowseeker.HollowSeekerEntity;
+import com.zhousproudphoenix.hollow.common.entity.projectile.hollowseeker.HollowSeekerEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;

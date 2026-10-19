@@ -1,7 +1,9 @@
 package com.zhousproudphoenix.hollow.common.entity.monster.ethereal.tyrfing;
 
 import com.zhousproudphoenix.hollow.Hollow;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
 import software.bernie.geckolib.model.GeoModel;
 
 /**
@@ -41,5 +43,16 @@ public class TyrfingModel extends GeoModel<TyrfingEntity> {
     @Override
     public ResourceLocation getAnimationResource(TyrfingEntity tyrfingEntity) {
         return animationRl;
+    }
+
+    /**
+     *
+     * @param tyrfingEntity 实体
+     * @param textureLocation 纹理文件
+     * @return 渲染类型
+     */
+    @Override
+    public RenderType getRenderType(TyrfingEntity tyrfingEntity, ResourceLocation textureLocation) {
+        return RenderType.entityCutout(getTextureResource(tyrfingEntity));
     }
 }
