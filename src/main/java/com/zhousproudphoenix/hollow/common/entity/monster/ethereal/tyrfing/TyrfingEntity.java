@@ -1,6 +1,6 @@
 package com.zhousproudphoenix.hollow.common.entity.monster.ethereal.tyrfing;
 
-import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.BaseEtherealEntity;
+import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.base.BaseEtherealEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -19,7 +19,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
-import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animation.AnimationController;
@@ -36,7 +35,7 @@ import static net.minecraft.server.MinecraftServer.MS_PER_TICK;
  * 提尔锋怪物实体类
  * 有怪物行为和属性
  */
-public class TyrfingEntity extends BaseEtherealEntity implements GeoEntity {
+public class TyrfingEntity extends BaseEtherealEntity {
     // 初始化动画缓存
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 

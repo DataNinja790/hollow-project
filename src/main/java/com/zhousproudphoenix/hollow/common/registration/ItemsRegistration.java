@@ -5,7 +5,7 @@ import com.zhousproudphoenix.hollow.common.constant.ItemConstant;
 import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.blastspider.BlastSpiderConfig;
 import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.dullahan.DullahanConfig;
 import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.tyrfing.TyrfingConfig;
-import com.zhousproudphoenix.hollow.common.entity.monster.humanoid.hollow_thug_assault.HollowThugAssaultConfig;
+import com.zhousproudphoenix.hollow.common.entity.monster.humanoid.hollowthugassault.HollowThugAssaultConfig;
 import com.zhousproudphoenix.hollow.common.item.*;
 import com.zhousproudphoenix.hollow.common.item.armoritem.etherward.EtherWardArmorItem;
 import net.minecraft.world.entity.EntityType;

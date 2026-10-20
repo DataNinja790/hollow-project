@@ -1,5 +1,6 @@
-package com.zhousproudphoenix.hollow.common.entity.monster.ethereal;
+package com.zhousproudphoenix.hollow.common.entity.monster.ethereal.base;
 
+import com.zhousproudphoenix.hollow.common.entity.monster.base.BaseMonsterEntity;
 import com.zhousproudphoenix.hollow.common.registration.BiomesRegistration;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -15,7 +16,7 @@ import org.jetbrains.annotations.NotNull;
 /**
  * 以骸的父类，有以骸的通用逻辑
  */
-public abstract class BaseEtherealEntity extends Monster {
+public abstract class BaseEtherealEntity extends BaseMonsterEntity {
     protected BaseEtherealEntity(EntityType<? extends Monster> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
     }

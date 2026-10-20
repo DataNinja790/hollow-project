@@ -1,4 +1,4 @@
-package com.zhousproudphoenix.hollow.common.entity.monster.humanoid.hollow_thug_assault;
+package com.zhousproudphoenix.hollow.common.entity.monster.humanoid.hollowthugassault;
 
 import com.zhousproudphoenix.hollow.common.util.ResourceUtils;
 
@@ -44,7 +44,7 @@ public class HollowThugAssaultConfig {
     public static final int BASIC_ATTACK_DAMAGE_TICK = 10;
 
     // 动画控制器名称
-    public static final String ANIMATION_CONTROLLER_NAME = HOLLOW_THUG_ASSAULT_ID + "_animation_controller";       // 基础动画控制（行走动画）
+    public static final String ANIMATION_CONTROLLER_NAME = HOLLOW_THUG_ASSAULT_ID + "_animation_controller";
 
     // 实体状态
     public static final byte STANDBY_STATUS = -1;                   // 待机状态

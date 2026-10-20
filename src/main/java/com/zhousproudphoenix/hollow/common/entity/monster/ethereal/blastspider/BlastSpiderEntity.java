@@ -1,10 +1,9 @@
 package com.zhousproudphoenix.hollow.common.entity.monster.ethereal.blastspider;
 
-import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.BaseEtherealEntity;
+import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.base.BaseEtherealEntity;
 import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.blastspider.goal.BlastSpiderBoomGoal;
 import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.blastspider.goal.BlastSpiderChaseGoal;
 import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.blastspider.goal.BlastSpiderNowBoomGoal;
-import lombok.Data;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -21,7 +20,6 @@ import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animation.AnimationController;
@@ -31,7 +29,7 @@ import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import static com.zhousproudphoenix.hollow.common.entity.monster.ethereal.dullahan.DullahanConfig.*;
 
-public class BlastSpiderEntity extends BaseEtherealEntity implements GeoEntity {
+public class BlastSpiderEntity extends BaseEtherealEntity {
     // 初始化动画缓存
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 

@@ -1,8 +1,7 @@
 package com.zhousproudphoenix.hollow.common.entity.monster.ethereal.dullahan;
 
-import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.BaseEtherealEntity;
+import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.base.BaseEtherealEntity;
 import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.dullahan.goal.*;
-import lombok.Data;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -16,7 +15,6 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animation.AnimationController;
@@ -29,7 +27,7 @@ import java.util.List;
 
 import static com.zhousproudphoenix.hollow.common.entity.monster.ethereal.dullahan.DullahanConfig.*;
 
-public class DullahanEntity extends BaseEtherealEntity implements GeoEntity {
+public class DullahanEntity extends BaseEtherealEntity {
     // 初始化动画缓存
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
