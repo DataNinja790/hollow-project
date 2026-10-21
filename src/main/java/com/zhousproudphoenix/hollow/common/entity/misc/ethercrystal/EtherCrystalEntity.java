@@ -1,6 +1,6 @@
 package com.zhousproudphoenix.hollow.common.entity.misc.ethercrystal;
 
-import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.BaseEtherealEntity;
+import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.base.BaseEtherealEntity;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;

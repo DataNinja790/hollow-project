@@ -1,7 +1,7 @@
-package com.zhousproudphoenix.hollow.common.entity.monster.humanoid.hollow_thug_assault.goal;
+package com.zhousproudphoenix.hollow.common.entity.monster.humanoid.hollowthugassault.goal;
 
-import com.zhousproudphoenix.hollow.common.entity.monster.humanoid.hollow_thug_assault.HollowThugAssaultConfig;
-import com.zhousproudphoenix.hollow.common.entity.monster.humanoid.hollow_thug_assault.HollowThugAssaultEntity;
+import com.zhousproudphoenix.hollow.common.entity.monster.humanoid.hollowthugassault.HollowThugAssaultConfig;
+import com.zhousproudphoenix.hollow.common.entity.monster.humanoid.hollowthugassault.HollowThugAssaultEntity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.Goal;

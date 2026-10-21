@@ -5,7 +5,7 @@ import com.zhousproudphoenix.hollow.common.registration.EntitiesRegistration;
 import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.blastspider.BlastSpiderEntity;
 import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.dullahan.DullahanEntity;
 import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.tyrfing.TyrfingEntity;
-import com.zhousproudphoenix.hollow.common.entity.monster.humanoid.hollow_thug_assault.HollowThugAssaultEntity;
+import com.zhousproudphoenix.hollow.common.entity.monster.humanoid.hollowthugassault.HollowThugAssaultEntity;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;

@@ -19,7 +19,7 @@ public class HollowSeekerRenderer extends EntityRenderer<HollowSeekerEntity> {
 
     public HollowSeekerRenderer(EntityRendererProvider.Context context) {
         super(context);
-        this.model = new HollowSeekerModel<>(context.bakeLayer(ClientModEvents.HOLLOW_SEEKER_LAYER));
+        model = new HollowSeekerModel<>(context.bakeLayer(ClientModEvents.HOLLOW_SEEKER_LAYER));
     }
 
     /**
@@ -38,20 +38,17 @@ public class HollowSeekerRenderer extends EntityRenderer<HollowSeekerEntity> {
                        PoseStack poseStack,
                        MultiBufferSource buffer,
                        int packedLight) {
-        poseStack.pushPose(); // 保存当前的矩阵状态
-
-        // 【核心魔法】：这行代码强制模型始终面向玩家的摄像机！也就是原版“末影眼”的实现原理。
-        poseStack.mulPose(this.entityRenderDispatcher.cameraOrientation());
-
+        // 保存当前的矩阵状态
+        poseStack.pushPose();
+        // 强制模型始终面向玩家
+        poseStack.mulPose(entityRenderDispatcher.cameraOrientation());
         // 获取渲染缓冲区 (告诉游戏用什么材质去画这个模型)
-        VertexConsumer vertexConsumer = buffer.getBuffer(this.model.renderType(TEXTURE));
-
-        // 调用模型类的绘制方法，把这层“纸片”画出来
-        this.model.renderToBuffer(poseStack, vertexConsumer, packedLight, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
-
-        poseStack.popPose(); // 恢复矩阵状态，防止影响其他实体的渲染
-
-        // 调用父类的渲染逻辑 (比如在 F3+B 时显示实体的白色碰撞箱框线)
+        VertexConsumer vertexConsumer = buffer.getBuffer(model.renderType(TEXTURE));
+        // 绘制
+        model.renderToBuffer(poseStack, vertexConsumer, packedLight, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
+        // 恢复矩阵状态，防止影响其他实体的渲染
+        poseStack.popPose();
+        // 调用父类的渲染逻辑
         super.render(entity, entityYaw, partialTicks, poseStack, buffer, packedLight);
     }
 

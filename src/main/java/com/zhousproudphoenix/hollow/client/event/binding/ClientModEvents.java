@@ -1,11 +1,14 @@
 package com.zhousproudphoenix.hollow.client.event.binding;
 
 import com.zhousproudphoenix.hollow.Hollow;
+import com.zhousproudphoenix.hollow.common.entity.monster.base.MonsterModel;
+import com.zhousproudphoenix.hollow.common.entity.monster.base.MonsterRenderer;
+import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.base.EtherealModel;
+import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.blastspider.BlastSpiderConfig;
+import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.dullahan.DullahanConfig;
+import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.tyrfing.TyrfingConfig;
+import com.zhousproudphoenix.hollow.common.entity.monster.humanoid.hollowthugassault.HollowThugAssaultConfig;
 import com.zhousproudphoenix.hollow.common.registration.EntitiesRegistration;
-import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.blastspider.BlastSpiderRenderer;
-import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.dullahan.DullahanRenderer;
-import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.tyrfing.TyrfingRenderer;
-import com.zhousproudphoenix.hollow.common.entity.monster.humanoid.hollow_thug_assault.HollowThugAssaultRenderer;
 import com.zhousproudphoenix.hollow.common.entity.projectile.hollowseeker.HollowSeekerConfig;
 import com.zhousproudphoenix.hollow.common.entity.projectile.hollowseeker.HollowSeekerModel;
 import com.zhousproudphoenix.hollow.common.entity.projectile.hollowseeker.HollowSeekerRenderer;
@@ -45,11 +48,17 @@ public class ClientModEvents {
      */
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerEntityRenderer(EntitiesRegistration.TYRFING.get(), TyrfingRenderer::new);
-        event.registerEntityRenderer(EntitiesRegistration.DULLAHAN.get(), DullahanRenderer::new);
-        event.registerEntityRenderer(EntitiesRegistration.HOLLOW_THUG_ASSAULT.get(), HollowThugAssaultRenderer::new);
+        event.registerEntityRenderer(EntitiesRegistration.TYRFING.get(),
+                context -> new MonsterRenderer<>(context, new EtherealModel<>(TyrfingConfig.ENTITY_ID)));
+        event.registerEntityRenderer(EntitiesRegistration.DULLAHAN.get(),
+                context -> new MonsterRenderer<>(context, new EtherealModel<>(DullahanConfig.DULLAHAN_ID)));
+        event.registerEntityRenderer(EntitiesRegistration.BLAST_SPIDER.get(),
+                context -> new MonsterRenderer<>(context, new EtherealModel<>(BlastSpiderConfig.BLAST_SPIDER_ID)));
+
+        event.registerEntityRenderer(EntitiesRegistration.HOLLOW_THUG_ASSAULT.get(),
+                context -> new MonsterRenderer<>(context, new MonsterModel<>(HollowThugAssaultConfig.HOLLOW_THUG_ASSAULT_ID)));
+
         event.registerEntityRenderer(EntitiesRegistration.ETHER_CRYSTAL.get(), EtherCrystalRenderer::new);
-        event.registerEntityRenderer(EntitiesRegistration.BLAST_SPIDER.get(), BlastSpiderRenderer::new);
         event.registerEntityRenderer(EntitiesRegistration.HOLLOW_SEEKER.get(), HollowSeekerRenderer::new);
     }
 }

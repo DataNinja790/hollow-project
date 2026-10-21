@@ -1,7 +1,10 @@
-package com.zhousproudphoenix.hollow.common.entity.monster.humanoid.hollow_thug_assault;
+package com.zhousproudphoenix.hollow.common.entity.monster.humanoid.hollowthugassault;
 
-import com.zhousproudphoenix.hollow.common.entity.monster.humanoid.hollow_thug_assault.goal.ThugAssaultBasicAttackGoal;
-import com.zhousproudphoenix.hollow.common.entity.monster.humanoid.hollow_thug_assault.goal.ThugAssaultChaseGoal;
+import com.zhousproudphoenix.hollow.common.entity.monster.base.BaseMonsterEntity;
+import com.zhousproudphoenix.hollow.common.entity.monster.humanoid.hollowthugassault.goal.ThugAssaultBasicAttackGoal;
+import com.zhousproudphoenix.hollow.common.entity.monster.humanoid.hollowthugassault.goal.ThugAssaultChaseGoal;
+import lombok.Getter;
+import lombok.Setter;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -18,7 +21,6 @@ import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animation.AnimationController;
@@ -27,9 +29,11 @@ import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
-import static com.zhousproudphoenix.hollow.common.entity.monster.humanoid.hollow_thug_assault.HollowThugAssaultConfig.STANDBY_STATUS;
+import static com.zhousproudphoenix.hollow.common.entity.monster.humanoid.hollowthugassault.HollowThugAssaultConfig.STANDBY_STATUS;
 
-public class HollowThugAssaultEntity extends Monster implements GeoEntity {
+@Getter
+@Setter
+public class HollowThugAssaultEntity extends BaseMonsterEntity {
     // 初始化动画缓存
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
@@ -157,11 +161,14 @@ public class HollowThugAssaultEntity extends Monster implements GeoEntity {
         AnimationController<?> controller = event.getController();
         if (start == HollowThugAssaultConfig.BASIC_ATTACK_STATUS) {
             controller.setAnimation(BASIC_ATTACK_ANIM);
-        } else if (start == HollowThugAssaultConfig.CHASE_STATUS) {
+        }
+        else if (start == HollowThugAssaultConfig.CHASE_STATUS) {
             controller.setAnimation(CHASE_ANIM);
-        } else if (event.isMoving()) {
+        }
+        else if (event.isMoving()) {
             controller.setAnimation(WALK_ANIM);
-        } else {
+        }
+        else {
             controller.setAnimation(STANDBY_ANIM);
         }
         return PlayState.CONTINUE;
@@ -219,13 +226,5 @@ public class HollowThugAssaultEntity extends Monster implements GeoEntity {
      */
     public void hitTarget(double repel, double scope) {
         hitTarget((float) getAttributeValue(Attributes.ATTACK_DAMAGE), repel, scope);
-    }
-
-    public byte getServerStatus() {
-        return serverStatus;
-    }
-
-    public void setServerStatus(byte serverStatus) {
-        this.serverStatus = serverStatus;
     }
 }
