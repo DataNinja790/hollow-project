@@ -3,17 +3,17 @@ package com.zhousproudphoenix.hollow.common.entity.monster.humanoid.hollow_thug_
 import com.zhousproudphoenix.hollow.common.util.ResourceUtils;
 
 public class HollowThugAssaultConfig {
-    // 杜拉罕的注册名称
+    // 偷猎者的注册名称
     public final static String HOLLOW_THUG_ASSAULT_ID = "hollow_thug_assault";
 
     // 实体属性
     public final static Double MAX_HEALTH = 40.0D;                      // 初始血量
     public final static Double MOVEMENT_SPEED = 0.3D;                   // 初始移动速度
-    public final static Double ATTACK_DAMAGE = 20.0D;                   // 初始伤害
-    public final static Double FOLLOW_RANGE = 20.0D;                    // 初始追踪范围
+    public final static Double ATTACK_DAMAGE = 10.0D;                   // 初始伤害
+    public final static Double FOLLOW_RANGE = 16.0D;                    // 初始追踪范围
     public static final double KNOCKBACK_RESISTANCE = 1D;               // 初始击退抗性（为100%，霸体）
     public static final Double ATTACK_CHASE_MULTIPLIER = 2.5D;          // 攻击状态下的ai移速倍率
-    public static final Float LOOK_DISTANCE = 10.0F;                    // 注视距离（单位是格子）
+    public static final Float LOOK_DISTANCE = 32.0F;                    // 注视距离（单位是格子）
     public static final Double STROLL_SPEED_MODIFIER = 1.0D;            // 怪物在闲逛状态下的ai速度倍率
     public static final Integer TARGET_SCAN_INTERVAL = 5;               // 扫描周围其它生物的时间间隔
     public static final float ATTACK_RADIUS = 9F;                       // 攻击范围

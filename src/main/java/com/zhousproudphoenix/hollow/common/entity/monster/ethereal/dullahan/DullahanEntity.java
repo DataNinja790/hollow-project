@@ -2,7 +2,6 @@ package com.zhousproudphoenix.hollow.common.entity.monster.ethereal.dullahan;
 
 import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.BaseEtherealEntity;
 import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.dullahan.goal.*;
-import lombok.Data;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -228,7 +227,7 @@ public class DullahanEntity extends BaseEtherealEntity implements GeoEntity {
                 // 设置初始移动速度
                 .add(Attributes.MOVEMENT_SPEED, MOVEMENT_SPEED)
                 // 设置初始伤害
-                .add(Attributes.ATTACK_DAMAGE, DullahanConfig.ATTACK_DAMAGE)
+                .add(Attributes.ATTACK_DAMAGE, DullahanConfig.BASIC_ATTACK_DAMAGE)
                 // 设置初始追踪范围
                 .add(Attributes.FOLLOW_RANGE, DullahanConfig.FOLLOW_RANGE)
                 // 设置击退抗性
@@ -278,7 +277,24 @@ public class DullahanEntity extends BaseEtherealEntity implements GeoEntity {
      * @param scope   出害范围（单位：格）
      */
     public void hitTarget(double repel, double scope) {
-        hitTarget((float) getAttributeValue(Attributes.ATTACK_DAMAGE), repel, scope);
+        hitTarget(getAttackDamage(), repel, scope);
+    }
+
+    /**
+     * 根据当前攻击状态返回对应的伤害值
+     * @return 对应攻击的伤害值
+     */
+    public float getAttackDamage() {
+        if (serverStatus == BASIC_ATTACK_STATUS) {
+            return BASIC_ATTACK_DAMAGE;
+        }
+        else if (serverStatus == CHARGING_THRUST_ATTACK_STATUS) {
+            return CHARGING_THRUST_ATTACK_DAMAGE;
+        }
+        else if (serverStatus == SHIELD_SWEEP_ATTACK_STATUS) {
+            return SHIELD_SWEEP_ATTACK_DAMAGE;
+        }
+        return SHIELD_BASH_ATTACK_DAMAGE;
     }
 
     /**

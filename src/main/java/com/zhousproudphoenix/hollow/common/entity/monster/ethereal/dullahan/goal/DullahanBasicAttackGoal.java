@@ -55,12 +55,7 @@ public class DullahanBasicAttackGoal extends Goal {
             LivingEntity target = dullahanEntity.getTarget();
             // 检查目标是否在范围内且目标存活
             if (target != null && dullahanEntity.distanceToSqr(target) <= 12.0D) {
-                // 获取属性中的攻击力
-                float damage = (float) dullahanEntity.getAttributeValue(Attributes.ATTACK_DAMAGE);
-                // 执行伤害判定
-                target.hurt(dullahanEntity.damageSources().mobAttack(dullahanEntity), damage);
-                // 击退效果
-                target.knockback(0.5D, dullahanEntity.getX() - target.getX(), dullahanEntity.getZ() - target.getZ());
+                dullahanEntity.hitTarget(0.3, 12);
             }
         }
         tickCount++;

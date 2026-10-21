@@ -1,6 +1,8 @@
 package com.zhousproudphoenix.hollow.common.entity.monster.ethereal.dullahan;
 
 import com.zhousproudphoenix.hollow.Hollow;
+import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.tyrfing.TyrfingEntity;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
 import software.bernie.geckolib.model.GeoModel;
 
@@ -23,5 +25,16 @@ public class DullahanModel extends GeoModel<DullahanEntity> {
     @Override
     public ResourceLocation getAnimationResource(DullahanEntity dullahanEntity) {
         return animationRl;
+    }
+
+    /**
+     *
+     * @param dullahanEntity  实体
+     * @param textureLocation 纹理文件
+     * @return 渲染类型
+     */
+    @Override
+    public RenderType getRenderType(DullahanEntity dullahanEntity, ResourceLocation textureLocation) {
+        return RenderType.entityCutout(getTextureResource(dullahanEntity));
     }
 }

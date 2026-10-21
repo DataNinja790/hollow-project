@@ -86,7 +86,7 @@ public class BlastSpiderEntity extends BaseEtherealEntity implements GeoEntity {
         // 锁定玩家为攻击目标
         targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, true));
 
-        // 锁定其它的生物
+        // 锁定其它的生物.
         targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(
                 this, LivingEntity.class,
                 BlastSpiderConfig.TARGET_SCAN_INTERVAL,
