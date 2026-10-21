@@ -29,4 +29,47 @@ public abstract class CustomRenderTypes extends RenderType {
                     .setDepthTestState(LEQUAL_DEPTH_TEST)           // 👈 直接用
                     .createCompositeState(false)
     );
+
+    /**
+     * 黑色视界盘：半透明黑，写深度（这样它像以前一样挡住后面的半透明内容）。
+     *
+     * <p>顶点只有位置 —— 几何存在静态 VBO 里，半径和球心走 uniform。
+     */
+    public static final RenderType HOLLOW_CORE_TYPE = RenderType.create(
+            "hollow_core",
+            DefaultVertexFormat.POSITION,
+            VertexFormat.Mode.QUADS,
+            256,
+            false,
+            false,
+            RenderType.CompositeState.builder()
+                    .setShaderState(new RenderStateShard.ShaderStateShard(HollowShaders::getCoreShader))
+                    .setTransparencyState(TRANSLUCENT_TRANSPARENCY)
+                    .setCullState(NO_CULL)
+                    .setDepthTestState(LEQUAL_DEPTH_TEST)
+                    .setWriteMaskState(COLOR_DEPTH_WRITE)
+                    .createCompositeState(false)
+    );
+
+    /**
+     * 紫色菲涅尔光环：加色混合（SRC_ALPHA, ONE），不写深度，和黑盘共用同一个 VBO。
+     *
+     * <p>必须和 hollow_halo.json 里的 blend 节点保持一致（srcalpha / one），
+     * 因为 ShaderInstance.apply() 会用 JSON 的 blend 覆盖这里的状态。
+     */
+    public static final RenderType HOLLOW_HALO_TYPE = RenderType.create(
+            "hollow_halo",
+            DefaultVertexFormat.POSITION,
+            VertexFormat.Mode.QUADS,
+            256,
+            false,
+            false,
+            RenderType.CompositeState.builder()
+                    .setShaderState(new RenderStateShard.ShaderStateShard(HollowShaders::getHaloShader))
+                    .setTransparencyState(LIGHTNING_TRANSPARENCY)
+                    .setCullState(NO_CULL)
+                    .setDepthTestState(LEQUAL_DEPTH_TEST)
+                    .setWriteMaskState(COLOR_WRITE)
+                    .createCompositeState(false)
+    );
 }
