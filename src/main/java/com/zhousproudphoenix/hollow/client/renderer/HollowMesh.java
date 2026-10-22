@@ -45,7 +45,10 @@ public final class HollowMesh {
 
         renderType.setupRenderState();
         buffer.bind();
-        buffer.drawWithShader(new Matrix4f(RenderSystem.getModelViewMatrix()),
+        // modelview 显式传单位矩阵：我们的顶点在写进 VBO 时已经是"相机空间"坐标，
+        // 而 RenderSystem 当前缓存的 modelview 取决于上一个渲染阶段（区块层、实体会压入
+        // 自己的变换），照抄它会让空洞摆错位。投影矩阵照抄当前的。
+        buffer.drawWithShader(new Matrix4f(),
                 new Matrix4f(RenderSystem.getProjectionMatrix()), shader);
         VertexBuffer.unbind();
         renderType.clearRenderState();

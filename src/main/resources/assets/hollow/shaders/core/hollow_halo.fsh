@@ -15,12 +15,15 @@
 // 所以 length(rayPos) < t 就是"朝向相机的这一侧"。
 // 洞内视角全部是远侧，自然逐像素被丢掉 —— 里外切换完全发生在像素级，
 // 不会出现整块光环突然消失的跳变。
+//
+// 远处发光强度按距离淡出，和黑色视界盘用同一组 FadeNear/FadeFar。
 
 in vec3 rayPos;
 
 uniform vec3 HollowCenter;
 uniform float HollowRadius;
-uniform float HollowFade;
+uniform float FadeNear;      // 到这个距离之前满亮度
+uniform float FadeFar;       // 到这个距离完全消失
 
 out vec4 fragColor;
 
@@ -34,12 +37,14 @@ const vec3 GLOW_MID  = vec3(0.541, 0.169, 0.886);  // #8A2BE2 亮紫（贴近视
 const vec3 RING_HOT  = vec3(0.851, 0.651, 1.000);  // #D9A6FF 淡紫白（光子环）
 
 void main() {
+    float dist = length(rayPos);
+
     vec3 d = normalize(rayPos);
     float cc = dot(HollowCenter, HollowCenter);
     float t = dot(HollowCenter, d);
 
     // 只画朝向相机的一侧；用 !(...) 形式，出 NaN 也会被丢掉
-    if (!(length(rayPos) < t)) {
+    if (!(dist < t)) {
         discard;
     }
 
@@ -56,7 +61,16 @@ void main() {
     vec3 col = mix(GLOW_DEEP, GLOW_MID, smoothstep(0.0, 1.0, glow));
     col = mix(col, RING_HOT, photon);
 
-    // 加色混合（SRC_ALPHA, ONE），alpha 即发光强度；距离淡出由 HollowFade 提供
-    float intensity = clamp((PHOTON_GAIN * photon + GLOW_GAIN * glow) * HollowFade, 0.0, 1.0);
+    // 距离淡出（和黑盘同一组参数）
+    float fade = 1.0;
+    if (FadeFar > FadeNear) {
+        fade = clamp((FadeFar - dist) / (FadeFar - FadeNear), 0.0, 1.0);
+    }
+
+    // 加色混合（SRC_ALPHA, ONE），alpha 即发光强度
+    float intensity = clamp(PHOTON_GAIN * photon + GLOW_GAIN * glow, 0.0, 1.0) * fade;
+    if (intensity < 0.004) {
+        discard;
+    }
     fragColor = vec4(col, intensity);
 }

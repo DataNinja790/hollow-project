@@ -15,8 +15,8 @@ import java.io.IOException;
 /**
  * 模组自定义着色器的注册入口。
  *
- * <p>两个程序共用同一个顶点着色器 {@code hollow_sphere.vsh}（负责把单位球按半径和球心
- * 摆到相机空间），片元阶段分别输出黑色视界盘和紫色菲涅尔光环。
+ * <p>三个程序共用同一个顶点着色器 {@code hollow_sphere.vsh}（负责把单位球按半径和球心
+ * 摆到相机空间），片元阶段分别输出：黑色视界盘、紫色菲涅尔光环、渲染极限切面。
  *
  * <p>Forge 在客户端资源加载（含 F3+T 重载）之后触发 {@link RegisterShadersEvent}，
  * 每次触发都会重新创建 ShaderInstance，因此这里保存的是"回调里给的那个"实例。
@@ -28,11 +28,15 @@ public final class HollowShaders {
             ResourceLocation.fromNamespaceAndPath(Hollow.MOD_ID, "hollow_core");
     private static final ResourceLocation HALO_SHADER =
             ResourceLocation.fromNamespaceAndPath(Hollow.MOD_ID, "hollow_halo");
+    private static final ResourceLocation CUT_SHADER =
+            ResourceLocation.fromNamespaceAndPath(Hollow.MOD_ID, "hollow_cut");
 
     @Nullable
     private static ShaderInstance coreShader;
     @Nullable
     private static ShaderInstance haloShader;
+    @Nullable
+    private static ShaderInstance cutShader;
 
     private HollowShaders() {
     }
@@ -49,6 +53,12 @@ public final class HollowShaders {
         return haloShader;
     }
 
+    /** 渲染极限切面：只补内壁被远裁面裁掉的那部分。未就绪时返回 null。 */
+    @Nullable
+    public static ShaderInstance getCutShader() {
+        return cutShader;
+    }
+
     @SubscribeEvent
     public static void onRegisterShaders(RegisterShadersEvent event) throws IOException {
         // 顶点只有位置，没有顶点色：淡出改为 uniform，几何才能真正静态化
@@ -58,5 +68,8 @@ public final class HollowShaders {
         event.registerShader(
                 new ShaderInstance(event.getResourceProvider(), HALO_SHADER, DefaultVertexFormat.POSITION),
                 shader -> haloShader = shader);
+        event.registerShader(
+                new ShaderInstance(event.getResourceProvider(), CUT_SHADER, DefaultVertexFormat.POSITION),
+                shader -> cutShader = shader);
     }
 }

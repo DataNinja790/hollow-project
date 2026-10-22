@@ -17,7 +17,8 @@
         { "name": "IViewRotMat", "type": "matrix3x3", "count": 9, "values": [ 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 ] },
         { "name": "HollowCenter", "type": "float", "count": 3, "values": [ 0.0, 0.0, 0.0 ] },
         { "name": "HollowRadius", "type": "float", "count": 1, "values": [ 1.0 ] },
-        { "name": "HollowAlpha", "type": "float", "count": 1, "values": [ 0.85 ] },
-        { "name": "HollowFade", "type": "float", "count": 1, "values": [ 1.0 ] }
+        { "name": "HollowAlpha", "type": "float", "count": 1, "values": [ 1.0 ] },
+        { "name": "FadeNear", "type": "float", "count": 1, "values": [ -1.0 ] },
+        { "name": "FadeFar", "type": "float", "count": 1, "values": [ -1.0 ] }
     ]
 }

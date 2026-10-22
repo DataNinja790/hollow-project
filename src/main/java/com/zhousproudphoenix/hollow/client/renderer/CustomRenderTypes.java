@@ -52,6 +52,26 @@ public abstract class CustomRenderTypes extends RenderType {
     );
 
     /**
+     * 渲染极限切面：和黑盘同一套状态，只是换成 hollow_cut 着色器 ——
+     * 它自己按"内壁是否超出远裁面"逐像素决定画不画，所以只会补上被裁掉的那部分。
+     */
+    public static final RenderType HOLLOW_CUT_TYPE = RenderType.create(
+            "hollow_cut",
+            DefaultVertexFormat.POSITION,
+            VertexFormat.Mode.QUADS,
+            256,
+            false,
+            false,
+            RenderType.CompositeState.builder()
+                    .setShaderState(new RenderStateShard.ShaderStateShard(HollowShaders::getCutShader))
+                    .setTransparencyState(TRANSLUCENT_TRANSPARENCY)
+                    .setCullState(NO_CULL)
+                    .setDepthTestState(LEQUAL_DEPTH_TEST)
+                    .setWriteMaskState(COLOR_DEPTH_WRITE)
+                    .createCompositeState(false)
+    );
+
+    /**
      * 紫色菲涅尔光环：加色混合（SRC_ALPHA, ONE），不写深度，和黑盘共用同一个 VBO。
      *
      * <p>必须和 hollow_halo.json 里的 blend 节点保持一致（srcalpha / one），
