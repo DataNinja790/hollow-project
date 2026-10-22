@@ -194,7 +194,9 @@ public class PlayerManager {
             }
             long etherCorruptionTickCount = agentAttributeData.getEtherCorruptionTickCount();
             long etherCorruptionTickThreshold = agentAttributeData.getEtherCorruptionTickThreshold();
-            if (etherCorruptionTickCount == etherCorruptionTickThreshold * getTotalEtherRes(agentAttributeData)) {
+            // 用 >= 而不是 ==：右边是 long * float，一旦抗性合计出现小数
+            // （例如盔甲给 1.3 → 520.0000x），相等判断可能永远不成立，计数会卡死不再增加。
+            if (etherCorruptionTickCount >= etherCorruptionTickThreshold * getTotalEtherRes(agentAttributeData)) {
                 agentAttributeData.setEtherCorruptionTickCount(0);
                 agentAttributeData.incrementEtherCorruption();
             }
