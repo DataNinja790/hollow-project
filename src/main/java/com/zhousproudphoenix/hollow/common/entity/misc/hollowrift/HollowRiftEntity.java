@@ -14,6 +14,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
 import net.minecraftforge.network.NetworkHooks;
 import org.jetbrains.annotations.NotNull;
 
@@ -138,6 +139,23 @@ public class HollowRiftEntity extends Entity {
     @Override
     public @NotNull EntityDimensions getDimensions(@NotNull Pose pPose) {
         return EntityDimensions.scalable(HollowRiftConfig.WIDTH, HollowRiftConfig.HEIGHT);
+    }
+
+    /**
+     * 用来做视锥裁剪的包围盒。
+     *
+     * <p>实际绘制的是一个大 quad（半边长 = 半径 × 2，还要装下辉光和飘离的小黑球），
+     * 比实体自身的碰撞箱大得多，所以这里必须放大，否则靠近视野边缘时会被整块裁掉。
+     */
+    @Override
+    public @NotNull AABB getBoundingBoxForCulling() {
+        return super.getBoundingBoxForCulling().inflate(HollowRiftConfig.PORTAL_RADIUS * 2.2D);
+    }
+
+    /** 多远之内才需要渲染（和原来在 RenderLevelStageEvent 里的剔除距离保持一致） */
+    @Override
+    public boolean shouldRenderAtSqrDistance(double pDistance) {
+        return pDistance < 128.0D * 128.0D;
     }
 
     @Override
