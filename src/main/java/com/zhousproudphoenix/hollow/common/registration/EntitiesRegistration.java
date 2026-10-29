@@ -13,6 +13,8 @@ import com.zhousproudphoenix.hollow.common.entity.projectile.hollowseeker.Hollow
 import com.zhousproudphoenix.hollow.common.entity.projectile.hollowseeker.HollowSeekerEntity;
 import com.zhousproudphoenix.hollow.common.entity.misc.ethercrystal.EtherCrystalConfig;
 import com.zhousproudphoenix.hollow.common.entity.misc.ethercrystal.EtherCrystalEntity;
+import com.zhousproudphoenix.hollow.common.entity.misc.hollowrift.HollowRiftConfig;
+import com.zhousproudphoenix.hollow.common.entity.misc.hollowrift.HollowRiftEntity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -79,6 +81,18 @@ public class EntitiesRegistration {
                             .sized(BlastSpiderConfig.WIDTH, BlastSpiderConfig.HEIGHT)
                             // 这里的字符串也是 ID，通常和上面保持一致
                             .build(BlastSpiderConfig.BLAST_SPIDER_ID)
+            );
+
+    // 注册空洞裂隙（纯外观 + 两态，/summon hollow:hollow_rift 可调出）
+    public static final RegistryObject<EntityType<HollowRiftEntity>> HOLLOW_RIFT =
+            ENTITY_TYPES.register(HollowRiftConfig.HOLLOW_RIFT_ID,
+                    () -> EntityType.Builder
+                            .<HollowRiftEntity>of(HollowRiftEntity::new, MobCategory.MISC)
+                            .sized(HollowRiftConfig.WIDTH, HollowRiftConfig.HEIGHT)
+                            .clientTrackingRange(16)     // 多少格内客户端可见
+                            .updateInterval(10)          // 状态同步间隔（tick）
+                            // 这里的字符串也是 ID，通常和上面保持一致
+                            .build(HollowRiftConfig.HOLLOW_RIFT_ID)
             );
 
     // 注册搜索指定空洞的实体

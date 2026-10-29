@@ -92,4 +92,45 @@ public abstract class CustomRenderTypes extends RenderType {
                     .setWriteMaskState(COLOR_WRITE)
                     .createCompositeState(false)
     );
+
+    /**
+     * 空洞裂隙的黑核：纯黑不透明、写深度，这样它能正常挡住背后的地形和实体。
+     */
+    public static final RenderType RIFT_CORE_TYPE = RenderType.create(
+            "rift_core",
+            DefaultVertexFormat.POSITION,
+            VertexFormat.Mode.QUADS,
+            256,
+            false,
+            false,
+            RenderType.CompositeState.builder()
+                    .setShaderState(new RenderStateShard.ShaderStateShard(HollowShaders::getRiftCoreShader))
+                    .setTransparencyState(TRANSLUCENT_TRANSPARENCY)
+                    .setCullState(NO_CULL)
+                    .setDepthTestState(LEQUAL_DEPTH_TEST)
+                    .setWriteMaskState(COLOR_DEPTH_WRITE)
+                    .createCompositeState(false)
+    );
+
+    /**
+     * 空洞裂隙的辉光：加色混合、不写深度。
+     *
+     * <p>和黑核共用同一个 quad、同一份圆参数，深度值完全一致，所以辉光能叠在黑面上
+     * （彩色小圆浮在黑面上就是这么来的），又不会互相遮挡。
+     */
+    public static final RenderType RIFT_GLOW_TYPE = RenderType.create(
+            "rift_glow",
+            DefaultVertexFormat.POSITION,
+            VertexFormat.Mode.QUADS,
+            256,
+            false,
+            false,
+            RenderType.CompositeState.builder()
+                    .setShaderState(new RenderStateShard.ShaderStateShard(HollowShaders::getRiftGlowShader))
+                    .setTransparencyState(LIGHTNING_TRANSPARENCY)
+                    .setCullState(NO_CULL)
+                    .setDepthTestState(LEQUAL_DEPTH_TEST)
+                    .setWriteMaskState(COLOR_WRITE)
+                    .createCompositeState(false)
+    );
 }

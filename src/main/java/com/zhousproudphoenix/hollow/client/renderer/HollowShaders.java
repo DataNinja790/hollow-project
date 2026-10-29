@@ -30,6 +30,10 @@ public final class HollowShaders {
             ResourceLocation.fromNamespaceAndPath(Hollow.MOD_ID, "hollow_halo");
     private static final ResourceLocation CUT_SHADER =
             ResourceLocation.fromNamespaceAndPath(Hollow.MOD_ID, "hollow_cut");
+    private static final ResourceLocation RIFT_CORE_SHADER =
+            ResourceLocation.fromNamespaceAndPath(Hollow.MOD_ID, "rift_core");
+    private static final ResourceLocation RIFT_GLOW_SHADER =
+            ResourceLocation.fromNamespaceAndPath(Hollow.MOD_ID, "rift_glow");
 
     @Nullable
     private static ShaderInstance coreShader;
@@ -37,6 +41,10 @@ public final class HollowShaders {
     private static ShaderInstance haloShader;
     @Nullable
     private static ShaderInstance cutShader;
+    @Nullable
+    private static ShaderInstance riftCoreShader;
+    @Nullable
+    private static ShaderInstance riftGlowShader;
 
     private HollowShaders() {
     }
@@ -59,6 +67,18 @@ public final class HollowShaders {
         return cutShader;
     }
 
+    /** 空洞裂隙的黑核（融球 + 飘离黑球）。未就绪时返回 null。 */
+    @Nullable
+    public static ShaderInstance getRiftCoreShader() {
+        return riftCoreShader;
+    }
+
+    /** 空洞裂隙的辉光（四色色散视界线 + 彩色小圆 + 紫雾）。未就绪时返回 null。 */
+    @Nullable
+    public static ShaderInstance getRiftGlowShader() {
+        return riftGlowShader;
+    }
+
     @SubscribeEvent
     public static void onRegisterShaders(RegisterShadersEvent event) throws IOException {
         // 顶点只有位置，没有顶点色：淡出改为 uniform，几何才能真正静态化
@@ -71,5 +91,12 @@ public final class HollowShaders {
         event.registerShader(
                 new ShaderInstance(event.getResourceProvider(), CUT_SHADER, DefaultVertexFormat.POSITION),
                 shader -> cutShader = shader);
+        // 空洞裂隙：顶点是单位 quad，形状全部在片元里按 SDF 算
+        event.registerShader(
+                new ShaderInstance(event.getResourceProvider(), RIFT_CORE_SHADER, DefaultVertexFormat.POSITION),
+                shader -> riftCoreShader = shader);
+        event.registerShader(
+                new ShaderInstance(event.getResourceProvider(), RIFT_GLOW_SHADER, DefaultVertexFormat.POSITION),
+                shader -> riftGlowShader = shader);
     }
 }

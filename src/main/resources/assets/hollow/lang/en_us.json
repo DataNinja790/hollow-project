@@ -37,5 +37,6 @@
   "item.hollow.corruption_purge_medicine":"Corruption Purge Medicine",
   "item.hollow.corruption_cleanse_medicine":"Corruption Cleanse Medicine",
   "block.hollow.hollow_crafting_table": "Hollow Crafting Table",
-  "container.hollow.hollow_crafting_table": "Hollow Crafting Table"
+  "container.hollow.hollow_crafting_table": "Hollow Crafting Table",
+  "entity.hollow.hollow_rift": "Hollow Rift"
 }

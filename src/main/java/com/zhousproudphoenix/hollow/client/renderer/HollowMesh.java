@@ -29,6 +29,9 @@ public final class HollowMesh {
 
     private static VertexBuffer buffer;
 
+    /** 空洞裂隙用的单位 quad（x,y ∈ [-1,1]，z = 0） */
+    private static VertexBuffer quadBuffer;
+
     private HollowMesh() {
     }
 
@@ -52,6 +55,40 @@ public final class HollowMesh {
                 new Matrix4f(RenderSystem.getProjectionMatrix()), shader);
         VertexBuffer.unbind();
         renderType.clearRenderState();
+    }
+
+    /**
+     * 画一个单位 quad（x,y ∈ [-1,1]，z = 0）。
+     *
+     * <p>billboard 的展开在顶点着色器里做：顶点本身完全静态，位置/朝向/大小全走 uniform。
+     * modelview 依旧显式传单位矩阵，理由同 {@link #draw}。
+     */
+    public static void drawQuad(RenderType renderType, ShaderInstance shader) {
+        if (quadBuffer == null) {
+            quadBuffer = buildQuad();
+        }
+
+        renderType.setupRenderState();
+        quadBuffer.bind();
+        quadBuffer.drawWithShader(new Matrix4f(),
+                new Matrix4f(RenderSystem.getProjectionMatrix()), shader);
+        VertexBuffer.unbind();
+        renderType.clearRenderState();
+    }
+
+    private static VertexBuffer buildQuad() {
+        BufferBuilder builder = new BufferBuilder(64);
+        builder.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION);
+        vertex(builder, -1.0D, -1.0D, 0.0D);
+        vertex(builder, 1.0D, -1.0D, 0.0D);
+        vertex(builder, 1.0D, 1.0D, 0.0D);
+        vertex(builder, -1.0D, 1.0D, 0.0D);
+
+        VertexBuffer vertexBuffer = new VertexBuffer(VertexBuffer.Usage.STATIC);
+        vertexBuffer.bind();
+        vertexBuffer.upload(builder.end());
+        VertexBuffer.unbind();
+        return vertexBuffer;
     }
 
     private static VertexBuffer build() {
