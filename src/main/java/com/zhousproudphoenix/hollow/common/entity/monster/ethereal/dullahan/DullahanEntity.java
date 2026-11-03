@@ -2,6 +2,8 @@ package com.zhousproudphoenix.hollow.common.entity.monster.ethereal.dullahan;
 
 import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.base.BaseEtherealEntity;
 import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.dullahan.goal.*;
+import lombok.Getter;
+import lombok.Setter;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -27,6 +29,8 @@ import java.util.List;
 
 import static com.zhousproudphoenix.hollow.common.entity.monster.ethereal.dullahan.DullahanConfig.*;
 
+@Getter
+@Setter
 public class DullahanEntity extends BaseEtherealEntity {
     // 初始化动画缓存
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
@@ -62,14 +66,14 @@ public class DullahanEntity extends BaseEtherealEntity {
 
     /**
      * 构造方法
-     * @param pEntityType
-     * @param pLevel
+     * @param pEntityType 参数
+     * @param pLevel 参数
      */
     public DullahanEntity(EntityType<? extends Monster> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
         // 默认是待机状态
         serverStatus = STANDBY_STATUS;
-        // 设置攻击方式列表 BASIC_ATTACK_STATUS, SHIELD_BASH_ATTACK_STATUS, SHIELD_SWEEP_ATTACK_STATUS
+        // 设置攻击方式列表 BASIC_ATTACK_STATUS, SHIELD_BASH_ATTACK_STATUS, SHIELD_SWEEP_ATTACK_STATUS, CHARGING_THRUST_ATTACK_STATUS
         attackList = List.of(BASIC_ATTACK_STATUS, SHIELD_BASH_ATTACK_STATUS, SHIELD_SWEEP_ATTACK_STATUS, CHARGING_THRUST_ATTACK_STATUS);
         // 默认不触发攻击，在追击时随机
         nextAttackStyle = null;
@@ -90,7 +94,7 @@ public class DullahanEntity extends BaseEtherealEntity {
     }
 
     /**
-     * 实体的ai逻辑
+     * 实体的ai逻辑注册
      */
     @Override
     protected void registerGoals() {
@@ -140,31 +144,14 @@ public class DullahanEntity extends BaseEtherealEntity {
      */
     @Override
     public void tick() {
-        if (this.level().isClientSide) {
-            clientTick();
-        }
-        else {
-            serverTick();
-        }
-    }
-
-    /**
-     * 客户端的tick方法
-     */
-    private void clientTick() {
         super.tick();
-    }
-
-    /**
-     * 服务器端的tick方法
-     */
-    private void serverTick() {
-        super.tick();
-        if (serverStatus != entityData.get(CLIENT_STATUS)) {
-            entityData.set(CLIENT_STATUS, serverStatus);
-        }
-        if (serverIsDash != entityData.get(CLIENT_IS_DASH)) {
-            entityData.set(CLIENT_IS_DASH, serverIsDash);
+        if (!level().isClientSide) {
+            if (serverStatus != entityData.get(CLIENT_STATUS)) {
+                entityData.set(CLIENT_STATUS, serverStatus);
+            }
+            if (serverIsDash != entityData.get(CLIENT_IS_DASH)) {
+                entityData.set(CLIENT_IS_DASH, serverIsDash);
+            }
         }
     }
 
@@ -199,20 +186,35 @@ public class DullahanEntity extends BaseEtherealEntity {
         }
         if (start == CHARGING_THRUST_ATTACK_STATUS) {
             controller.setAnimation(CHARGING_THRUST_ATTACK_ANIM);
-        } else if (start == SHIELD_SWEEP_ATTACK_STATUS) {
+        }
+        else if (start == SHIELD_SWEEP_ATTACK_STATUS) {
             controller.setAnimation(SHIELD_SWEEP_ATTACK_ANIM);
-        } else if (start == SHIELD_BASH_ATTACK_STATUS) {
+        }
+        else if (start == SHIELD_BASH_ATTACK_STATUS) {
             controller.setAnimation(SHIELD_BASH_ATTACK_ANIM);
-        } else if (start == BASIC_ATTACK_STATUS) {
+        }
+        else if (start == BASIC_ATTACK_STATUS) {
             controller.setAnimation(BASIC_ATTACK_ANIM);
-        } else if (start == CHASE_STATUS) {
+        }
+        else if (start == CHASE_STATUS) {
             controller.setAnimation(CHASE_ANIM);
-        } else if (event.isMoving()) {
+        }
+        else if (event.isMoving()) {
             controller.setAnimation(WANDER_ANIM);
-        } else {
+        }
+        else {
             controller.setAnimation(STANDBY_ANIM);
         }
         return PlayState.CONTINUE;
+    }
+
+    /**
+     * 动画缓存返回
+     * @return 动画缓存
+     */
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+        return cache;
     }
 
     /**
@@ -224,22 +226,13 @@ public class DullahanEntity extends BaseEtherealEntity {
                 // 设置初始血量上线
                 .add(Attributes.MAX_HEALTH, DullahanConfig.MAX_HEALTH)
                 // 设置初始移动速度
-                .add(Attributes.MOVEMENT_SPEED, MOVEMENT_SPEED)
+                .add(Attributes.MOVEMENT_SPEED, DullahanConfig.MOVEMENT_SPEED)
                 // 设置初始伤害
                 .add(Attributes.ATTACK_DAMAGE, DullahanConfig.BASIC_ATTACK_DAMAGE)
                 // 设置初始追踪范围
                 .add(Attributes.FOLLOW_RANGE, DullahanConfig.FOLLOW_RANGE)
                 // 设置击退抗性
-                .add(Attributes.KNOCKBACK_RESISTANCE, KNOCKBACK_RESISTANCE);
-    }
-
-    /**
-     * 动画缓存返回
-     * @return 动画缓存
-     */
-    @Override
-    public AnimatableInstanceCache getAnimatableInstanceCache() {
-        return cache;
+                .add(Attributes.KNOCKBACK_RESISTANCE, DullahanConfig.KNOCKBACK_RESISTANCE);
     }
 
     /**
@@ -253,36 +246,10 @@ public class DullahanEntity extends BaseEtherealEntity {
     }
 
     /**
-     * 对当前攻击目标造成
-     * @param hurt      伤害
-     * @param repel     击退多少（单位：格）
-     * @param scope     出害范围（单位：格）
-     */
-    public void hitTarget(float hurt, double repel, double scope) {
-        // 获取当前锁定的目标
-        LivingEntity target = getTarget();
-        // 检查目标是否在范围内且目标存活
-        if (target != null && distanceToSqr(target) <= scope) {
-            // 执行伤害判定
-            target.hurt(damageSources().mobAttack(this), hurt);
-            // 击退效果
-            target.knockback(repel, this.getX() - target.getX(), this.getZ() - target.getZ());
-        }
-    }
-
-    /**
-     * 对当前攻击目标造成（伤害是默认值）
-     * @param repel   击退多少（单位：格）
-     * @param scope   出害范围（单位：格）
-     */
-    public void hitTarget(double repel, double scope) {
-        hitTarget(getAttackDamage(), repel, scope);
-    }
-
-    /**
      * 根据当前攻击状态返回对应的伤害值
      * @return 对应攻击的伤害值
      */
+    @Override
     public float getAttackDamage() {
         if (serverStatus == BASIC_ATTACK_STATUS) {
             return BASIC_ATTACK_DAMAGE;
@@ -294,49 +261,5 @@ public class DullahanEntity extends BaseEtherealEntity {
             return SHIELD_SWEEP_ATTACK_DAMAGE;
         }
         return SHIELD_BASH_ATTACK_DAMAGE;
-    }
-
-    /**
-     * 调试方法
-     * @param status   状态
-     * @return         状态的名称
-     */
-    private String getStatusName(byte status) {
-        return switch (status) {
-            case STANDBY_STATUS -> "待机";
-            case CHASE_STATUS -> "追击";
-            case BASIC_ATTACK_STATUS -> "普通攻击";
-            case SHIELD_BASH_ATTACK_STATUS -> "举盾冲刺攻击";
-            case SHIELD_SWEEP_ATTACK_STATUS -> "举盾砸击攻击状态";
-            default -> "UNKNOWN(" + status + ")";
-        };
-    }
-
-    public byte getServerStatus() {
-        return serverStatus;
-    }
-
-    public void setServerStatus(byte serverStatus) {
-        this.serverStatus = serverStatus;
-    }
-
-    public List<Byte> getAttackList() {
-        return attackList;
-    }
-
-    public Byte getNextAttackStyle() {
-        return nextAttackStyle;
-    }
-
-    public void setNextAttackStyle(Byte nextAttackStyle) {
-        this.nextAttackStyle = nextAttackStyle;
-    }
-
-    public boolean isServerIsDash() {
-        return serverIsDash;
-    }
-
-    public void setServerIsDash(boolean serverIsDash) {
-        this.serverIsDash = serverIsDash;
     }
 }

@@ -1,6 +1,6 @@
 package com.zhousproudphoenix.hollow.common.entity.monster.humanoid.hollowthugassault;
 
-import com.zhousproudphoenix.hollow.common.util.ResourceUtils;
+import com.zhousproudphoenix.hollow.common.util.ResourceUtil;
 
 public class HollowThugAssaultConfig {
     // 偷猎者的注册名称
@@ -12,7 +12,7 @@ public class HollowThugAssaultConfig {
     public final static Double ATTACK_DAMAGE = 10.0D;                   // 初始伤害
     public final static Double FOLLOW_RANGE = 16.0D;                    // 初始追踪范围
     public static final double KNOCKBACK_RESISTANCE = 1D;               // 初始击退抗性（为100%，霸体）
-    public static final Double ATTACK_CHASE_MULTIPLIER = 2.5D;          // 攻击状态下的ai移速倍率
+    public static final Double ATTACK_CHASE_MULTIPLIER = 4D;            // 攻击状态下的ai移速倍率
     public static final Float LOOK_DISTANCE = 32.0F;                    // 注视距离（单位是格子）
     public static final Double STROLL_SPEED_MODIFIER = 1.0D;            // 怪物在闲逛状态下的ai速度倍率
     public static final Integer TARGET_SCAN_INTERVAL = 5;               // 扫描周围其它生物的时间间隔
@@ -27,9 +27,9 @@ public class HollowThugAssaultConfig {
     public static final float HEIGHT = 1.5f;
 
     // 素材地址
-    public final static String GEO_PATH = ResourceUtils.getEntityGeoPath(HOLLOW_THUG_ASSAULT_ID);
-    public final static String ANIMATION_PATH = ResourceUtils.getEntityAnimationPath(HOLLOW_THUG_ASSAULT_ID);
-    public final static String TEXTURE_PATH = ResourceUtils.getEntityTexturePath(HOLLOW_THUG_ASSAULT_ID);
+    public final static String GEO_PATH = ResourceUtil.getEntityGeoPath(HOLLOW_THUG_ASSAULT_ID);
+    public final static String ANIMATION_PATH = ResourceUtil.getEntityAnimationPath(HOLLOW_THUG_ASSAULT_ID);
+    public final static String TEXTURE_PATH = ResourceUtil.getEntityTexturePath(HOLLOW_THUG_ASSAULT_ID);
 
     // 动画名称
     public static final String CHASE_ANIMATION = "run";                                 // 追击动画

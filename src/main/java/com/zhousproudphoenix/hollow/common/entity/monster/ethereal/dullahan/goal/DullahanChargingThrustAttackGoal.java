@@ -1,6 +1,7 @@
 package com.zhousproudphoenix.hollow.common.entity.monster.ethereal.dullahan.goal;
 
 import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.dullahan.DullahanEntity;
+import com.zhousproudphoenix.hollow.common.util.MathUtil;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.phys.Vec3;
@@ -11,6 +12,8 @@ import static com.zhousproudphoenix.hollow.common.entity.monster.ethereal.dullah
 import static net.minecraft.server.MinecraftServer.MS_PER_TICK;
 
 public class DullahanChargingThrustAttackGoal extends Goal {
+    // 出伤范围平方
+    private static final double ATTACK_RANGE_SQR = 100D;
     // 杜拉罕实体
     private final DullahanEntity dullahanEntity;
     // 攻击计数器
@@ -41,7 +44,7 @@ public class DullahanChargingThrustAttackGoal extends Goal {
 
     @Override
     public boolean canContinueToUse() {
-        return tickCount >= 0 && tickCount < CHARGING_THRUST_ATTACK_LENGTH / MS_PER_TICK / 2;
+        return dullahanEntity.getTarget() != null && tickCount >= 0 && tickCount < CHARGING_THRUST_ATTACK_LENGTH / MS_PER_TICK;
     }
 
     @Override
@@ -49,7 +52,7 @@ public class DullahanChargingThrustAttackGoal extends Goal {
         if (dullahanEntity.getTarget() != null) {
             dullahanEntity.getLookControl().setLookAt(dullahanEntity.getTarget(), 90.0F, 0.0F);
         }
-        if (!dullahanEntity.isServerIsDash() && tickCount == 4 * 20 / 2) {
+        if (!dullahanEntity.isServerIsDash() && tickCount == 4 * 20) {
             // 开始冲刺
             // 设置为处于冲刺
             dullahanEntity.setServerIsDash(true);
@@ -58,18 +61,18 @@ public class DullahanChargingThrustAttackGoal extends Goal {
                 direction = dullahanEntity.getTarget().position();
             }
             direction = direction.subtract(dullahanEntity.position()).normalize();
-            double power = 5;
+            double power = 4;
             Vec3 push = new Vec3(direction.x * power, 0.1, direction.z * power);
             dullahanEntity.setDeltaMovement(push);
             dullahanEntity.hurtMarked = true;
         }
         if (dullahanEntity.isServerIsDash()) {
             LivingEntity target = dullahanEntity.getTarget();
-            if (target != null && dullahanEntity.distanceToSqr(target) <= 100D) {
-                dullahanEntity.hitTarget(1D, 100);
+            if (target != null && MathUtil.getHorizontalDistanceSqr(dullahanEntity.getOnPos(), target.getOnPos()) <= ATTACK_RANGE_SQR) {
+                dullahanEntity.hitTarget(1D, ATTACK_RANGE_SQR);
             }
             if (dullahanEntity.isPhysicallyMoving()) {
-                // 如果以及停下来了，就调整为没有在冲刺
+                // 如果已经停下来了，就调整为没有在冲刺
                 dullahanEntity.setServerIsDash(false);
                 tickCount++;
             }
@@ -84,5 +87,10 @@ public class DullahanChargingThrustAttackGoal extends Goal {
         dullahanEntity.setServerIsDash(false);
         dullahanEntity.setServerStatus(STANDBY_STATUS);
         tickCount = -1;
+    }
+
+    @Override
+    public boolean requiresUpdateEveryTick() {
+        return true;
     }
 }

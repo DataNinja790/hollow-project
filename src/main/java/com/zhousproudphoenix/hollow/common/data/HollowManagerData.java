@@ -1,6 +1,6 @@
 package com.zhousproudphoenix.hollow.common.data;
 
-import com.zhousproudphoenix.hollow.common.util.MathUtils;
+import com.zhousproudphoenix.hollow.common.util.MathUtil;
 import lombok.Data;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -21,7 +21,7 @@ public class HollowManagerData implements IData {
 
     public HollowManagerData() {
         hollowAttributeDataList = new ArrayList<>();
-        nextHollowSpawnTick = MathUtils.getRandomIntInRange(RandomSource.create(), 24000, 48000);
+        nextHollowSpawnTick = MathUtil.getRandomIntInRange(RandomSource.create(), 24000, 48000);
     }
 
     @Override

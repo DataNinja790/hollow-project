@@ -1,7 +1,7 @@
 package com.zhousproudphoenix.hollow.common.registration;
 
 import com.zhousproudphoenix.hollow.Hollow;
-import com.zhousproudphoenix.hollow.common.recipe.HollowCraftingRecipe;
+import com.zhousproudphoenix.hollow.common.crafting.HollowCraftingRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraftforge.registries.DeferredRegister;

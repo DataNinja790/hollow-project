@@ -112,28 +112,11 @@ public class HollowThugAssaultEntity extends BaseMonsterEntity {
      */
     @Override
     public void tick() {
-        if (this.level().isClientSide) {
-            clientTick();
-        }
-        else {
-            serverTick();
-        }
-    }
-
-    /**
-     * 客户端的tick方法
-     */
-    public void clientTick() {
         super.tick();
-    }
-
-    /**
-     * 服务器端的tick方法
-     */
-    public void serverTick() {
-        super.tick();
-        if (serverStatus != entityData.get(CLIENT_STATUS)) {
-            entityData.set(CLIENT_STATUS, serverStatus);
+        if (!this.level().isClientSide) {
+            if (serverStatus != entityData.get(CLIENT_STATUS)) {
+                entityData.set(CLIENT_STATUS, serverStatus);
+            }
         }
     }
 
@@ -143,7 +126,6 @@ public class HollowThugAssaultEntity extends BaseMonsterEntity {
      */
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllerRegistrar) {
-        // 基础控制器
         controllerRegistrar.add(new AnimationController<>(
                 this,
                 HollowThugAssaultConfig.ANIMATION_CONTROLLER_NAME,
@@ -152,9 +134,9 @@ public class HollowThugAssaultEntity extends BaseMonsterEntity {
     }
 
     /**
-     * 基础移动状态判断 (走、跑、停)
+     * 动画控制器
      * @param event 当前实体的信息
-     * @return      是否继续动画
+     * @return 是否继续动画
      */
     private PlayState predicate(AnimationState<HollowThugAssaultEntity> event) {
         byte start = entityData.get(CLIENT_STATUS);
@@ -199,32 +181,5 @@ public class HollowThugAssaultEntity extends BaseMonsterEntity {
                 .add(Attributes.FOLLOW_RANGE, HollowThugAssaultConfig.FOLLOW_RANGE)
                 // 设置击退抗性
                 .add(Attributes.KNOCKBACK_RESISTANCE, HollowThugAssaultConfig.KNOCKBACK_RESISTANCE);
-    }
-
-    /**
-     * 对当前攻击目标造成
-     * @param hurt      伤害
-     * @param repel     击退多少（单位：格）
-     * @param scope     出害范围（单位：格）
-     */
-    public void hitTarget(float hurt, double repel, double scope) {
-        // 获取当前锁定的目标
-        LivingEntity target = getTarget();
-        // 检查目标是否在范围内且目标存活
-        if (target != null && distanceToSqr(target) <= scope) {
-            // 执行伤害判定
-            target.hurt(damageSources().mobAttack(this), hurt);
-            // 击退效果
-            target.knockback(repel, this.getX() - target.getX(), this.getZ() - target.getZ());
-        }
-    }
-
-    /**
-     * 对当前攻击目标造成（伤害是默认值）
-     * @param repel   击退多少（单位：格）
-     * @param scope   出害范围（单位：格）
-     */
-    public void hitTarget(double repel, double scope) {
-        hitTarget((float) getAttributeValue(Attributes.ATTACK_DAMAGE), repel, scope);
     }
 }

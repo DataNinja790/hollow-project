@@ -1,7 +1,7 @@
 package com.zhousproudphoenix.hollow.common.registration;
 
 import com.zhousproudphoenix.hollow.Hollow;
-import com.zhousproudphoenix.hollow.common.network.recipepayload.SelectHollowRecipePayload;
+import com.zhousproudphoenix.hollow.common.network.c2s.SelectHollowRecipePacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.simple.SimpleChannel;
@@ -22,10 +22,10 @@ public class NetworkRegistration {
     public static void register() {
         INSTANCE.registerMessage(
                 id++,
-                SelectHollowRecipePayload.class,
-                SelectHollowRecipePayload::encode,
-                SelectHollowRecipePayload::decode,
-                SelectHollowRecipePayload::handle
+                SelectHollowRecipePacket.class,
+                SelectHollowRecipePacket::encode,
+                SelectHollowRecipePacket::decode,
+                SelectHollowRecipePacket::handle
         );
 
         // 如果你还有 AgentAttributeSyncPacket，也在这里一起注册：

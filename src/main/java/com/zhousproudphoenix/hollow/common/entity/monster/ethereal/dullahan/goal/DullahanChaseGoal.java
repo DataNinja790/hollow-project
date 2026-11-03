@@ -40,8 +40,7 @@ public class DullahanChaseGoal extends Goal {
         dullahanEntity.setServerStatus(CHASE_STATUS);
         // 随机此次攻击的方式
         List<Byte> attackList = dullahanEntity.getAttackList();
-        Random random = new Random();
-        dullahanEntity.setNextAttackStyle(attackList.get(random.nextInt(attackList.size())));
+        dullahanEntity.setNextAttackStyle(attackList.get((new Random()).nextInt(attackList.size())));
     }
 
     @Override

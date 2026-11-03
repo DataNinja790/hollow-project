@@ -51,5 +51,14 @@ public class ModEventsHandler {
                 Mob::checkMobSpawnRules,
                 SpawnPlacementRegisterEvent.Operation.REPLACE
         );
+
+        // 设置wanted_enforcer的生成规则
+        event.register(
+                EntitiesRegistration.WANTED_ENFORCER.get(),
+                SpawnPlacements.Type.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                Mob::checkMobSpawnRules,
+                SpawnPlacementRegisterEvent.Operation.REPLACE
+        );
     }
 }

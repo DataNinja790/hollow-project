@@ -1,7 +1,7 @@
 package com.zhousproudphoenix.hollow.common.registration;
 
 import com.zhousproudphoenix.hollow.Hollow;
-import com.zhousproudphoenix.hollow.common.block.HollowCraftingTableBlock;
+import com.zhousproudphoenix.hollow.common.block.hollowcraftingtable.HollowCraftingTableBlock;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DropExperienceBlock;

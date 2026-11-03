@@ -1,7 +1,5 @@
 package com.zhousproudphoenix.hollow.common.entity.monster.ethereal.dullahan;
 
-import com.zhousproudphoenix.hollow.common.util.ResourceUtils;
-
 public class DullahanConfig {
     // 杜拉罕的注册名称
     public final static String DULLAHAN_ID = "dullahan";
@@ -9,10 +7,10 @@ public class DullahanConfig {
     // 实体属性
     public final static double MAX_HEALTH = 400.0D;                         // 初始血量
     public final static float MOVEMENT_SPEED = 0.22F;                       // 初始移动速度
-    public final static float BASIC_ATTACK_DAMAGE = 40.0f;                  // 初始伤害
-    public final static float CHARGING_THRUST_ATTACK_DAMAGE = 0.0f;         // 剑突伤害
-    public final static float SHIELD_SWEEP_ATTACK_DAMAGE = 0.0f;            // 盾砸伤害
-    public final static float SHIELD_BASH_ATTACK_DAMAGE = 0.0f;             // 盾突伤害
+    public final static float BASIC_ATTACK_DAMAGE = 40.0f;                  // 普通攻击伤害
+    public final static float CHARGING_THRUST_ATTACK_DAMAGE = 40.0f;        // 剑突伤害
+    public final static float SHIELD_SWEEP_ATTACK_DAMAGE = 40.0f;           // 盾砸伤害
+    public final static float SHIELD_BASH_ATTACK_DAMAGE = 40;               // 盾突伤害
     public final static double FOLLOW_RANGE = 25.0D;                        // 初始追踪范围
     public static final double KNOCKBACK_RESISTANCE = 1D;                   // 初始击退抗性（为100%，霸体）
     public static final float ATTACK_CHASE_MULTIPLIER = 4F;                 // 攻击状态下的ai移速倍率
@@ -27,11 +25,6 @@ public class DullahanConfig {
     // 刷怪蛋的颜色配置
     public static final int EGG_PRIMARY = 0x000000;     // 底色
     public static final int EGG_SECONDARY = 0x00ff00;   // 点缀色
-
-    // 素材地址
-    public final static String GEO_PATH = ResourceUtils.getEntityGeoPath(DULLAHAN_ID);
-    public final static String ANIMATION_PATH = ResourceUtils.getEntityAnimationPath(DULLAHAN_ID);
-    public final static String TEXTURE_PATH = ResourceUtils.getEntityTexturePath(DULLAHAN_ID);
 
     // 动画名称
     public static final String CHASE_ANIMATION = "chase";                                   // 奔跑动画

@@ -1,6 +1,7 @@
 package com.zhousproudphoenix.hollow.common.entity.monster.ethereal.dullahan.goal;
 
 import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.dullahan.DullahanEntity;
+import com.zhousproudphoenix.hollow.common.util.MathUtil;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.phys.Vec3;
@@ -36,11 +37,14 @@ public class DullahanShieldBashAttackGoal extends Goal {
         tickCount = 0;
         dullahanEntity.setServerStatus(dullahanEntity.getNextAttackStyle());
         dullahanEntity.setNextAttackStyle(null);
+        if (dullahanEntity.getTarget() != null) {
+            dullahanEntity.getLookControl().setLookAt(dullahanEntity.getTarget(), 90.0F, 0.0F);
+        }
     }
 
     @Override
     public boolean canContinueToUse() {
-        return tickCount >= 0 && tickCount < SHIELD_BASH_ATTACK_LENGTH / MS_PER_TICK / 2;
+        return dullahanEntity.getTarget() != null && tickCount >= 0 && tickCount < SHIELD_BASH_ATTACK_LENGTH / MS_PER_TICK / 2;
     }
 
     @Override
@@ -64,9 +68,9 @@ public class DullahanShieldBashAttackGoal extends Goal {
         }
         if (dullahanEntity.isServerIsDash()) {
             LivingEntity target = dullahanEntity.getTarget();
-            if (target != null && dullahanEntity.distanceToSqr(target) <= 1D) {
+            if (target != null && MathUtil.getHorizontalDistanceSqr(dullahanEntity.getOnPos(), target.getOnPos()) <= 4D) {
                 // 造成伤害
-                dullahanEntity.hitTarget(9D, 1D);
+                dullahanEntity.hitTarget(2D, 4D);
                 dullahanEntity.setDeltaMovement(new Vec3(0, 0, 0));
             }
             if (!dullahanEntity.isPhysicallyMoving()) {

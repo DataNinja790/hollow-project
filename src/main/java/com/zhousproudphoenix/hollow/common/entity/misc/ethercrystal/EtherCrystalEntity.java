@@ -71,11 +71,11 @@ public class EtherCrystalEntity extends Entity implements GeoEntity {
         if (remainingLifeTick == 0) {
             discard();
         }
-        AABB searchArea = this.getBoundingBox().inflate(1.0D);
-        List<LivingEntity> targets = this.level().getEntitiesOfClass(LivingEntity.class, searchArea);
+        AABB searchArea = getBoundingBox().inflate(1.0D);
+        List<LivingEntity> targets = level().getEntitiesOfClass(LivingEntity.class, searchArea);
         for (LivingEntity target : targets) {
             if (target != null && target.distanceToSqr(this) < 1 && target.isAlive() && !(target instanceof BaseEtherealEntity)) {
-                target.hurt(this.damageSources().magic(), 5.0F);
+                target.hurt(damageSources().magic(), 5.0F);
             }
         }
         remainingLifeTick--;

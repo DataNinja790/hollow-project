@@ -21,7 +21,7 @@ public class ThugAssaultBasicAttackGoal extends Goal {
         this.attackRadius = attackRadius;
         tickCount = -1;
         // 占用移动，防止其它的行为导致移动
-        this.setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
+        setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
     }
 
     @Override

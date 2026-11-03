@@ -6,21 +6,24 @@ import com.zhousproudphoenix.hollow.common.data.HollowAttributeData;
 import com.zhousproudphoenix.hollow.common.registration.BiomesRegistration;
 import com.zhousproudphoenix.hollow.common.registration.BlocksRegistration;
 import com.zhousproudphoenix.hollow.common.registration.EffectsRegistration;
-import com.zhousproudphoenix.hollow.common.registration.MessagesRegistration;
+import com.zhousproudphoenix.hollow.common.network.MessagesRegistration;
 import com.zhousproudphoenix.hollow.common.savedata.HollowManagerSaveData;
-import com.zhousproudphoenix.hollow.common.network.syncpacket.AgentAttributeSyncPacket;
-import com.zhousproudphoenix.hollow.common.util.BiomeUtils;
+import com.zhousproudphoenix.hollow.common.network.s2c.AgentAttributeSyncPacket;
+import com.zhousproudphoenix.hollow.common.util.MathUtil;
+import net.minecraft.core.BlockPos;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.RelativeMovement;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.common.util.LazyOptional;
 
 import javax.annotation.Nullable;
 
+import java.util.EnumSet;
 import java.util.List;
 
 import static com.zhousproudphoenix.hollow.common.capability.AgentAttributeCapability.AGENT_ATTRIBUTE_CAPABILITY;
@@ -94,7 +97,7 @@ public class PlayerManager {
                         .getHollowAttributeDataList();
         // 循环找离玩家最近并且已经加载了的空洞中心
         for (HollowAttributeData hollowAttributeData : hollowAttributeDataList) {
-            double distance = BiomeUtils.getHorizontalDistanceSqr(player.blockPosition(), hollowAttributeData.getCenterPos());
+            double distance = MathUtil.getHorizontalDistanceSqr(player.blockPosition(), hollowAttributeData.getCenterPos());
             if (distance < minDistance) {
                 nearestHollow = hollowAttributeData;
                 minDistance = distance;
@@ -103,7 +106,7 @@ public class PlayerManager {
         if (nearestHollow != null) {
             agentAttributeData.setNearestHollow(nearestHollow);
             // 修改当前空洞范围内的群系并刷新特定的矿石
-            BiomeUtils.forceSetBiomeInCylinder(
+            HollowManager.forceSetBiomeInCylinder(
                     overworld,
                     nearestHollow.getCenterPos(),
                     nearestHollow.getRadius(),
@@ -194,8 +197,6 @@ public class PlayerManager {
             }
             long etherCorruptionTickCount = agentAttributeData.getEtherCorruptionTickCount();
             long etherCorruptionTickThreshold = agentAttributeData.getEtherCorruptionTickThreshold();
-            // 用 >= 而不是 ==：右边是 long * float，一旦抗性合计出现小数
-            // （例如盔甲给 1.3 → 520.0000x），相等判断可能永远不成立，计数会卡死不再增加。
             if (etherCorruptionTickCount >= etherCorruptionTickThreshold * getTotalEtherRes(agentAttributeData)) {
                 agentAttributeData.setEtherCorruptionTickCount(0);
                 agentAttributeData.incrementEtherCorruption();
@@ -260,5 +261,50 @@ public class PlayerManager {
      */
     public static float getTotalEtherRes(AgentAttributeData agentAttributeData) {
         return agentAttributeData.getEtherRes() + agentAttributeData.getCachedArmorEtherRes();
+    }
+
+    /**
+     * 判断玩家是否在空洞边界附近
+     * @param player 玩家对象
+     * @param hollowData 空洞对象
+     * @return 是否在边界
+     */
+    public static boolean isOnHollowBoundary(Player player, HollowAttributeData hollowData) {
+        if (player == null || hollowData == null) {
+            return false;
+        }
+        BlockPos centerPos = hollowData.getCenterPos();
+        double interiorTolerance = 8.0D;
+        double exteriorTolerance = 3.0D;
+        double distanceSqr = player.distanceToSqr(centerPos.getX(), centerPos.getY(), centerPos.getZ());
+        double radius = hollowData.getRadius();
+        return (radius + exteriorTolerance) * (radius + exteriorTolerance) >= distanceSqr
+                && distanceSqr >= (radius - interiorTolerance) * (radius - interiorTolerance);
+    }
+
+    /**
+     * 将玩家传送到空洞内部
+     * @param player 玩家对象
+     * @param hollowData 空洞对象
+     */
+    public static void teleportPlayerIntoHollow(Player player, HollowAttributeData hollowData) {
+        if (!PlayerManager.isValidServerPlayerInOverworld(player) || hollowData == null) {
+            return;
+        }
+        ServerLevel serverLevel = (ServerLevel) player.level();
+        BlockPos teleportPos = HollowManager.getRandomBlockPosInHollow(
+                serverLevel,
+                hollowData.getCenterPos(),
+                hollowData.getRadius()
+        );
+        player.teleportTo(
+                serverLevel,
+                teleportPos.getX(),
+                teleportPos.getY(),
+                teleportPos.getZ(),
+                EnumSet.noneOf(RelativeMovement.class),
+                player.getYRot(),
+                player.getXRot()
+        );
     }
 }

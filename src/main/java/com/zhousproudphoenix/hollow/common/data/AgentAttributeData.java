@@ -27,6 +27,7 @@ public class AgentAttributeData implements IData {
     private long hollowExplorationTickCount;            // 刷新搜索距离玩家最近空洞tick计数器
     private float armorEtherRes;                        // 盔甲带来的以太侵蚀抗性
     private EtherCorruptionState etherCorruptionState;  // 玩家当前对于以太的状态
+    private int hollowTeleportEffectCountdown;          // 空洞裂隙传送特效倒计时
 
     public AgentAttributeData() {
         etherCorruption = 0L;
@@ -38,6 +39,7 @@ public class AgentAttributeData implements IData {
         nearestHollow = null;
         armorEtherRes = 0f;
         etherCorruptionState = EtherCorruptionState.DECREASING;
+        hollowTeleportEffectCountdown = 0;
     }
 
     @Override
@@ -85,6 +87,7 @@ public class AgentAttributeData implements IData {
             nearestHollow.encode(buffer);
         }
         buffer.writeFloat(armorEtherRes);
+        buffer.writeInt(hollowTeleportEffectCountdown);
     }
 
     @Override
@@ -98,6 +101,23 @@ public class AgentAttributeData implements IData {
         nearestHollow = new HollowAttributeData();
         nearestHollow.decode(buffer);
         armorEtherRes = buffer.readFloat();
+        hollowTeleportEffectCountdown = buffer.readInt();
+    }
+
+    public void copyFrom(AgentAttributeData source) {
+        if (source == null) return;
+        this.etherRes = source.etherRes;
+        this.cachedArmorEtherRes = source.cachedArmorEtherRes;
+        this.etherCorruption = source.etherCorruption;
+        this.etherCorruptionTickThreshold = source.etherCorruptionTickThreshold;
+        this.etherCorruptionTickCount = source.etherCorruptionTickCount;
+        this.removeEtherCorruptionTickCount = source.removeEtherCorruptionTickCount;
+        this.hollowExplorationTickCount = source.hollowExplorationTickCount;
+        this.armorEtherRes = source.armorEtherRes;
+        this.hollowTeleportEffectCountdown = source.hollowTeleportEffectCountdown;
+        this.etherCorruptionState = source.etherCorruptionState;
+        this.nearestHollow = source.nearestHollow;
+
     }
 
     /**
@@ -135,4 +155,10 @@ public class AgentAttributeData implements IData {
         hollowExplorationTickCount++;
     }
 
+    /**
+     * 空洞传送特效倒计时自减
+     */
+    public void decrementHollowTeleportEffectCountdown() {
+        hollowTeleportEffectCountdown--;
+    }
 }

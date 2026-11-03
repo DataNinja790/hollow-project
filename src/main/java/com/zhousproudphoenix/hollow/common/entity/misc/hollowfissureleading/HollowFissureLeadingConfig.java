@@ -1,0 +1,56 @@
+package com.zhousproudphoenix.hollow.common.entity.misc.hollowfissureleading;
+
+public final class HollowFissureLeadingConfig {
+    /** 注册名，同时也是 /summon 用的 ID：hollow:hollow_rift */
+    public static final String HOLLOW_RIFT_ID = "hollow_rift";
+
+    /** 碰撞箱（只看不摸，实际不参与碰撞） */
+    public static final float WIDTH = 1.0F;
+    public static final float HEIGHT = 1.0F;
+
+    // ---- 整体尺寸 ----
+
+    /** 小态半径（格）。直径约 1 格 */
+    public static final float SMALL_RADIUS = 0.5F;
+
+    /** 门态半径（格）。直径约 1.8 格 ≈ 一人高 */
+    public static final float PORTAL_RADIUS = 0.9F;
+
+    /** 状态切换半径：进入 / 离开（迟滞，避免边界抖动） */
+    public static final double PORTAL_ENTER_DISTANCE = 8.0D;
+    public static final double PORTAL_EXIT_DISTANCE = 12.0D;
+
+    /** 状态检查间隔（tick） */
+    public static final int STATE_CHECK_INTERVAL = 10;
+
+    // ---- 融球构成 ----
+
+    /** 主体融球数量（1 个中心球 + 环绕球） */
+    public static final int CORE_BLOBS = 12;
+
+    /** 飘离的黑色小球数量（独立圆，不参与融合） */
+    public static final int DRIFT_BALLS = 8;
+
+    /** 彩色实心小圆数量（紫罗兰 / 暖黄，交替，只出现在外圈） */
+    public static final int SPARKS = 8;
+
+    // ---- 四色视界线 ----
+
+    /** 紫罗兰 */
+    public static final int SPECTRUM_VIOLET = 0x9B4DFF;
+    /** 品红 */
+    public static final int SPECTRUM_MAGENTA = 0xE0389E;
+    /** 青蓝 */
+    public static final int SPECTRUM_CYAN = 0x2FD8E0;
+    /** 暖黄 */
+    public static final int SPECTRUM_WARM = 0xFFC85A;
+
+    // ---- 状态 ----
+
+    public static final byte STATE_SMALL = 0;
+    public static final byte STATE_PORTAL = 1;
+
+    private HollowFissureLeadingConfig() {}
+
+
+}

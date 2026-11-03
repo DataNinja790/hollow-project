@@ -45,6 +45,8 @@ public class CreativeTabsRegistration {
                         output.accept(ItemsRegistration.BLAST_SPIDER_SPAWN_EGG.get());
                         // 暴徒的生成蛋
                         output.accept(ItemsRegistration.HOLLOW_THUG_ASSAULT_SPAWN_EGG.get());
+                        // 通缉打手的生成蛋
+                        output.accept(ItemsRegistration.WANTED_ENFORCER_SPAWN_EGG.get());
                         // 御以太头盔
                         output.accept(ItemsRegistration.ETHER_HELMET.get());
                         // 御以太胸甲

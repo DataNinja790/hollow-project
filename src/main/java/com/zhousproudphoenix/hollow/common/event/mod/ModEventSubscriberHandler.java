@@ -1,6 +1,8 @@
 package com.zhousproudphoenix.hollow.common.event.mod;
 
 import com.zhousproudphoenix.hollow.Hollow;
+import com.zhousproudphoenix.hollow.common.entity.misc.middleman.MiddlemanEntity;
+import com.zhousproudphoenix.hollow.common.entity.monster.humanoid.wantedenforcer.WantedEnforcerEntity;
 import com.zhousproudphoenix.hollow.common.registration.EntitiesRegistration;
 import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.blastspider.BlastSpiderEntity;
 import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.dullahan.DullahanEntity;
@@ -25,5 +27,7 @@ public class ModEventSubscriberHandler {
         event.put(EntitiesRegistration.DULLAHAN.get(), DullahanEntity.createAttributes().build());
         event.put(EntitiesRegistration.HOLLOW_THUG_ASSAULT.get(), HollowThugAssaultEntity.createAttributes().build());
         event.put(EntitiesRegistration.BLAST_SPIDER.get(), BlastSpiderEntity.createAttributes().build());
+        event.put(EntitiesRegistration.WANTED_ENFORCER.get(), WantedEnforcerEntity.createAttributes().build());
+        event.put(EntitiesRegistration.MIDDLEMAN.get(), MiddlemanEntity.createAttributes().build());
     }
 }

@@ -1,6 +1,6 @@
 package com.zhousproudphoenix.hollow.common.entity.monster.ethereal.blastspider;
 
-import com.zhousproudphoenix.hollow.common.util.ResourceUtils;
+import com.zhousproudphoenix.hollow.common.util.ResourceUtil;
 
 public class BlastSpiderConfig {
     // 爆炸蜘蛛id
@@ -28,9 +28,9 @@ public class BlastSpiderConfig {
     public static final int EGG_SECONDARY = 0x00FFFF;   // 点缀色
 
     // 素材路径
-    public final static String GEO_PATH = ResourceUtils.getEntityGeoPath(BLAST_SPIDER_ID);
-    public final static String ANIMATION_PATH = ResourceUtils.getEntityAnimationPath(BLAST_SPIDER_ID);
-    public final static String TEXTURE_PATH = ResourceUtils.getEntityTexturePath(BLAST_SPIDER_ID);
+    public final static String GEO_PATH = ResourceUtil.getEntityGeoPath(BLAST_SPIDER_ID);
+    public final static String ANIMATION_PATH = ResourceUtil.getEntityAnimationPath(BLAST_SPIDER_ID);
+    public final static String TEXTURE_PATH = ResourceUtil.getEntityTexturePath(BLAST_SPIDER_ID);
 
     // 动画控制器名称
     public static final String ANIMATION_CONTROLLER_NAME = BLAST_SPIDER_ID + "_animation_controller";

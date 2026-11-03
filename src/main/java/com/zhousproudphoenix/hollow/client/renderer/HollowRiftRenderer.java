@@ -3,6 +3,8 @@ package com.zhousproudphoenix.hollow.client.renderer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.zhousproudphoenix.hollow.Hollow;
+import com.zhousproudphoenix.hollow.client.core.CustomRenderTypes;
+import com.zhousproudphoenix.hollow.client.core.HollowMesh;
 import com.zhousproudphoenix.hollow.common.entity.misc.hollowrift.HollowRiftEntity;
 import com.zhousproudphoenix.hollow.common.registration.EntitiesRegistration;
 import net.minecraft.client.Camera;
@@ -17,6 +19,7 @@ import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import org.joml.Matrix4f;
+import com.zhousproudphoenix.hollow.client.core.HollowShaders;
 
 /**
  * 空洞裂隙的渲染器。
@@ -31,25 +34,19 @@ import org.joml.Matrix4f;
  * （连俯仰一起跟），所以玩家从任何角度看，裂隙正面都朝向自己。
  */
 public class HollowRiftRenderer extends EntityRenderer<HollowRiftEntity> {
-
     private static final ResourceLocation EMPTY_TEXTURE =
             ResourceLocation.fromNamespaceAndPath(Hollow.MOD_ID, "textures/entity/empty.png");
-
     /** quad 半边长 = 半径 × 这个系数（留出辉光和飘离小球的余量） */
     private static final float QUAD_SCALE = 2.0F;
-
     /** 环绕的主体融球数量（Blob0 是中心球，Blob1..9 环绕成团） */
     private static final int ORBIT_BLOBS = 9;
-
     /** 飘离的黑色小球数量（跟在主体球后面编号） */
     private static final int DRIFT_BALLS = 8;
-
     private static final String[] BLOB_NAMES = {
             "Blob0", "Blob1", "Blob2", "Blob3", "Blob4", "Blob5", "Blob6", "Blob7",
             "Blob8", "Blob9", "Blob10", "Blob11", "Blob12", "Blob13", "Blob14", "Blob15",
             "Blob16", "Blob17"
     };
-
     private static final String[] SPARK_NAMES = {
             "Spark0", "Spark1", "Spark2", "Spark3", "Spark4", "Spark5", "Spark6", "Spark7"
     };

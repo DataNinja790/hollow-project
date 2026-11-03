@@ -2,7 +2,7 @@ package com.zhousproudphoenix.hollow.client.screen;
 
 import com.zhousproudphoenix.hollow.Hollow;
 import com.zhousproudphoenix.hollow.common.menu.HollowCraftingTableMenu;
-import com.zhousproudphoenix.hollow.common.recipe.HollowCraftingRecipe;
+import com.zhousproudphoenix.hollow.common.crafting.HollowCraftingRecipe;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.core.RegistryAccess;

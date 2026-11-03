@@ -1,6 +1,8 @@
 package com.zhousproudphoenix.hollow.common.registration;
 
 import com.zhousproudphoenix.hollow.Hollow;
+import com.zhousproudphoenix.hollow.common.entity.misc.hollowfissureleading.HollowFissureLeadingEntity;
+import com.zhousproudphoenix.hollow.common.entity.misc.middleman.MiddlemanEntity;
 import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.blastspider.BlastSpiderConfig;
 import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.blastspider.BlastSpiderEntity;
 import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.dullahan.DullahanConfig;
@@ -9,6 +11,8 @@ import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.tyrfing.Tyrfi
 import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.tyrfing.TyrfingEntity;
 import com.zhousproudphoenix.hollow.common.entity.monster.humanoid.hollowthugassault.HollowThugAssaultConfig;
 import com.zhousproudphoenix.hollow.common.entity.monster.humanoid.hollowthugassault.HollowThugAssaultEntity;
+import com.zhousproudphoenix.hollow.common.entity.monster.humanoid.wantedenforcer.WantedEnforcerConfig;
+import com.zhousproudphoenix.hollow.common.entity.monster.humanoid.wantedenforcer.WantedEnforcerEntity;
 import com.zhousproudphoenix.hollow.common.entity.projectile.hollowseeker.HollowSeekerConfig;
 import com.zhousproudphoenix.hollow.common.entity.projectile.hollowseeker.HollowSeekerEntity;
 import com.zhousproudphoenix.hollow.common.entity.misc.ethercrystal.EtherCrystalConfig;
@@ -21,6 +25,8 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
+
+import static com.zhousproudphoenix.hollow.common.entity.misc.hollowfissureleading.HollowFissureLeadingEntity.HOLLOW_FISSURE_LEADING_ID;
 
 /**
  * 注册实体的类
@@ -95,6 +101,15 @@ public class EntitiesRegistration {
                             .build(HollowRiftConfig.HOLLOW_RIFT_ID)
             );
 
+    // 注册通缉打手
+    public static final RegistryObject<EntityType<WantedEnforcerEntity>> WANTED_ENFORCER =
+            ENTITY_TYPES.register(WantedEnforcerConfig.WANTED_ENFORCE_ID,
+                    () -> EntityType.Builder
+                            .of(WantedEnforcerEntity::new, MobCategory.MONSTER)
+                            .sized(WantedEnforcerConfig.WIDTH, WantedEnforcerConfig.HEIGHT)
+                            .build(WantedEnforcerConfig.WANTED_ENFORCE_ID)
+            );
+
     // 注册搜索指定空洞的实体
     public static final RegistryObject<EntityType<HollowSeekerEntity>> HOLLOW_SEEKER =
             ENTITY_TYPES.register(HollowSeekerConfig.HOLLOW_SEEKER_ID,
@@ -105,6 +120,25 @@ public class EntitiesRegistration {
                             .updateInterval(1)              // 设置更新频率（单位为 tick，1 表示每一帧都同步）
                             // 这里的字符串也是 ID，通常和上面保持一致
                             .build(HollowSeekerConfig.HOLLOW_SEEKER_ID)
+            );
+
+    // 注册中间人
+    public static final RegistryObject<EntityType<MiddlemanEntity>> MIDDLEMAN =
+            ENTITY_TYPES.register(MiddlemanEntity.MIDDLEMAN_ID, () -> EntityType.Builder
+                    .of(MiddlemanEntity::new, MobCategory.CREATURE)
+                    .sized(0.6F, 1.95F)
+                    .clientTrackingRange(10)
+                    .build(MiddlemanEntity.MIDDLEMAN_ID)
+            );
+
+    // 注册空洞裂隙
+    public static final RegistryObject<EntityType<HollowFissureLeadingEntity>> HOLLOW_FISSURE_LEADING =
+            ENTITY_TYPES.register(HOLLOW_FISSURE_LEADING_ID, () -> EntityType.Builder
+                    .of(HollowFissureLeadingEntity::new, MobCategory.CREATURE)
+                    .sized(0.6F, 1.95F)
+                    .clientTrackingRange(10)
+                    .noSummon()
+                    .build(HOLLOW_FISSURE_LEADING_ID)
             );
 
     /**

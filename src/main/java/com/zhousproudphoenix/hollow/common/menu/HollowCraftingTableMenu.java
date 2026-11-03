@@ -1,11 +1,11 @@
 package com.zhousproudphoenix.hollow.common.menu;
 
-import com.zhousproudphoenix.hollow.common.block.HollowCraftingTableBlockEntity;
-import com.zhousproudphoenix.hollow.common.recipe.CountedIngredient;
-import com.zhousproudphoenix.hollow.common.recipe.HollowCraftingRecipe;
-import com.zhousproudphoenix.hollow.common.recipe.HollowCraftingRecipeInput;
+import com.zhousproudphoenix.hollow.common.block.hollowcraftingtable.HollowCraftingTableBlockEntity;
+import com.zhousproudphoenix.hollow.common.crafting.CountedIngredient;
+import com.zhousproudphoenix.hollow.common.crafting.HollowCraftingRecipe;
+import com.zhousproudphoenix.hollow.common.crafting.HollowCraftingRecipeInput;
 import com.zhousproudphoenix.hollow.common.registration.MenusRegistration;
-import com.zhousproudphoenix.hollow.common.registration.MessagesRegistration;
+import com.zhousproudphoenix.hollow.common.network.MessagesRegistration;
 import com.zhousproudphoenix.hollow.common.registration.RecipesRegistration;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.Container;
@@ -15,6 +15,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -61,18 +62,18 @@ public class HollowCraftingTableMenu extends AbstractContainerMenu {
         // 结果槽（只读）
         this.addSlot(new Slot(be, RESULT_SLOT, 143, 33) {
             @Override
-            public boolean mayPlace(ItemStack stack) {
+            public boolean mayPlace(@NotNull ItemStack stack) {
                 return false;
             }
 
             @Override
-            public void onTake(Player player, ItemStack stack) {
+            public void onTake(@NotNull Player player, @NotNull ItemStack stack) {
                 consumeIngredients();
                 super.onTake(player, stack);
             }
 
             @Override
-            public boolean mayPickup(Player player) {
+            public boolean mayPickup(@NotNull Player player) {
                 return !getItem().isEmpty();
             }
         });
@@ -98,7 +99,7 @@ public class HollowCraftingTableMenu extends AbstractContainerMenu {
     // 槽位变化
     // =========================================================
     @Override
-    public void slotsChanged(Container container) {
+    public void slotsChanged(@NotNull Container container) {
         super.slotsChanged(container);
         if (container == blockEntity && level.isClientSide) {
             this.clientRecipes = computeClientRecipes();
@@ -124,12 +125,7 @@ public class HollowCraftingTableMenu extends AbstractContainerMenu {
     // 供 Screen 使用
     // =========================================================
     public List<HollowCraftingRecipe> getRecipes() {
-        System.out.println("client: " + clientRecipes);
         return level.isClientSide ? clientRecipes : blockEntity.getMatchedRecipes();
-    }
-
-    public int getSelectedIndex() {
-        return blockEntity.getSelectedRecipe();
     }
 
     public int getClientSelected() {
@@ -172,9 +168,9 @@ public class HollowCraftingTableMenu extends AbstractContainerMenu {
     // 快捷移动
     // =========================================================
     @Override
-    public ItemStack quickMoveStack(Player player, int index) {
+    public @NotNull ItemStack quickMoveStack(@NotNull Player player, int index) {
         Slot slot = this.slots.get(index);
-        if (slot == null || !slot.hasItem()) return ItemStack.EMPTY;
+        if (!slot.hasItem()) return ItemStack.EMPTY;
 
         ItemStack stackInSlot = slot.getItem();
         ItemStack result = stackInSlot.copy();
@@ -203,7 +199,7 @@ public class HollowCraftingTableMenu extends AbstractContainerMenu {
     }
 
     @Override
-    public boolean stillValid(Player player) {
+    public boolean stillValid(@NotNull Player player) {
         return blockEntity.stillValid(player);
     }
 

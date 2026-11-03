@@ -1,18 +1,19 @@
 package com.zhousproudphoenix.hollow.client.event.binding;
 
 import com.zhousproudphoenix.hollow.Hollow;
-import com.zhousproudphoenix.hollow.common.entity.monster.base.MonsterModel;
-import com.zhousproudphoenix.hollow.common.entity.monster.base.MonsterRenderer;
-import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.base.EtherealModel;
+import com.zhousproudphoenix.hollow.client.model.MonsterModel;
+import com.zhousproudphoenix.hollow.client.renderer.*;
+import com.zhousproudphoenix.hollow.client.model.EtherealModel;
+import com.zhousproudphoenix.hollow.common.entity.misc.hollowfissureleading.HollowFissureLeadingConfig;
+import com.zhousproudphoenix.hollow.common.entity.misc.hollowfissureleading.HollowFissureLeadingEntity;
 import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.blastspider.BlastSpiderConfig;
 import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.dullahan.DullahanConfig;
 import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.tyrfing.TyrfingConfig;
 import com.zhousproudphoenix.hollow.common.entity.monster.humanoid.hollowthugassault.HollowThugAssaultConfig;
+import com.zhousproudphoenix.hollow.common.entity.monster.humanoid.wantedenforcer.WantedEnforcerConfig;
 import com.zhousproudphoenix.hollow.common.registration.EntitiesRegistration;
 import com.zhousproudphoenix.hollow.common.entity.projectile.hollowseeker.HollowSeekerConfig;
-import com.zhousproudphoenix.hollow.common.entity.projectile.hollowseeker.HollowSeekerModel;
-import com.zhousproudphoenix.hollow.common.entity.projectile.hollowseeker.HollowSeekerRenderer;
-import com.zhousproudphoenix.hollow.common.entity.misc.ethercrystal.EtherCrystalRenderer;
+import com.zhousproudphoenix.hollow.client.model.HollowSeekerModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
@@ -57,8 +58,13 @@ public class ClientModEvents {
 
         event.registerEntityRenderer(EntitiesRegistration.HOLLOW_THUG_ASSAULT.get(),
                 context -> new MonsterRenderer<>(context, new MonsterModel<>(HollowThugAssaultConfig.HOLLOW_THUG_ASSAULT_ID)));
+        event.registerEntityRenderer(EntitiesRegistration.WANTED_ENFORCER.get(),
+                context -> new MonsterRenderer<>(context, new MonsterModel<>(WantedEnforcerConfig.WANTED_ENFORCE_ID)));
 
         event.registerEntityRenderer(EntitiesRegistration.ETHER_CRYSTAL.get(), EtherCrystalRenderer::new);
         event.registerEntityRenderer(EntitiesRegistration.HOLLOW_SEEKER.get(), HollowSeekerRenderer::new);
+        event.registerEntityRenderer(EntitiesRegistration.MIDDLEMAN.get(), MiddlemanRenderer::new);
+        event.registerEntityRenderer(EntitiesRegistration.HOLLOW_RIFT.get(), HollowRiftRenderer::new);
+        event.registerEntityRenderer(EntitiesRegistration.HOLLOW_FISSURE_LEADING.get(), HollowFissureLeadingRenderer::new);
     }
 }

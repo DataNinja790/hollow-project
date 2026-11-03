@@ -1,11 +1,11 @@
 package com.zhousproudphoenix.hollow.common.registration;
 
 import com.zhousproudphoenix.hollow.Hollow;
-import com.zhousproudphoenix.hollow.common.constant.ItemConstant;
 import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.blastspider.BlastSpiderConfig;
 import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.dullahan.DullahanConfig;
 import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.tyrfing.TyrfingConfig;
 import com.zhousproudphoenix.hollow.common.entity.monster.humanoid.hollowthugassault.HollowThugAssaultConfig;
+import com.zhousproudphoenix.hollow.common.entity.monster.humanoid.wantedenforcer.WantedEnforcerConfig;
 import com.zhousproudphoenix.hollow.common.item.*;
 import com.zhousproudphoenix.hollow.common.item.armoritem.etherward.EtherWardArmorItem;
 import net.minecraft.world.entity.EntityType;
@@ -22,6 +22,8 @@ import java.util.function.Supplier;
  * 注册物品的类
  */
 public class ItemsRegistration {
+    // 生成蛋的固定后缀
+    public static final String SPAWN_EGG_SUFFIX = "_spawn_egg";
     // 假设你已经创建好了物品注册器
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, Hollow.MOD_ID);
 
@@ -57,8 +59,16 @@ public class ItemsRegistration {
             HollowThugAssaultConfig.EGG_SECONDARY
     );
 
+    // wantedenforce的生成蛋
+    public static final RegistryObject<ModSpawnEggItem> WANTED_ENFORCER_SPAWN_EGG = registerEgg(
+            WantedEnforcerConfig.WANTED_ENFORCE_ID,
+            EntitiesRegistration.WANTED_ENFORCER,
+            WantedEnforcerConfig.EGG_PRIMARY,
+            WantedEnforcerConfig.EGG_SECONDARY
+    );
+
     // 电棍
-    public static final RegistryObject<Item> SIMPLE_SWORD = ITEMS.register(ItemConstant.STUN_BATON,
+    public static final RegistryObject<Item> SIMPLE_SWORD = ITEMS.register("stun_baton",
             () -> new SwordItem(
                     Tiers.IRON,                 // 直接白嫖原版的铁制等级（决定了耐久是250，能修补等）
                     3,                          // 额外攻击力（铁剑基础攻击力是 3，加起来总伤害是 6）
@@ -184,7 +194,7 @@ public class ItemsRegistration {
             int primaryColor,
             int secondaryColor) {
         // 自动拼接 _spawn_egg 后缀
-        String eggName = entityRegistryName + ItemConstant.SPAWN_EGG_SUFFIX;
+        String eggName = entityRegistryName + SPAWN_EGG_SUFFIX;
         return ItemsRegistration.ITEMS.register(
                 eggName,
                 () -> new ModSpawnEggItem(entitySupplier, primaryColor, secondaryColor, new Item.Properties())

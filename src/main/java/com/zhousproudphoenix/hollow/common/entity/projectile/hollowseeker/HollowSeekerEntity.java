@@ -40,14 +40,13 @@ public class HollowSeekerEntity extends Entity {
             this.tx = this.getX() + d2 / d4 * 12.0D;
             this.tz = this.getZ() + d3 / d4 * 12.0D;
             this.ty = this.getY() + 8.0D;
-        } else {
+        }
+        else {
             this.tx = d0;
             this.ty = i;
             this.tz = d1;
         }
-
         this.life = 0;
-        //this.surviveAfterDeath = this.random.nextInt(5) > 0;
         this.surviveAfterDeath = true;
     }
 
@@ -72,20 +71,18 @@ public class HollowSeekerEntity extends Entity {
                 d6 *= 0.8D;
                 d7 *= 0.8D;
             }
-
             int j = this.getY() < this.ty ? 1 : -1;
             vec3 = new Vec3(Math.cos((double)f1) * d6, d7 + ((double)j - d7) * (double)0.015F, Math.sin((double)f1) * d6);
             this.setDeltaMovement(vec3);
         }
-
         if (this.isInWater()) {
             for(int i = 0; i < 4; ++i) {
                 this.level().addParticle(ParticleTypes.BUBBLE, d0 - vec3.x * 0.25D, d1 - vec3.y * 0.25D, d2 - vec3.z * 0.25D, vec3.x, vec3.y, vec3.z);
             }
-        } else {
+        }
+        else {
             this.level().addParticle(ParticleTypes.PORTAL, d0 - vec3.x * 0.25D + this.random.nextDouble() * 0.6D - 0.3D, d1 - vec3.y * 0.25D - 0.5D, d2 - vec3.z * 0.25D + this.random.nextDouble() * 0.6D - 0.3D, vec3.x, vec3.y, vec3.z);
         }
-
         if (!this.level().isClientSide) {
             this.setPos(d0, d1, d2);
             ++this.life;
@@ -95,11 +92,13 @@ public class HollowSeekerEntity extends Entity {
                 if (this.surviveAfterDeath) {
                     // 实体消失时的处理
                     this.spawnAtLocation(ItemsRegistration.HOLLOW_SEEKER.get());
-                } else {
+                }
+                else {
                     this.level().levelEvent(2003, this.blockPosition(), 0);
                 }
             }
-        } else {
+        }
+        else {
             this.setPosRaw(d0, d1, d2);
         }
     }

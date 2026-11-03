@@ -1,6 +1,6 @@
 package com.zhousproudphoenix.hollow.common.entity.projectile.hollowseeker;
 
-import com.zhousproudphoenix.hollow.common.util.ResourceUtils;
+import com.zhousproudphoenix.hollow.common.util.ResourceUtil;
 
 public class HollowSeekerConfig {
     private HollowSeekerConfig() {}
@@ -18,5 +18,5 @@ public class HollowSeekerConfig {
     public static final int PIXEL_WIDTH = 8;
     public static final int PIXEL_HEIGHT = 8;
 
-    public static final String TEXTURE_PATH = ResourceUtils.getEntityTexturePath(HOLLOW_SEEKER_ID);
+    public static final String TEXTURE_PATH = ResourceUtil.getEntityTexturePath(HOLLOW_SEEKER_ID);
 }

@@ -1,5 +1,6 @@
 package com.zhousproudphoenix.hollow;
 
+import com.zhousproudphoenix.hollow.common.network.MessagesRegistration;
 import com.zhousproudphoenix.hollow.common.registration.*;
 import com.mojang.logging.LogUtils;
 import net.minecraft.client.Minecraft;

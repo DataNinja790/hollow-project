@@ -1,6 +1,6 @@
 package com.zhousproudphoenix.hollow.common.entity.monster.ethereal.tyrfing;
 
-import com.zhousproudphoenix.hollow.common.util.ResourceUtils;
+import com.zhousproudphoenix.hollow.common.util.ResourceUtil;
 
 public class TyrfingConfig {
     private TyrfingConfig() {}
@@ -23,9 +23,9 @@ public class TyrfingConfig {
     public static final int EGG_SECONDARY = 0xff00ff;   // 点缀色
 
     // 模型，动画，材质的资源路径
-    public static final String GEO_PATH = ResourceUtils.getEntityGeoPath(ENTITY_ID);                    // 模型文件路径
-    public static final String ANIMATION_PATH = ResourceUtils.getEntityAnimationPath(ENTITY_ID);        // 动画文件路径
-    public static final String TEXTURE_PATH = ResourceUtils.getEntityTexturePath(ENTITY_ID);            // 贴图文件路径
+    public static final String GEO_PATH = ResourceUtil.getEntityGeoPath(ENTITY_ID);                    // 模型文件路径
+    public static final String ANIMATION_PATH = ResourceUtil.getEntityAnimationPath(ENTITY_ID);        // 动画文件路径
+    public static final String TEXTURE_PATH = ResourceUtil.getEntityTexturePath(ENTITY_ID);            // 贴图文件路径
 
     // 动画中每个动画的名称
     public static final String RUN_ANIMATION = "Run";               // 奔跑动画
