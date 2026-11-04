@@ -306,7 +306,10 @@ public class HollowManager {
      */
     public static boolean canSpawnNewFissure(HollowAttributeData hollowData, HollowFissureLeadingType fissureLeadingType) {
         Map<UUID, BlockPos> fissureLeadingMap = hollowData.getHollowFissureLeading().get(fissureLeadingType);
-        if (hollowData.getTick() % hollowData.getFissureSpawnCooldown() != 0) {
+        // 旧存档的空洞数据里没有这个字段，读出来是 0 —— 直接取模会抛 ArithmeticException: / by zero，
+        // 而且这段在 WorldTickHandler 里每 tick 跑，等于进旧存档必崩。这里夹到最小值 1。
+        int cooldown = Math.max(1, hollowData.getFissureSpawnCooldown());
+        if (hollowData.getTick() % cooldown != 0) {
             return false;
         }
         if (fissureLeadingMap == null) {

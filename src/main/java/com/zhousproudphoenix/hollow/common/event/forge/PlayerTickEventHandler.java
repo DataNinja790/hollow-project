@@ -3,9 +3,13 @@ package com.zhousproudphoenix.hollow.common.event.forge;
 import com.zhousproudphoenix.hollow.Hollow;
 import com.zhousproudphoenix.hollow.common.data.AgentAttributeData;
 import com.zhousproudphoenix.hollow.common.data.HollowAttributeData;
+import com.zhousproudphoenix.hollow.common.manager.HollowManager;
 import com.zhousproudphoenix.hollow.common.manager.PlayerManager;
 import com.zhousproudphoenix.hollow.common.network.MessagesRegistration;
 import com.zhousproudphoenix.hollow.common.network.s2c.AgentAttributeSyncPacket;
+import com.zhousproudphoenix.hollow.common.teleport.TeleportSessions;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.event.TickEvent;
@@ -21,6 +25,12 @@ public class PlayerTickEventHandler {
 
     @SubscribeEvent
     public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
+        // PlayerTickEvent 每 tick 触发 START 和 END 两次，只处理 END。
+        // 之前没有这个判断：倒计时每 tick 掉 2（特效只播 0.5 秒、进度一顿一顿），
+        // 侵蚀/探索计数等其他每 tick 逻辑也都在跑双倍。
+        if (event.phase != TickEvent.Phase.END) {
+            return;
+        }
         Player player = event.player;
         if (!PlayerManager.isValidServerPlayerInOverworld(player)) {
             return;
@@ -43,17 +53,17 @@ public class PlayerTickEventHandler {
         PlayerManager.updateEtherCorruption(player, agentAttributeData);
         // 更新搜索距离玩家最近的 tick
         PlayerManager.updateHollowExplorationTickCount(player, agentAttributeData);
-        // 判断玩家是否在空洞附近，如果在就传送
+        // 判断玩家是否在空洞附近，如果在就开始传送过场（传送本身在过场中段才执行）
         if (player.tickCount % HOLLOW_BOUNDARY_REFRESH_COOLDOWN == 0) {
             HollowAttributeData hollowData = agentAttributeData.getNearestHollow();
             if (hollowData != null && PlayerManager.isOnHollowBoundary(player, hollowData)) {
-                PlayerManager.teleportPlayerIntoHollow(player, hollowData);
+                BlockPos target = HollowManager.getRandomBlockPosInHollow(
+                        (ServerLevel) player.level(), hollowData.getCenterPos(), hollowData.getRadius());
+                TeleportSessions.begin((ServerPlayer) player,
+                        target.getX() + 0.5D, target.getY(), target.getZ() + 0.5D);
             }
         }
-        if (agentAttributeData.getHollowTeleportEffectCountdown() > 0) {
-            System.out.println(agentAttributeData.getHollowTeleportEffectCountdown());
-            MessagesRegistration.sendToPlayer(new AgentAttributeSyncPacket(agentAttributeData), (ServerPlayer) player);
-            agentAttributeData.decrementHollowTeleportEffectCountdown();
-        }
+        // 过场期间：钉住玩家、到时传送、到时收尾
+        TeleportSessions.tick((ServerPlayer) player);
     }
 }

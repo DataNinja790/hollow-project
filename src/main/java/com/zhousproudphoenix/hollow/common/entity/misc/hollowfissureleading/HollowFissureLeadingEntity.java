@@ -8,6 +8,7 @@ import com.zhousproudphoenix.hollow.common.manager.PlayerManager;
 import com.zhousproudphoenix.hollow.common.network.MessagesRegistration;
 import com.zhousproudphoenix.hollow.common.network.s2c.AgentAttributeSyncPacket;
 import com.zhousproudphoenix.hollow.common.registration.BiomesRegistration;
+import com.zhousproudphoenix.hollow.common.teleport.TeleportSessions;
 import com.zhousproudphoenix.hollow.common.savedata.HollowManagerSaveData;
 import lombok.Getter;
 import lombok.Setter;
@@ -118,10 +119,6 @@ public class HollowFissureLeadingEntity extends Entity {
                         case RANDOM -> teleportToRandomPoint(player);
                         case LINKED -> teleportToLinkedTarget(player);
                     }
-                    AgentAttributeData agentAttributeData = PlayerManager.getAgentAttributeData(player);
-                    if (agentAttributeData != null) {
-                        agentAttributeData.setHollowTeleportEffectCountdown(20);
-                    }
                 }
             }
             if (--stateCheckCooldown > 0) return;
@@ -178,16 +175,15 @@ public class HollowFissureLeadingEntity extends Entity {
                 break;
             }
         }
-        player.teleportTo(targetX, finalY, targetZ);
+        TeleportSessions.begin((ServerPlayer) player, targetX, finalY, targetZ);
         player.fallDistance = 0.0F;
     }
-
     private void teleportToRandomPoint(Player player) {
         ServerLevel serverLevel = (ServerLevel) level();
         BlockPos targetPos = HollowManager.getRandomBlockPosInHollow(serverLevel,
                 hollowAttributeData.getCenterPos(),
                 hollowAttributeData.getRadius());
-        player.teleportTo(targetPos.getX(), targetPos.getY(), targetPos.getZ());
+        TeleportSessions.begin((ServerPlayer) player, targetPos.getX() + 0.5D, targetPos.getY(), targetPos.getZ() + 0.5D);
         player.fallDistance = 0.0F;
     }
 
@@ -202,7 +198,7 @@ public class HollowFissureLeadingEntity extends Entity {
         double dx = (targetPos.getX() + 0.5D) - spawnX;
         double dz = (targetPos.getZ() + 0.5D) - spawnZ;
         float yaw = (float) (Math.atan2(dz, dx) * 180.0D / Math.PI) - 90.0F;
-        player.teleportTo(spawnX, spawnY, spawnZ);
+        TeleportSessions.begin((ServerPlayer) player, spawnX, spawnY, spawnZ);
         player.setYRot(yaw);
         player.setXRot(0);
         player.fallDistance = 0.0F;

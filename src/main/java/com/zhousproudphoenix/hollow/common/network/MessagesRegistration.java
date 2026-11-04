@@ -3,6 +3,7 @@ package com.zhousproudphoenix.hollow.common.network;
 import com.zhousproudphoenix.hollow.Hollow;
 import com.zhousproudphoenix.hollow.common.network.c2s.SelectHollowRecipePacket;
 import com.zhousproudphoenix.hollow.common.network.s2c.AgentAttributeSyncPacket;
+import com.zhousproudphoenix.hollow.common.network.s2c.TeleportStartPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.network.NetworkDirection;
@@ -32,6 +33,12 @@ public class MessagesRegistration {
                 .decoder(SelectHollowRecipePacket::decode)
                 .encoder(SelectHollowRecipePacket::encode)
                 .consumerMainThread(SelectHollowRecipePacket::handle)
+                .add();
+        // 服务端 → 客户端：开始播放传送过场
+        INSTANCE.messageBuilder(TeleportStartPacket.class, packetId++, NetworkDirection.PLAY_TO_CLIENT)
+                .decoder(TeleportStartPacket::decode)
+                .encoder(TeleportStartPacket::encode)
+                .consumerMainThread(TeleportStartPacket::handle)
                 .add();
     }
     /** 客户端 → 服务端：切换合成台选中的配方 */
