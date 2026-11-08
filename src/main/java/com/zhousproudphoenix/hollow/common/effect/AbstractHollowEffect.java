@@ -26,11 +26,11 @@ public abstract class AbstractHollowEffect extends MobEffect {
      * buff 附加的时候执行一次的方法
      * @param player 玩家对象
      */
-    public void onFirstApplied(Player player) {}
+    public void onFirstApplied(Player player, int amplifier) {}
 
     /**
      * buff 被移除时触发一次
      * @param player 玩家对象
      */
-    public void onRemoved(Player player) {}
+    public void onRemoved(Player player, int amplifier) {}
 }

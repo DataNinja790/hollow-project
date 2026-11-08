@@ -55,24 +55,26 @@ public class CreativeTabsRegistration {
                         output.accept(ItemsRegistration.ETHER_LEGGINGS.get());
                         // 御以太靴
                         output.accept(ItemsRegistration.ETHER_BOOTS.get());
-                        //基础药粉
+                        // 基础药粉
                         output.accept(ItemsRegistration.BASIC_DRUG_POWDER.get());
-                        //祛蚀小宝
+                        // 祛蚀小宝
                         output.accept(ItemsRegistration.CORRUPTION_REMOVER_JR.get());
-                        //辉岭石晶
+                        // 辉岭石晶
                         output.accept(ItemsRegistration.LUMITE_CRYSTAL.get());
-                        //弱酸液滴
+                        // 弱酸液滴
                         output.accept(ItemsRegistration.WEAK_ACID_SOLUTION.get());
-                        //阻蚀药剂
+                        // 阻蚀药剂
                         output.accept(ItemsRegistration.CORRUPTION_INHLBLITING_MEDICINE.get());
-                        //抗蚀药剂
+                        // 抗蚀药剂
                         output.accept(ItemsRegistration.CORRUPTION_RESIASTANCE_MEDICINE.get());
-                        //祛蚀药剂
+                        // 祛蚀药剂
                         output.accept(ItemsRegistration.CORRUPTION_PURGE_MEDICINE.get());
-                        //净蚀药剂
+                        // 净蚀药剂
                         output.accept(ItemsRegistration.CORRUPTION_CLEANSE_MEDICINE.get());
-                        //模组工作台
+                        // 模组工作台
                         output.accept(ItemsRegistration.HOLLOW_CRAFTING_TABLE.get());
+                        // 丁尼
+                        output.accept(ItemsRegistration.DENNY.get());
                     })
                     .build());
 

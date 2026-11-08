@@ -181,6 +181,10 @@ public class ItemsRegistration {
                     () -> new BlockItem(BlocksRegistration.HOLLOW_CRAFTING_TABLE.get(),
                             new Item.Properties()));
 
+    // 注册“丁尼”货币
+    public static final RegistryObject<Item> DENNY = ITEMS.register("denny",
+            () -> new Item(new Item.Properties().stacksTo(Integer.MAX_VALUE)));
+
     /**
      * 自动化注册生成蛋
      * @param entityRegistryName    实体的原始ID (例如 "tyrfing")

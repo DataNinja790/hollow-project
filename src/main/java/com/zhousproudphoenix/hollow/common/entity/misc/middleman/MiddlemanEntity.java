@@ -1,5 +1,6 @@
 package com.zhousproudphoenix.hollow.common.entity.misc.middleman;
 
+import com.zhousproudphoenix.hollow.common.registration.ItemsRegistration;
 import lombok.Getter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -23,6 +24,7 @@ import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.MerchantMenu;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.trading.Merchant;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.item.trading.MerchantOffers;
@@ -150,11 +152,11 @@ public class MiddlemanEntity extends PathfinderMob implements Merchant {
     public @NotNull MerchantOffers getOffers() {
         if (offers == null) {
             offers = new MerchantOffers();
-            // 随便加个测试交易：1个绿宝石换 1 个苹果，最多交易 12 次
+            // 1 个绿宝石换 10 个丁尼
             offers.add(new MerchantOffer(
-                    new ItemStack(net.minecraft.world.item.Items.EMERALD, 1),
-                    new ItemStack(net.minecraft.world.item.Items.APPLE, 1),
-                    1, 2, 0.05f
+                    new ItemStack(Items.EMERALD, 1),
+                    new ItemStack(ItemsRegistration.DENNY.get(), 10),
+                    1, 0, 0
             ));
         }
         return offers;

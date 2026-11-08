@@ -16,6 +16,7 @@ public class AgentAttributeData implements IData {
     public static final String NBT_NEAREST_HOLLOW = "nearestHollow";
     public static final String NBT_ARMOR_ETHER_RES = "armorEtherRes";
     public static final String NBT_ETHER_CORRUPTION_STATE = "etherCorruptionState";
+    public static final String NBT_ETHER_CORRUPTION_LEVEL = "etherCorruptionLevel";
 
     private float etherRes;                             // 以太侵蚀抗性
     private float cachedArmorEtherRes;                  // 派生数据，不持久化（比如装备的以太侵蚀抗性）
@@ -23,6 +24,7 @@ public class AgentAttributeData implements IData {
     private long etherCorruption;                       // 以太侵蚀度
     private long etherCorruptionTickThreshold;          // 以太侵蚀tick阈值，每累积多少 tick 增加 1 点侵蚀度
     private long etherCorruptionTickCount;              // 以太侵蚀tick计数器
+    private int etherCorruptionLevel;                   // 以太侵蚀等级
     private long removeEtherCorruptionTickCount;        // 清除以太侵蚀的tick计数器
     private long hollowExplorationTickCount;            // 刷新搜索距离玩家最近空洞tick计数器
     private float armorEtherRes;                        // 盔甲带来的以太侵蚀抗性
@@ -31,7 +33,7 @@ public class AgentAttributeData implements IData {
 
     public AgentAttributeData() {
         etherCorruption = 0L;
-        etherCorruptionTickThreshold = 400L;
+        etherCorruptionTickThreshold = 20 * 2;
         etherRes = 1f;
         hollowExplorationTickCount = 1L;
         etherCorruptionTickCount = 1L;
@@ -40,6 +42,7 @@ public class AgentAttributeData implements IData {
         armorEtherRes = 0f;
         etherCorruptionState = EtherCorruptionState.DECREASING;
         hollowTeleportEffectCountdown = 0;
+        etherCorruptionLevel = -1;
     }
 
     @Override
@@ -57,6 +60,7 @@ public class AgentAttributeData implements IData {
             nearestHollow.saveNBT(nearestHollowTag);
             tag.put(NBT_NEAREST_HOLLOW, nearestHollowTag);
         }
+        tag.putInt(NBT_ETHER_CORRUPTION_LEVEL, etherCorruptionLevel);
     }
 
     @Override
@@ -73,6 +77,12 @@ public class AgentAttributeData implements IData {
         if (tag.contains(NBT_NEAREST_HOLLOW)) {
             nearestHollow.loadNBT(tag.getCompound(NBT_NEAREST_HOLLOW));
         }
+        if (tag.contains(NBT_ETHER_CORRUPTION_LEVEL)) {
+            etherCorruptionLevel = tag.getInt(NBT_ETHER_CORRUPTION_LEVEL);
+        }
+        else {
+            etherCorruptionLevel = 0;
+        }
     }
 
     @Override
@@ -88,6 +98,7 @@ public class AgentAttributeData implements IData {
         }
         buffer.writeFloat(armorEtherRes);
         buffer.writeInt(hollowTeleportEffectCountdown);
+        buffer.writeInt(etherCorruptionLevel);
     }
 
     @Override
@@ -102,6 +113,7 @@ public class AgentAttributeData implements IData {
         nearestHollow.decode(buffer);
         armorEtherRes = buffer.readFloat();
         hollowTeleportEffectCountdown = buffer.readInt();
+        etherCorruptionLevel = buffer.readInt();
     }
 
     public void copyFrom(AgentAttributeData source) {
@@ -153,6 +165,13 @@ public class AgentAttributeData implements IData {
      */
     public void incrementHollowExplorationTickCount() {
         hollowExplorationTickCount++;
+    }
+
+    public void incrementEtherCorruptionLevel() { etherCorruptionLevel++; }
+
+    public void decrementEtherCorruptionLevel() {
+        if (etherCorruptionLevel == -1) return;
+        etherCorruptionLevel--;
     }
 
     /**

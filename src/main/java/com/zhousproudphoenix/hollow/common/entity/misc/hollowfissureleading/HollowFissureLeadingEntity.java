@@ -104,7 +104,7 @@ public class HollowFissureLeadingEntity extends Entity {
             if (!hollowAttributeData.getHollowFissureLeading().get(hollowFissureLeadingType).containsKey(getUUID())) {
                 discard();
             }
-            if (!level().getBiome(blockPosition()).is(BiomesRegistration.HOLLOW_BIOME)) {
+            if (tickCount >= 40 && !level().getBiome(blockPosition()).is(BiomesRegistration.HOLLOW_BIOME)) {
                 hollowAttributeData.getHollowFissureLeading().get(hollowFissureLeadingType).remove(getUUID());
                 if (hollowFissureLeadingType == HollowFissureLeadingType.LINKED) {
                     hollowAttributeData.getHollowFissureLeading().get(hollowFissureLeadingType).remove(targetUuid);
@@ -178,6 +178,7 @@ public class HollowFissureLeadingEntity extends Entity {
         TeleportSessions.begin((ServerPlayer) player, targetX, finalY, targetZ);
         player.fallDistance = 0.0F;
     }
+
     private void teleportToRandomPoint(Player player) {
         ServerLevel serverLevel = (ServerLevel) level();
         BlockPos targetPos = HollowManager.getRandomBlockPosInHollow(serverLevel,
@@ -319,12 +320,10 @@ public class HollowFissureLeadingEntity extends Entity {
     }
 
     public void remove() {
-        System.out.println("执行清除");
         hollowAttributeData.getHollowFissureLeading().get(hollowFissureLeadingType).remove(getUUID());
         if (hollowFissureLeadingType == HollowFissureLeadingType.LINKED) {
             hollowAttributeData.getHollowFissureLeading().get(hollowFissureLeadingType).remove(targetUuid);
         }
         HollowManagerSaveData.get((ServerLevel) level()).setDirty();
-        System.out.println(hollowAttributeData.getHollowFissureLeading().get(hollowFissureLeadingType));
     }
 }

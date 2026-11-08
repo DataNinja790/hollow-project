@@ -16,13 +16,14 @@ public class EffectEventHandler {
         if (!(event.getEntity() instanceof Player player) || !PlayerManager.isValidServerPlayerInOverworld(player)) {
             return;
         }
-        if (event.getOldEffectInstance() != null) {
+        if (event.getOldEffectInstance() != null
+                && event.getOldEffectInstance().getAmplifier() == event.getEffectInstance().getAmplifier()) {
             return;
         }
         if (!(event.getEffectInstance().getEffect() instanceof AbstractHollowEffect effect)) {
             return;
         }
-        effect.onFirstApplied(player);
+        effect.onFirstApplied(player, event.getEffectInstance().getAmplifier());
     }
 
     @SubscribeEvent
@@ -30,10 +31,17 @@ public class EffectEventHandler {
         if (!(event.getEntity() instanceof Player player) || !PlayerManager.isValidServerPlayerInOverworld(player)) {
             return;
         }
+        MobEffectInstance instance = event.getEffectInstance();
+        if (instance == null) {
+            return;
+        }
+        if (instance.getDuration() <= 0) {
+            return;
+        }
         if (!(event.getEffect() instanceof AbstractHollowEffect effect)) {
             return;
         }
-        effect.onRemoved(player);
+        effect.onRemoved(player, instance.getAmplifier());
     }
 
     @SubscribeEvent
@@ -48,6 +56,6 @@ public class EffectEventHandler {
         if (!(instance.getEffect() instanceof AbstractHollowEffect effect)) {
             return;
         }
-        effect.onRemoved(player);
+        effect.onRemoved(player, event.getEffectInstance().getAmplifier());
     }
 }

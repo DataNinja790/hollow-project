@@ -129,17 +129,32 @@ public class PlayerManager {
             return;
         }
         MobEffect effect = EffectsRegistration.ETHER_CORRUPTION.get();
-        if (agentAttributeData.getEtherCorruption() >= ETHER_CORRUPTION_THRESHOLD) {
-            player.addEffect(new MobEffectInstance(
-                    effect,
-                    ETHER_CORRUPTION_DURATION,
-                    ETHER_CORRUPTION_AMPLIFIER,
-                    ETHER_CORRUPTION_IS_AMBIENT,
-                    ETHER_CORRUPTION_IS_VISIBLE,
-                    ETHER_CORRUPTION_SHOW_ICON
-            ));
+        MobEffectInstance instance = player.getEffect(effect);
+        int etherCorruptionLevel = agentAttributeData.getEtherCorruptionLevel();
+        if (etherCorruptionLevel >= 0 && etherCorruptionLevel <= 4) {
+            if (instance == null) {
+                player.addEffect(new MobEffectInstance(
+                        effect,
+                        ETHER_CORRUPTION_DURATION,
+                        etherCorruptionLevel,
+                        ETHER_CORRUPTION_IS_AMBIENT,
+                        ETHER_CORRUPTION_IS_VISIBLE,
+                        ETHER_CORRUPTION_SHOW_ICON
+                ));
+            }
+            else if (instance.getAmplifier() != etherCorruptionLevel) {
+                player.removeEffect(effect);
+                player.addEffect(new MobEffectInstance(
+                        effect,
+                        ETHER_CORRUPTION_DURATION,
+                        etherCorruptionLevel,
+                        ETHER_CORRUPTION_IS_AMBIENT,
+                        ETHER_CORRUPTION_IS_VISIBLE,
+                        ETHER_CORRUPTION_SHOW_ICON
+                ));
+            }
         }
-        else if (player.hasEffect(effect)) {
+        else if (etherCorruptionLevel < 0) {
             player.removeEffect(effect);
         }
     }
@@ -181,8 +196,12 @@ public class PlayerManager {
         long etherCorruption = agentAttributeData.getEtherCorruption();
         if (state == EtherCorruptionState.DECREASING) {
             // 减少以太侵蚀状态
-            if (etherCorruption == 0) {
+            if (agentAttributeData.getEtherCorruptionLevel() == -1) {
                 return;
+            }
+            if (etherCorruption == 0) {
+                agentAttributeData.decrementEtherCorruptionLevel();
+                agentAttributeData.setEtherCorruption(100);
             }
             if (agentAttributeData.getRemoveEtherCorruptionTickCount() == 100) {
                 agentAttributeData.setRemoveEtherCorruptionTickCount(0);
@@ -192,8 +211,12 @@ public class PlayerManager {
         }
         else {
             // 增加以太侵蚀状态
-            if (etherCorruption == 100) {
+            if (agentAttributeData.getEtherCorruptionLevel() == 4) {
                 return;
+            }
+            if (etherCorruption == 100) {
+                agentAttributeData.incrementEtherCorruptionLevel();
+                agentAttributeData.setEtherCorruption(0);
             }
             long etherCorruptionTickCount = agentAttributeData.getEtherCorruptionTickCount();
             long etherCorruptionTickThreshold = agentAttributeData.getEtherCorruptionTickThreshold();

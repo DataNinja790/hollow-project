@@ -96,7 +96,7 @@ public class HollowCraftingRecipe implements Recipe<Container> {
     public static class Serializer implements RecipeSerializer<HollowCraftingRecipe> {
 
         @Override
-        public HollowCraftingRecipe fromJson(ResourceLocation id, JsonObject json) {
+        public @NotNull HollowCraftingRecipe fromJson(@NotNull ResourceLocation id, @NotNull JsonObject json) {
             JsonArray arr = GsonHelper.getAsJsonArray(json, "inputs");
             List<CountedIngredient> inputs = new ArrayList<>(arr.size());
             for (JsonElement e : arr) {

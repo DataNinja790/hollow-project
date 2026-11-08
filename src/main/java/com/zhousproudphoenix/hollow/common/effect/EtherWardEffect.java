@@ -19,7 +19,7 @@ public class EtherWardEffect extends AbstractHollowEffect {
     }
 
     @Override
-    public void onFirstApplied(Player player) {
+    public void onFirstApplied(Player player, int amplifier) {
         if (!PlayerManager.isValidServerPlayerInOverworld(player)) {
             return;
         }
@@ -27,12 +27,11 @@ public class EtherWardEffect extends AbstractHollowEffect {
         if (agentAttributeData == null) {
             return;
         }
-        PlayerManager.clearEtherCorruption(player, agentAttributeData);
         PlayerManager.setEtherCorruptionStagnant(agentAttributeData);
     }
 
     @Override
-    public void onRemoved(Player player) {
+    public void onRemoved(Player player, int amplifier) {
         if (!PlayerManager.isValidServerPlayerInOverworld(player)) {
             return;
         }
