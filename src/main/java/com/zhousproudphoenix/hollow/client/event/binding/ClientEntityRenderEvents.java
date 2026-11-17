@@ -2,10 +2,8 @@ package com.zhousproudphoenix.hollow.client.event.binding;
 
 import com.zhousproudphoenix.hollow.Hollow;
 import com.zhousproudphoenix.hollow.client.model.MonsterModel;
-import com.zhousproudphoenix.hollow.client.renderer.*;
 import com.zhousproudphoenix.hollow.client.model.EtherealModel;
-import com.zhousproudphoenix.hollow.common.entity.misc.hollowfissureleading.HollowFissureLeadingConfig;
-import com.zhousproudphoenix.hollow.common.entity.misc.hollowfissureleading.HollowFissureLeadingEntity;
+import com.zhousproudphoenix.hollow.client.renderer.*;
 import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.blastspider.BlastSpiderConfig;
 import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.dullahan.DullahanConfig;
 import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.tyrfing.TyrfingConfig;
@@ -27,7 +25,7 @@ import static com.zhousproudphoenix.hollow.common.entity.projectile.hollowseeker
  * id和渲染器绑定（所有的东西都是这里用id和渲染器绑定）
  */
 @Mod.EventBusSubscriber(modid = Hollow.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
-public class ClientModEvents {
+public class ClientEntityRenderEvents {
     public static final ModelLayerLocation HOLLOW_SEEKER_LAYER =
             new ModelLayerLocation(
                     new ResourceLocation(Hollow.MOD_ID, HOLLOW_SEEKER_ID),

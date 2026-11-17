@@ -273,7 +273,7 @@ public class HollowManager {
         // 就当前磁盘数据状态设置为脏数据，后续会自动就内存数据保存到磁盘
         HollowManagerSaveData.get(overworld).setDirty();
         // 生成一个出去的空洞裂隙
-        spawnHollowFissure(overworld, hollowData, HollowFissureLeadingType.LINKED);
+        spawnHollowFissure(overworld, hollowData, HollowFissureLeadingType.EXIT);
     }
 
     /**

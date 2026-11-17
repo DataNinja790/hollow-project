@@ -75,6 +75,8 @@ public class CreativeTabsRegistration {
                         output.accept(ItemsRegistration.HOLLOW_CRAFTING_TABLE.get());
                         // 丁尼
                         output.accept(ItemsRegistration.DENNY.get());
+                        // 找出口裂隙的指南针
+                        output.accept(ItemsRegistration.HOLLOW_FISSURE_COMPASS.get());
                     })
                     .build());
 

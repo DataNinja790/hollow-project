@@ -73,7 +73,7 @@ public class EntitiesRegistration {
     public static final RegistryObject<EntityType<EtherCrystalEntity>> ETHER_CRYSTAL =
             ENTITY_TYPES.register(EtherCrystalConfig.ETHER_CRYSTAL_ID,
                     () -> EntityType.Builder
-                            .<EtherCrystalEntity>of(EtherCrystalEntity::new, MobCategory.MONSTER)
+                            .<EtherCrystalEntity>of(EtherCrystalEntity::new, MobCategory.MISC)
                             .sized(EtherCrystalConfig.WIDTH, EtherCrystalConfig.HEIGHT)
                             // 这里的字符串也是 ID，通常和上面保持一致
                             .build(EtherCrystalConfig.ETHER_CRYSTAL_ID)
@@ -134,7 +134,7 @@ public class EntitiesRegistration {
     // 注册空洞裂隙
     public static final RegistryObject<EntityType<HollowFissureLeadingEntity>> HOLLOW_FISSURE_LEADING =
             ENTITY_TYPES.register(HOLLOW_FISSURE_LEADING_ID, () -> EntityType.Builder
-                    .of(HollowFissureLeadingEntity::new, MobCategory.CREATURE)
+                    .of(HollowFissureLeadingEntity::new, MobCategory.MISC)
                     .sized(0.6F, 1.95F)
                     .clientTrackingRange(10)
                     .noSummon()

@@ -185,6 +185,10 @@ public class ItemsRegistration {
     public static final RegistryObject<Item> DENNY = ITEMS.register("denny",
             () -> new Item(new Item.Properties().stacksTo(Integer.MAX_VALUE)));
 
+    // 注册"指向空洞裂隙出口的指南针"
+    public static final RegistryObject<Item> HOLLOW_FISSURE_COMPASS = ITEMS.register("hollow_fissure_compass",
+            () -> new Item(new Item.Properties().stacksTo(1)));
+
     /**
      * 自动化注册生成蛋
      * @param entityRegistryName    实体的原始ID (例如 "tyrfing")

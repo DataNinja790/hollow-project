@@ -10,7 +10,6 @@ import net.minecraftforge.fml.common.Mod;
 public class CapabilityRegistrationHandler {
     @SubscribeEvent
     public static void registerCaps(RegisterCapabilitiesEvent event) {
-        // 注册 AgentAttributeData 数据到玩家的属性中
         event.register(AgentAttributeData.class);
     }
 }
