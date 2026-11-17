@@ -7,7 +7,6 @@ import com.zhousproudphoenix.hollow.client.core.CustomRenderTypes;
 import com.zhousproudphoenix.hollow.client.core.HollowMesh;
 import com.zhousproudphoenix.hollow.client.core.HollowShaders;
 import com.zhousproudphoenix.hollow.common.entity.misc.hollowfissureleading.HollowFissureLeadingEntity;
-import com.zhousproudphoenix.hollow.common.entity.misc.hollowrift.HollowRiftEntity;
 import net.minecraft.client.Camera;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.ShaderInstance;
@@ -15,7 +14,6 @@ import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
-import org.jetbrains.annotations.NotNull;
 import org.joml.Matrix4f;
 
 public class HollowFissureLeadingRenderer extends EntityRenderer<HollowFissureLeadingEntity> {

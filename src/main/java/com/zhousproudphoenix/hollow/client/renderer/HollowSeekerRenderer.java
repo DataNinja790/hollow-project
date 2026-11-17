@@ -1,7 +1,7 @@
 package com.zhousproudphoenix.hollow.client.renderer;
 
 import com.zhousproudphoenix.hollow.Hollow;
-import com.zhousproudphoenix.hollow.client.event.binding.ClientModEvents;
+import com.zhousproudphoenix.hollow.client.event.binding.ClientEntityRenderEvents;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.zhousproudphoenix.hollow.client.model.HollowSeekerModel;
@@ -22,7 +22,7 @@ public class HollowSeekerRenderer extends EntityRenderer<HollowSeekerEntity> {
 
     public HollowSeekerRenderer(EntityRendererProvider.Context context) {
         super(context);
-        model = new HollowSeekerModel<>(context.bakeLayer(ClientModEvents.HOLLOW_SEEKER_LAYER));
+        model = new HollowSeekerModel<>(context.bakeLayer(ClientEntityRenderEvents.HOLLOW_SEEKER_LAYER));
     }
 
     /**
