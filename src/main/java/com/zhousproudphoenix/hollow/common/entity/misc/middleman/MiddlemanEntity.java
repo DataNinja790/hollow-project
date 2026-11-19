@@ -155,7 +155,61 @@ public class MiddlemanEntity extends PathfinderMob implements Merchant {
             // 1 个绿宝石换 10 个丁尼
             offers.add(new MerchantOffer(
                     new ItemStack(Items.EMERALD, 1),
+                    new ItemStack(ItemsRegistration.DENNY.get(), 1),
+                    1, 0, 0
+            ));
+            // 1 个绿宝石换 10 个丁尼
+            offers.add(new MerchantOffer(
+                    new ItemStack(Items.EMERALD, 1),
+                    new ItemStack(ItemsRegistration.DENNY.get(), 1),
+                    1, 0, 0
+            ));
+            // 2 个基础药粉换 1 个基丁尼
+            offers.add(new MerchantOffer(
+                    new ItemStack(ItemsRegistration.BASIC_DRUG_POWDER.get(), 2),
+                    new ItemStack(ItemsRegistration.DENNY.get(), 1),
+                    1, 0, 0
+            ));
+            // 1 个祛蚀小宝换 2 个丁尼
+            offers.add(new MerchantOffer(
+                    new ItemStack(ItemsRegistration.CORRUPTION_REMOVER_JR.get(), 1),
+                    new ItemStack(ItemsRegistration.DENNY.get(), 2),
+                    1, 0, 0
+            ));
+            // 1 个丁尼换 1 个基础药粉
+            offers.add(new MerchantOffer(
+                    new ItemStack(ItemsRegistration.DENNY.get(), 1),
+                    new ItemStack(ItemsRegistration.BASIC_DRUG_POWDER.get(), 1),
+                    1, 0, 0
+            ));
+            // 3 个丁尼换 1 个祛蚀小宝
+            offers.add(new MerchantOffer(
+                    new ItemStack(ItemsRegistration.DENNY.get(), 3),
+                    new ItemStack(ItemsRegistration.CORRUPTION_REMOVER_JR.get(), 1),
+                    1, 0, 0
+            ));
+            // 50 个丁尼换 1 个阻蚀药剂
+            offers.add(new MerchantOffer(
                     new ItemStack(ItemsRegistration.DENNY.get(), 10),
+                    new ItemStack(ItemsRegistration.CORRUPTION_INHLBLITING_MEDICINE.get(), 1),
+                    1, 0, 0
+            ));
+            // 200 个丁尼换 1 个抗蚀药剂
+            offers.add(new MerchantOffer(
+                    new ItemStack(ItemsRegistration.DENNY.get(), 20),
+                    new ItemStack(ItemsRegistration.CORRUPTION_RESIASTANCE_MEDICINE.get(), 1),
+                    1, 0, 0
+            ));
+            // 350 个丁尼换 1 个祛蚀药剂
+            offers.add(new MerchantOffer(
+                    new ItemStack(ItemsRegistration.DENNY.get(), 35),
+                    new ItemStack(ItemsRegistration.CORRUPTION_PURGE_MEDICINE.get(), 1),
+                    1, 0, 0
+            ));
+            // 500 个丁尼换 1 个净蚀药剂
+            offers.add(new MerchantOffer(
+                    new ItemStack(ItemsRegistration.DENNY.get(), 50),
+                    new ItemStack(ItemsRegistration.CORRUPTION_CLEANSE_MEDICINE.get(), 1),
                     1, 0, 0
             ));
         }
