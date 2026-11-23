@@ -112,7 +112,7 @@ public class PlayerManager {
                     nearestHollow.getRadius(),
                     BiomesRegistration.HOLLOW_BIOME,
                     BlocksRegistration.PORCEIUME_ORE_BLOCK.get().defaultBlockState(),
-                    0.01f
+                    0.005f
             );
             // 通知前端画空洞特效
             MessagesRegistration.sendToPlayer(new AgentAttributeSyncPacket(agentAttributeData), (ServerPlayer) player);

@@ -18,21 +18,24 @@
     "monster": [
       {
         "type": "hollow:tyrfing",
-        "weight": 50,
-        "minCount": 2,
-        "maxCount": 3
+        "weight": 5,
+        "minCount": 1,
+        "maxCount": 1,
+        "category": "monster"
       },
       {
         "type": "hollow:blast_spider",
-        "weight": 20,
+        "weight": 2,
         "minCount": 1,
-        "maxCount": 1
+        "maxCount": 1,
+        "category": "monster"
       },
       {
         "type": "hollow:dullahan",
-        "weight": 30,
+        "weight": 1,
         "minCount": 1,
-        "maxCount": 2
+        "maxCount": 1,
+        "category": "monster"
       }
     ],
     "creature": [],

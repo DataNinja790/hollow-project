@@ -7,7 +7,9 @@ public class WantedEnforcerConfig {
     public final static String WANTED_ENFORCE_ID = "wanted_enforcer";
 
     // 实体属性
-    public final static double MAX_HEALTH = 40.0D;                      // 初始血量
+    public final static double MAX_HEALTH = 60.0D;                      // 初始血量
+    public final static double ARMOR = 10.0D;                           // 护甲值
+    public final static double ARMOR_TOUGHNESS = 2.0D;                  // 盔甲韧性
     public final static double MOVEMENT_SPEED = 0.3D;                   // 初始移动速度
     public final static double STEP_PUNCH_ATTACK_DAMAGE = 10.0D;        // 踏步出拳攻击伤害
     public final static double JUMP_SLAM_ATTACK_DAMAGE = 5.0D;          // 跳砸攻击伤害

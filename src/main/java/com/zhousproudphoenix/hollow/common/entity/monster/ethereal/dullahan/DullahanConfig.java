@@ -5,12 +5,14 @@ public class DullahanConfig {
     public final static String DULLAHAN_ID = "dullahan";
 
     // 实体属性
-    public final static double MAX_HEALTH = 400.0D;                         // 初始血量
+    public final static double MAX_HEALTH = 60.0D;                          // 初始血量
+    public final static double ARMOR = 10.0D;                               // 护甲值
+    public final static double ARMOR_TOUGHNESS = 2.0D;                      // 盔甲韧性
     public final static float MOVEMENT_SPEED = 0.22F;                       // 初始移动速度
-    public final static float BASIC_ATTACK_DAMAGE = 40.0f;                  // 普通攻击伤害
-    public final static float CHARGING_THRUST_ATTACK_DAMAGE = 40.0f;        // 剑突伤害
-    public final static float SHIELD_SWEEP_ATTACK_DAMAGE = 40.0f;           // 盾砸伤害
-    public final static float SHIELD_BASH_ATTACK_DAMAGE = 40;               // 盾突伤害
+    public final static float BASIC_ATTACK_DAMAGE = 15.0f;                  // 普通攻击伤害
+    public final static float CHARGING_THRUST_ATTACK_DAMAGE = 30.0f;        // 剑突伤害
+    public final static float SHIELD_SWEEP_ATTACK_DAMAGE = 22.0f;           // 盾砸伤害
+    public final static float SHIELD_BASH_ATTACK_DAMAGE = 20;               // 盾突伤害
     public final static double FOLLOW_RANGE = 25.0D;                        // 初始追踪范围
     public static final double KNOCKBACK_RESISTANCE = 1D;                   // 初始击退抗性（为100%，霸体）
     public static final float ATTACK_CHASE_MULTIPLIER = 4F;                 // 攻击状态下的ai移速倍率

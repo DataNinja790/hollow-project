@@ -7,7 +7,7 @@ public class HollowThugAssaultConfig {
     public final static String HOLLOW_THUG_ASSAULT_ID = "hollow_thug_assault";
 
     // 实体属性
-    public final static Double MAX_HEALTH = 40.0D;                      // 初始血量
+    public final static Double MAX_HEALTH = 30.0D;                      // 初始血量
     public final static Double MOVEMENT_SPEED = 0.3D;                   // 初始移动速度
     public final static Double ATTACK_DAMAGE = 10.0D;                   // 初始伤害
     public final static Double FOLLOW_RANGE = 16.0D;                    // 初始追踪范围

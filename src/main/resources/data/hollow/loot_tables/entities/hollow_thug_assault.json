@@ -35,7 +35,11 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "examplemod:stun_baton"
+          "name": "hollow:basic_drug_powder"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hollow:corruption_remover_jr"
         }
       ],
       "conditions": [

@@ -8,9 +8,9 @@ public class TyrfingConfig {
     public static final String ENTITY_ID = "tyrfing";
 
     // 实体属性
-    public final static Double DEFAULT_MAX_HEALTH = 40.0D;          // 初始血量
+    public final static Double DEFAULT_MAX_HEALTH = 35.0D;          // 初始血量
     public final static Double DEFAULT_MOVEMENT_SPEED = 0.30D;      // 初始移动速度
-    public final static Double DEFAULT_ATTACK_DAMAGE = 20.0D;       // 初始伤害
+    public final static Double DEFAULT_ATTACK_DAMAGE = 14.0D;       // 初始伤害
     public final static Double DEFAULT_FOLLOW_RANGE = 16.0D;         // 初始追踪范围
     public static final double KNOCKBACK_RESISTANCE = 1D;           // 初始击退抗性（为100%，霸体）
     public static final Double ATTACK_CHASE_MULTIPLIER = 1.1D;      // 攻击状态下的ai移速倍率

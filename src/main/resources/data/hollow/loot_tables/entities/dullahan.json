@@ -6,7 +6,11 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "hollow:mild_ether_crystal"
+          "name": "hollow:lumite_crystal"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hollow:weak_acid_solution"
         }
       ],
       "functions": [

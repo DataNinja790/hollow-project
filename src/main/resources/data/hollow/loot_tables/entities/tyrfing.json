@@ -6,7 +6,11 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "hollow:mild_ether_crystal"
+          "name": "hollow:basic_drug_powder"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hollow:corruption_remover_jr"
         }
       ],
       "functions": [

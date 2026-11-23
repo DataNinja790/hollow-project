@@ -191,9 +191,9 @@ public class WantedEnforcerEntity extends BaseMonsterEntity {
                 // 设置击退抗性
                 .add(Attributes.KNOCKBACK_RESISTANCE, WantedEnforcerConfig.KNOCKBACK_RESISTANCE)
                 // 设置护甲值
-                .add(Attributes.ARMOR, 10.0D)
+                .add(Attributes.ARMOR, WantedEnforcerConfig.ARMOR)
                 // 设置盔甲韧性
-                .add(Attributes.ARMOR_TOUGHNESS, 2.0D);
+                .add(Attributes.ARMOR_TOUGHNESS, WantedEnforcerConfig.ARMOR_TOUGHNESS);
     }
 
     @Override

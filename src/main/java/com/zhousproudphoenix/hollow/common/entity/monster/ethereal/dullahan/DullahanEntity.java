@@ -232,7 +232,11 @@ public class DullahanEntity extends BaseEtherealEntity {
                 // 设置初始追踪范围
                 .add(Attributes.FOLLOW_RANGE, DullahanConfig.FOLLOW_RANGE)
                 // 设置击退抗性
-                .add(Attributes.KNOCKBACK_RESISTANCE, DullahanConfig.KNOCKBACK_RESISTANCE);
+                .add(Attributes.KNOCKBACK_RESISTANCE, DullahanConfig.KNOCKBACK_RESISTANCE)
+                // 设置护甲值
+                .add(Attributes.ARMOR, DullahanConfig.ARMOR)
+                // 设置盔甲韧性
+                .add(Attributes.ARMOR_TOUGHNESS, DullahanConfig.ARMOR_TOUGHNESS);
     }
 
     /**
