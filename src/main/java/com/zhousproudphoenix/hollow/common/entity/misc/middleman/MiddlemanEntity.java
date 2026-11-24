@@ -155,25 +155,61 @@ public class MiddlemanEntity extends PathfinderMob implements Merchant {
             // 1 个绿宝石换 10 个丁尼
             offers.add(new MerchantOffer(
                     new ItemStack(Items.EMERALD, 1),
-                    new ItemStack(ItemsRegistration.DENNY.get(), 1),
+                    new ItemStack(ItemsRegistration.DENNY.get(), 10),
                     1, 0, 0
             ));
-            // 1 个绿宝石换 10 个丁尼
+            // 2 个基础药粉换 1 个基础丁尼
             offers.add(new MerchantOffer(
-                    new ItemStack(Items.EMERALD, 1),
-                    new ItemStack(ItemsRegistration.DENNY.get(), 1),
+                    new ItemStack(ItemsRegistration.STUN_BATON.get(), 1),
+                    new ItemStack(ItemsRegistration.DENNY.get(), 10),
                     1, 0, 0
             ));
-            // 2 个基础药粉换 1 个基丁尼
+            // 2 个基础药粉换 1 个基础丁尼
             offers.add(new MerchantOffer(
                     new ItemStack(ItemsRegistration.BASIC_DRUG_POWDER.get(), 2),
                     new ItemStack(ItemsRegistration.DENNY.get(), 1),
+                    1, 0, 0
+            ));
+            // 1 个弱酸液滴换 6 个丁尼
+            offers.add(new MerchantOffer(
+                    new ItemStack(ItemsRegistration.WEAK_ACID_SOLUTION.get(), 1),
+                    new ItemStack(ItemsRegistration.DENNY.get(), 6),
+                    1, 0, 0
+            ));
+            // 1 个辉岭石晶换 6 个丁尼
+            offers.add(new MerchantOffer(
+                    new ItemStack(ItemsRegistration.LUMITE_CRYSTAL.get(), 1),
+                    new ItemStack(ItemsRegistration.DENNY.get(), 6),
                     1, 0, 0
             ));
             // 1 个祛蚀小宝换 2 个丁尼
             offers.add(new MerchantOffer(
                     new ItemStack(ItemsRegistration.CORRUPTION_REMOVER_JR.get(), 1),
                     new ItemStack(ItemsRegistration.DENNY.get(), 2),
+                    1, 0, 0
+            ));
+            // 15 个丁尼换 1 个电棍
+            offers.add(new MerchantOffer(
+                    new ItemStack(ItemsRegistration.DENNY.get(), 15),
+                    new ItemStack(ItemsRegistration.STUN_BATON.get(), 1),
+                    1, 0, 0
+            ));
+            // 6 个丁尼换 1 个弱酸液滴
+            offers.add(new MerchantOffer(
+                    new ItemStack(ItemsRegistration.DENNY.get(), 6),
+                    new ItemStack(ItemsRegistration.WEAK_ACID_SOLUTION.get(), 1),
+                    1, 0, 0
+            ));
+            // 6 个丁尼换 1 个辉岭石晶
+            offers.add(new MerchantOffer(
+                    new ItemStack(ItemsRegistration.DENNY.get(), 6),
+                    new ItemStack(ItemsRegistration.LUMITE_CRYSTAL.get(), 1),
+                    1, 0, 0
+            ));
+            // 10 个丁尼换 1 个简易萝卜
+            offers.add(new MerchantOffer(
+                    new ItemStack(ItemsRegistration.DENNY.get(), 10),
+                    new ItemStack(ItemsRegistration.HOLLOW_FISSURE_COMPASS.get(), 1),
                     1, 0, 0
             ));
             // 1 个丁尼换 1 个基础药粉

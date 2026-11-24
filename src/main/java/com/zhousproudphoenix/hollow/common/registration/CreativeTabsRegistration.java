@@ -28,7 +28,7 @@ public class CreativeTabsRegistration {
                         // 缓和以太结晶
                         output.accept(ItemsRegistration.MILD_ETHER_CRYSTAL.get());
                         // 电棍
-                        output.accept(ItemsRegistration.SIMPLE_SWORD.get());
+                        output.accept(ItemsRegistration.STUN_BATON.get());
                         // 辉瓷矿
                         output.accept(ItemsRegistration.PORCEIUME_ORE_BLOCK_ITEM.get());
                         // 辉岭石

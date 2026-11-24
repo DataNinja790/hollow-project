@@ -68,7 +68,7 @@ public class ItemsRegistration {
     );
 
     // 电棍
-    public static final RegistryObject<Item> SIMPLE_SWORD = ITEMS.register("stun_baton",
+    public static final RegistryObject<Item> STUN_BATON = ITEMS.register("stun_baton",
             () -> new SwordItem(
                     Tiers.IRON,                 // 直接白嫖原版的铁制等级（决定了耐久是250，能修补等）
                     3,                          // 额外攻击力（铁剑基础攻击力是 3，加起来总伤害是 6）
