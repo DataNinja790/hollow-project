@@ -45,8 +45,8 @@ public class WorldTickHandler {
                     DEFAULT_HOLLOW_NAME,
                     MathUtil.getRandomIntInRange(server.overworld().getRandom(), 100, 300));
         }
-        List<HollowAttributeData> hollowDataList = HollowManagerSaveData
-                .get(serverLevel)
+        HollowManagerSaveData saveData = HollowManagerSaveData.get(serverLevel);
+        List<HollowAttributeData> hollowDataList = saveData
                 .getHollowManagerData()
                 .getHollowAttributeDataList();
         for (HollowAttributeData hollowData : hollowDataList) {
@@ -58,5 +58,6 @@ public class WorldTickHandler {
             }
             hollowData.setTick(hollowData.getTick() + 1);
         }
+        saveData.setDirty();
     }
 }

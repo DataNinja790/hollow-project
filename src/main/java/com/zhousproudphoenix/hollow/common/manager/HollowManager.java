@@ -160,11 +160,16 @@ public class HollowManager {
     }
 
     /**
-     * 在主世界中随机生成一个安全范围内的地表坐标（X-Z 范围由 safeLimit 决定）。
-     * @param overworld 目标服务端维度（通常必须是主世界 ServerLevel，因为依赖其 randomState 生成器）
-     * @param random 随机数生成器（通常传入玩家的 {@code player.getRandom()} 以保证随机性）
-     * @param safeLimit 安全生成半径限制（例如 10000，则 X 和 Z 的坐标将在 -10000 到 +10000 之间生成）
-     * @return 随机生成的地表方块坐标 {@link BlockPos}
+     * 在主世界中随机寻找一个符合条件（非海洋、不与现有空洞重叠）的空洞生成点，
+     * 并自动将其对齐到该 X-Z 坐标下的真实地表高度（Y轴）。
+     * @param overworld    目标服务端维度（必须是主世界 ServerLevel，因为需要调用其地形生成器）
+     * @param random       随机数生成器（通常传入 {@code level.getRandom()} 或 {@code player.getRandom()}）
+     * @param safeLimit    安全生成半径限制（X 和 Z 坐标将在 -safeLimit 到 +safeLimit 之间随机）
+     * @param hollowName   该空洞的名称（用于后续记录或标识）
+     * @param attributes   当前已存在的所有空洞列表（用于防止新空洞与旧空洞生成位置重叠）
+     * @param radius       该空洞的半径大小
+     * @return 一个包含了中心坐标、半径和名称的完整 {@link HollowAttributeData} 实例。
+     *         注意：如果重试次数耗尽仍未找到完美位置，将返回最后一次尝试的坐标（可能存在轻微瑕疵）。
      */
     public static HollowAttributeData generateRandomSurfacePosition(ServerLevel overworld,
                                                                     RandomSource random,
@@ -260,13 +265,14 @@ public class HollowManager {
                 .get(overworld)
                 .getHollowManagerData()
                 .getHollowAttributeDataList();
-        HollowAttributeData hollowData = generateRandomSurfacePosition(overworld,
+        HollowAttributeData hollowData = generateRandomSurfacePosition(
+                overworld,
                 overworld.getRandom(),
                 20000,
                 hollowName,
                 hollowAttributeDataList,
                 radius);
-        hollowData.setFissureSpawnCooldown(MathUtil.getRandomIntInRange(overworld.getRandom(), 20 * 60 * 6, 20 * 60 * 8));
+        hollowData.setFissureSpawnCooldown(MathUtil.getRandomIntInRange(overworld.getRandom(), 4, 8) * 20 * 60);
         hollowData.setTick(1);
         // 将新空洞添加到空洞列表中
         hollowAttributeDataList.add(hollowData);

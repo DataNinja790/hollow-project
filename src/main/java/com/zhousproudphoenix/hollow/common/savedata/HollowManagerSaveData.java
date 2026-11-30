@@ -31,7 +31,6 @@ public class HollowManagerSaveData extends SavedData {
      */
     @Override
     public @NotNull CompoundTag save(@NotNull CompoundTag pCompoundTag) {
-
         hollowManagerData.saveNBT(pCompoundTag);
         return pCompoundTag;
     }
