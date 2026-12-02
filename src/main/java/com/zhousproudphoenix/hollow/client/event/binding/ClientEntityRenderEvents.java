@@ -1,6 +1,7 @@
 package com.zhousproudphoenix.hollow.client.event.binding;
 
 import com.zhousproudphoenix.hollow.Hollow;
+import com.zhousproudphoenix.hollow.client.model.ModifiedHeavyBoltModel;
 import com.zhousproudphoenix.hollow.client.model.MonsterModel;
 import com.zhousproudphoenix.hollow.client.model.EtherealModel;
 import com.zhousproudphoenix.hollow.client.renderer.*;
@@ -58,6 +59,9 @@ public class ClientEntityRenderEvents {
                 context -> new MonsterRenderer<>(context, new MonsterModel<>(HollowThugAssaultConfig.HOLLOW_THUG_ASSAULT_ID)));
         event.registerEntityRenderer(EntitiesRegistration.WANTED_ENFORCER.get(),
                 context -> new MonsterRenderer<>(context, new MonsterModel<>(WantedEnforcerConfig.WANTED_ENFORCE_ID)));
+
+        event.registerEntityRenderer(EntitiesRegistration.MODIFIED_HEAVY_BOLT.get(),
+                context -> new ModifiedHeavyBoltRenderer(context, new ModifiedHeavyBoltModel()));
 
         event.registerEntityRenderer(EntitiesRegistration.ETHER_CRYSTAL.get(), EtherCrystalRenderer::new);
         event.registerEntityRenderer(EntitiesRegistration.HOLLOW_SEEKER.get(), HollowSeekerRenderer::new);

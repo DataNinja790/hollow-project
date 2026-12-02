@@ -189,6 +189,19 @@ public class ItemsRegistration {
     public static final RegistryObject<Item> HOLLOW_FISSURE_COMPASS = ITEMS.register("hollow_fissure_compass",
             () -> new Item(new Item.Properties().stacksTo(1)));
 
+    // 注册“改装重弩"
+    public static final RegistryObject<Item> MODIFIED_HEAVY_CROSSBOW = ITEMS.register("modified_heavy_crossbow",
+            () -> new ModifiedHeavyCrossbowItem(new Item.Properties()
+                    .stacksTo(1)
+                    .rarity(Rarity.COMMON)));
+
+    // 注册“改装重矢”
+    public  static final RegistryObject<ModifiedHeavyBoltItem> MODIFIED_HEAVY_BOLT =
+            ITEMS.register("modified_heavy_bolt",
+                    () -> new ModifiedHeavyBoltItem(new Item.Properties()
+                                    .stacksTo(64)
+                                    .rarity(Rarity.RARE)));
+
     /**
      * 自动化注册生成蛋
      * @param entityRegistryName    实体的原始ID (例如 "tyrfing")

@@ -77,6 +77,10 @@ public class CreativeTabsRegistration {
                         output.accept(ItemsRegistration.DENNY.get());
                         // 找出口裂隙的指南针
                         output.accept(ItemsRegistration.HOLLOW_FISSURE_COMPASS.get());
+                        // 改装重弩
+                        output.accept(ItemsRegistration.MODIFIED_HEAVY_CROSSBOW.get());
+                        // 改装重矢
+                        output.accept(ItemsRegistration.MODIFIED_HEAVY_BOLT.get());
                     })
                     .build());
 

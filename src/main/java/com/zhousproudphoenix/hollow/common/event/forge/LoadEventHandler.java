@@ -16,6 +16,10 @@ import java.util.List;
 public class LoadEventHandler {
     public static final String PRIMORDIAL_HOLLOW_NAME = "零号空洞";
     public static final int PRIMORDIAL_HOLLOW_RADIUS = 500;
+    /** 0 号空洞距世界出生点的最小距离（格） */
+    public static final int PRIMORDIAL_HOLLOW_MIN_DISTANCE = 1100;
+    /** 0 号空洞距世界出生点的最大距离（格） */
+    public static final int PRIMORDIAL_HOLLOW_MAX_DISTANCE = 1200;
 
     /**
      * 世界加载后立马执行的初始化
@@ -35,10 +39,12 @@ public class LoadEventHandler {
                 hollowManagerSaveData.getHollowManagerData().getHollowAttributeDataList();
         // 如果当前世界没有空洞数据，则生成第一个空洞（0号空洞）
         if (hollowAttributeDataList.isEmpty()) {
-            HollowManager.generateRandomHollow(
+            HollowManager.generateHollowNearSpawn(
                     serverLevel,
                     PRIMORDIAL_HOLLOW_NAME,
-                    PRIMORDIAL_HOLLOW_RADIUS
+                    PRIMORDIAL_HOLLOW_RADIUS,
+                    PRIMORDIAL_HOLLOW_MIN_DISTANCE,
+                    PRIMORDIAL_HOLLOW_MAX_DISTANCE
             );
         }
     }

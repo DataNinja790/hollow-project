@@ -44,5 +44,6 @@
   "effect.hollow.ether_ward": "Ether Ward",
   "effect.hollow.max_health_reduction": "Max Health Reduction",
   "item.hollow.denny": "Denny",
-  "item.hollow.hollow_fissure_compass": "Hollow Fissure Compass"
+  "item.hollow.hollow_fissure_compass": "Hollow Fissure Compass",
+  "item.hollow.modified_heavy_crossbow": "modified_heavy_crossbow"
 }

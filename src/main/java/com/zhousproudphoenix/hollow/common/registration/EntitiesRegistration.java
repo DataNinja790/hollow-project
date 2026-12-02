@@ -3,6 +3,7 @@ package com.zhousproudphoenix.hollow.common.registration;
 import com.zhousproudphoenix.hollow.Hollow;
 import com.zhousproudphoenix.hollow.common.entity.misc.hollowfissureleading.HollowFissureLeadingEntity;
 import com.zhousproudphoenix.hollow.common.entity.misc.middleman.MiddlemanEntity;
+import com.zhousproudphoenix.hollow.common.entity.misc.modifiedheavybolt.ModifiedHeavyBoltEntity;
 import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.blastspider.BlastSpiderConfig;
 import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.blastspider.BlastSpiderEntity;
 import com.zhousproudphoenix.hollow.common.entity.monster.ethereal.dullahan.DullahanConfig;
@@ -133,13 +134,23 @@ public class EntitiesRegistration {
 
     // 注册空洞裂隙
     public static final RegistryObject<EntityType<HollowFissureLeadingEntity>> HOLLOW_FISSURE_LEADING =
-            ENTITY_TYPES.register(HOLLOW_FISSURE_LEADING_ID, () -> EntityType.Builder
+            ENTITY_TYPES.register(HOLLOW_FISSURE_LEADING_ID,
+                    () -> EntityType.Builder
                     .of(HollowFissureLeadingEntity::new, MobCategory.MISC)
                     .sized(0.6F, 1.95F)
                     .clientTrackingRange(10)
                     .noSummon()
                     .build(HOLLOW_FISSURE_LEADING_ID)
             );
+
+    // 注册改装重矢实体
+    public static final RegistryObject<EntityType<ModifiedHeavyBoltEntity>> MODIFIED_HEAVY_BOLT =
+            ENTITY_TYPES.register("modified_heavy_bolt",
+                    () -> EntityType.Builder.<ModifiedHeavyBoltEntity>of(ModifiedHeavyBoltEntity::new, MobCategory.MISC)
+                            .sized(0.5f, 0.5f)
+                            .clientTrackingRange(4)
+                            .updateInterval(20)
+                            .build("modified_heavy_bolt"));
 
     /**
      * 把这个注册器挂载到模组总线上

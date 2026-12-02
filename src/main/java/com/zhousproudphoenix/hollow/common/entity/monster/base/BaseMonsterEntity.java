@@ -7,12 +7,6 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
 import software.bernie.geckolib.animatable.GeoEntity;
 
-import static com.zhousproudphoenix.hollow.common.entity.monster.ethereal.dullahan.DullahanConfig.*;
-import static com.zhousproudphoenix.hollow.common.entity.monster.ethereal.dullahan.DullahanConfig.CHARGING_THRUST_ATTACK_DAMAGE;
-import static com.zhousproudphoenix.hollow.common.entity.monster.ethereal.dullahan.DullahanConfig.SHIELD_BASH_ATTACK_DAMAGE;
-import static com.zhousproudphoenix.hollow.common.entity.monster.ethereal.dullahan.DullahanConfig.SHIELD_SWEEP_ATTACK_DAMAGE;
-import static com.zhousproudphoenix.hollow.common.entity.monster.ethereal.dullahan.DullahanConfig.SHIELD_SWEEP_ATTACK_STATUS;
-
 public abstract class BaseMonsterEntity extends Monster implements GeoEntity {
     protected BaseMonsterEntity(EntityType<? extends Monster> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);

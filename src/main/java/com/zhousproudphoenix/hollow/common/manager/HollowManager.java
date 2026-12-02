@@ -28,6 +28,13 @@ import net.minecraft.world.phys.Vec3;
 import java.util.*;
 
 public class HollowManager {
+    /** 0 号空洞到世界出生点的最小距离（格） */
+    public static final int PRIMORDIAL_MIN_DISTANCE = 1100;
+    /** 0 号空洞到世界出生点的最大距离（格） */
+    public static final int PRIMORDIAL_MAX_DISTANCE = 1200;
+    /** 出生点环形采样的尝试次数 */
+    private static final int NEAR_SPAWN_ATTEMPTS = 96;
+
     /**
      * 在指定的圆柱体区域内，强制将该区域的生物群系（Biome）转换为目标群系，并在新转换的区域内随机生成指定的矿石。
      * @param serverLevel   目标服务端世界实例（通常是主世界）
@@ -272,6 +279,72 @@ public class HollowManager {
                 hollowName,
                 hollowAttributeDataList,
                 radius);
+        applyNewHollow(overworld, hollowData, hollowAttributeDataList);
+    }
+
+    /**
+     * 在距离世界出生点 [minDist, maxDist] 的环带内寻找合适的空洞中心。
+     * 联机时所有玩家共享同一个世界出生点（{@link ServerLevel#getSharedSpawnPos()}），
+     * 用它做锚点可以保证每个玩家看到的 0 号空洞位置一致。
+     *
+     * @param level    主世界
+     * @param name     空洞名称
+     * @param radius   空洞半径
+     * @param minDist  距出生点的最小距离（格）
+     * @param maxDist  距出生点的最大距离（格）
+     * @param existing 已有空洞列表（用于避免重叠）
+     * @return 找到的空洞数据；环带内全部不可用时退回全图随机
+     */
+    public static HollowAttributeData generateNearSpawn(ServerLevel level, String name, int radius,
+                                                       int minDist, int maxDist,
+                                                       List<HollowAttributeData> existing) {
+        BlockPos spawn = level.getSharedSpawnPos();
+        RandomSource random = level.getRandom();
+
+        for (int i = 0; i < NEAR_SPAWN_ATTEMPTS; i++) {
+            double angle = random.nextDouble() * Math.PI * 2.0D;
+            double dist = minDist + random.nextDouble() * (maxDist - minDist);
+            int x = spawn.getX() + (int) Math.round(Math.cos(angle) * dist);
+            int z = spawn.getZ() + (int) Math.round(Math.sin(angle) * dist);
+
+            HollowAttributeData candidate = new HollowAttributeData();
+            candidate.setRadius(radius);
+            candidate.setCenterPos(new BlockPos(x, 0, z));
+
+            if (!isLandRatioSufficient(level, candidate)) continue;
+            if (overlapsWithAnyHollow(candidate, existing)) continue;
+
+            int y = level.getChunkSource().getGenerator().getBaseHeight(
+                    x, z, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                    level, level.getChunkSource().randomState());
+            candidate.setCenterPos(new BlockPos(x, y, z));
+            candidate.setHollowName(name);
+            return candidate;
+        }
+
+        // 环带内全是海洋、或与已有空洞冲突时，退回全图随机，保证世界加载不会卡住
+        return generateRandomSurfacePosition(level, random, 20000, name, existing, radius);
+    }
+
+    /**
+     * 生成“0 号空洞”：位置限定在出生点附近的环带内，其余流程与 {@link #generateRandomHollow} 一致。
+     */
+    public static void generateHollowNearSpawn(ServerLevel overworld, String hollowName, int radius,
+                                               int minDist, int maxDist) {
+        List<HollowAttributeData> hollowAttributeDataList = HollowManagerSaveData
+                .get(overworld)
+                .getHollowManagerData()
+                .getHollowAttributeDataList();
+        HollowAttributeData hollowData = generateNearSpawn(
+                overworld, hollowName, radius, minDist, maxDist, hollowAttributeDataList);
+        applyNewHollow(overworld, hollowData, hollowAttributeDataList);
+    }
+
+    /**
+     * 新空洞的通用后处理：设置裂隙冷却与 tick、加入列表、标脏、生成一个出口裂隙。
+     */
+    public static void applyNewHollow(ServerLevel overworld, HollowAttributeData hollowData,
+                                      List<HollowAttributeData> hollowAttributeDataList) {
         hollowData.setFissureSpawnCooldown(MathUtil.getRandomIntInRange(overworld.getRandom(), 4, 8) * 20 * 60);
         hollowData.setTick(1);
         // 将新空洞添加到空洞列表中
