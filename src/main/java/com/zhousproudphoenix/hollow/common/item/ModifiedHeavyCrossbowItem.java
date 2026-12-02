@@ -2,13 +2,18 @@ package com.zhousproudphoenix.hollow.common.item;
 
 import com.zhousproudphoenix.hollow.client.renderer.ModifiedHeavyCrossbowRenderer;
 import com.zhousproudphoenix.hollow.common.registration.ItemsRegistration;
+import com.zhousproudphoenix.hollow.common.util.CrossbowShotContext;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
+import org.jetbrains.annotations.NotNull;
 import software.bernie.geckolib.animatable.GeoItem;
 import software.bernie.geckolib.animatable.SingletonGeoAnimatable;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
@@ -55,6 +60,18 @@ public class ModifiedHeavyCrossbowItem extends CrossbowItem implements GeoItem {
                 return renderer;
             }
         });
+    }
+
+    @Override
+    public @NotNull InteractionResultHolder<ItemStack> use(@NotNull Level level, Player player, @NotNull InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+        CrossbowShotContext.set(stack);
+        try {
+            return super.use(level, player, hand);
+        }
+        finally {
+            CrossbowShotContext.clear();
+        }
     }
 
     @Override

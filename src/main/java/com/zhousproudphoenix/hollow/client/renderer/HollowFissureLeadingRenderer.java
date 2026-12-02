@@ -6,8 +6,8 @@ import com.zhousproudphoenix.hollow.Hollow;
 import com.zhousproudphoenix.hollow.client.core.CustomRenderTypes;
 import com.zhousproudphoenix.hollow.client.core.HollowMesh;
 import com.zhousproudphoenix.hollow.client.core.HollowShaders;
+import com.zhousproudphoenix.hollow.common.entity.misc.hollowfissureleading.HollowFissureLeadingConfig;
 import com.zhousproudphoenix.hollow.common.entity.misc.hollowfissureleading.HollowFissureLeadingEntity;
-import com.zhousproudphoenix.hollow.common.entity.misc.hollowrift.HollowRiftConfig;
 import net.minecraft.client.Camera;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.ShaderInstance;
@@ -66,7 +66,7 @@ public class HollowFissureLeadingRenderer extends EntityRenderer<HollowFissureLe
         // 我们看到的其实是背面 —— 表现就是 yaw 对、俯仰反。这里显式绕 Y 再绕 X，
         // pitch 取负值，+Z 才真正指向相机。
         Camera camera = this.entityRenderDispatcher.camera;
-        double liftY = entity.getBbHeight() * 0.5D + Math.max(0.0F, radius - HollowRiftConfig.SMALL_RADIUS) * 0.75D;
+        double liftY = entity.getBbHeight() * 0.5D + Math.max(0.0F, radius - HollowFissureLeadingConfig.SMALL_RADIUS) * 0.75D;
         poseStack.pushPose();
         poseStack.translate(0.0D, liftY, 0.0D);
         poseStack.mulPose(Axis.YP.rotationDegrees(entity.getYRot() - 180.0F));

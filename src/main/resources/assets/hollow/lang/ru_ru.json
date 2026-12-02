@@ -1,17 +1,15 @@
 {
-  "itemGroup.hollow": "Мод Hollow",
-  "block.hollow.example_block": "Блок Hollow",
-  "item.hollow.example_item": "Предмет Hollow",
+  "entity.hollow.tyrfing": "Тюрфинг",
+  "entity.hollow.dullahan": "Дуллахан",
+  "entity.hollow.hollow_thug_assault": "Пустотный головорез",
+  "entity.hollow.blast_spider": "Взрывной паук",
+  "entity.hollow.wanted_enforcer": "Разыскиваемый каратель",
+  "entity.hollow.ether_crystal": "Эфирный кристалл",
+  "entity.hollow.hollow_seeker": "Искатель Пустоты",
+  "entity.hollow.middleman": "Посредник",
+  "entity.hollow.hollow_fissure_leading": "Вход в разлом Пустоты",
+  "entity.hollow.modified_heavy_bolt": "Утяжелённый болт",
 
-  "hollow.configuration.title": "Настройки Hollow",
-  "hollow.configuration.section.hollow.common.toml": "Настройки Hollow",
-  "hollow.configuration.section.hollow.common.toml.title": "Настройки Hollow",
-  "hollow.configuration.items": "Список предметов",
-  "hollow.configuration.logDirtBlock": "Логировать блок земли",
-  "hollow.configuration.magicNumberIntroduction": "Введение в магическое число",
-  "hollow.configuration.magicNumber": "Магическое число",
-
-  "item_group.ether_tab": "Hollow",
   "item.hollow.tyrfing_spawn_egg": "Яйцо призыва Тюрфинга",
   "item.hollow.dullahan_spawn_egg": "Яйцо призыва Дуллахана",
   "item.hollow.blast_spider_spawn_egg": "Яйцо призыва Взрывного паука",
@@ -38,11 +36,14 @@
   "item.hollow.corruption_purge_medicine": "Очищающее лекарство",
   "item.hollow.corruption_cleanse_medicine": "Полное лекарство от порчи",
   "block.hollow.hollow_crafting_table": "Верстак Пустоты",
+  "item.hollow.denny": "Денни",
+  "item.hollow.hollow_fissure_compass": "Компас разломов",
+  "item.hollow.modified_heavy_crossbow": "Модифицированный тяжёлый",
+  "item.hollow.modified_heavy_bolt": "Утяжелённый болт",
+
+  "item_group.ether_tab": "Hollow",
   "container.hollow.hollow_crafting_table": "Верстак Пустоты",
-  "entity.hollow.hollow_rift": "Разлом Пустоты",
   "effect.hollow.ether_corruption": "Эфирная порча",
   "effect.hollow.ether_ward": "Эфирная защита",
-  "effect.hollow.max_health_reduction": "Уменьшение здоровья",
-  "item.hollow.denny": "Денни",
-  "item.hollow.hollow_fissure_compass": "Компас разломов"
+  "effect.hollow.max_health_reduction": "Уменьшение здоровья"
 }

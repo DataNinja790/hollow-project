@@ -1,12 +1,7 @@
 package com.zhousproudphoenix.hollow.common.entity.misc.hollowfissureleading;
 
-import com.zhousproudphoenix.hollow.common.data.AgentAttributeData;
 import com.zhousproudphoenix.hollow.common.data.HollowAttributeData;
-import com.zhousproudphoenix.hollow.common.entity.misc.hollowrift.HollowRiftConfig;
 import com.zhousproudphoenix.hollow.common.manager.HollowManager;
-import com.zhousproudphoenix.hollow.common.manager.PlayerManager;
-import com.zhousproudphoenix.hollow.common.network.MessagesRegistration;
-import com.zhousproudphoenix.hollow.common.network.s2c.AgentAttributeSyncPacket;
 import com.zhousproudphoenix.hollow.common.registration.BiomesRegistration;
 import com.zhousproudphoenix.hollow.common.teleport.TeleportSessions;
 import com.zhousproudphoenix.hollow.common.savedata.HollowManagerSaveData;
@@ -27,7 +22,6 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.network.NetworkHooks;
@@ -59,9 +53,9 @@ public class HollowFissureLeadingEntity extends Entity {
     private HollowAttributeData hollowAttributeData;
     private BlockPos hollowCenterPos;
     // 客户端插值后的当前半径（格）
-    private float clientRadius = HollowRiftConfig.SMALL_RADIUS;
+    private float clientRadius = HollowFissureLeadingConfig.SMALL_RADIUS;
     // 上一 tick 的半径，渲染时按 partialTick 再插一次
-    private float clientRadiusOld = HollowRiftConfig.SMALL_RADIUS;
+    private float clientRadiusOld = HollowFissureLeadingConfig.SMALL_RADIUS;
     private int stateCheckCooldown;
 
     public HollowFissureLeadingEntity(EntityType<?> pEntityType, Level pLevel) {
@@ -123,16 +117,16 @@ public class HollowFissureLeadingEntity extends Entity {
                 }
             }
             if (--stateCheckCooldown > 0) return;
-            stateCheckCooldown = HollowRiftConfig.STATE_CHECK_INTERVAL;
-            Player nearest = level().getNearestPlayer(this, HollowRiftConfig.PORTAL_EXIT_DISTANCE);
-            if (getRiftState() == HollowRiftConfig.STATE_SMALL) {
-                if (nearest != null && distanceTo(nearest) <= HollowRiftConfig.PORTAL_ENTER_DISTANCE) {
-                    setRiftState(HollowRiftConfig.STATE_PORTAL);
+            stateCheckCooldown = HollowFissureLeadingConfig.STATE_CHECK_INTERVAL;
+            Player nearest = level().getNearestPlayer(this, HollowFissureLeadingConfig.PORTAL_EXIT_DISTANCE);
+            if (getRiftState() == HollowFissureLeadingConfig.STATE_SMALL) {
+                if (nearest != null && distanceTo(nearest) <= HollowFissureLeadingConfig.PORTAL_ENTER_DISTANCE) {
+                    setRiftState(HollowFissureLeadingConfig.STATE_PORTAL);
                 }
             }
             else {
-                if (nearest == null || distanceTo(nearest) > HollowRiftConfig.PORTAL_EXIT_DISTANCE) {
-                    setRiftState(HollowRiftConfig.STATE_SMALL);
+                if (nearest == null || distanceTo(nearest) > HollowFissureLeadingConfig.PORTAL_EXIT_DISTANCE) {
+                    setRiftState(HollowFissureLeadingConfig.STATE_SMALL);
                 }
             }
         }
@@ -276,9 +270,9 @@ public class HollowFissureLeadingEntity extends Entity {
     }
 
     public float getTargetRadius() {
-        return this.getRiftState() == HollowRiftConfig.STATE_PORTAL
-                ? HollowRiftConfig.PORTAL_RADIUS
-                : HollowRiftConfig.SMALL_RADIUS;
+        return this.getRiftState() == HollowFissureLeadingConfig.STATE_PORTAL
+                ? HollowFissureLeadingConfig.PORTAL_RADIUS
+                : HollowFissureLeadingConfig.SMALL_RADIUS;
     }
 
     public float getRiftRadius(float pPartialTick) {
@@ -312,12 +306,12 @@ public class HollowFissureLeadingEntity extends Entity {
 
     @Override
     public @NotNull EntityDimensions getDimensions(@NotNull Pose pPose) {
-        return EntityDimensions.scalable(HollowRiftConfig.WIDTH, HollowRiftConfig.HEIGHT);
+        return EntityDimensions.scalable(HollowFissureLeadingConfig.WIDTH, HollowFissureLeadingConfig.HEIGHT);
     }
 
     @Override
     public @NotNull AABB getBoundingBoxForCulling() {
-        return super.getBoundingBoxForCulling().inflate(HollowRiftConfig.PORTAL_RADIUS * 2.2D);
+        return super.getBoundingBoxForCulling().inflate(HollowFissureLeadingConfig.PORTAL_RADIUS * 2.2D);
     }
 
     @Override

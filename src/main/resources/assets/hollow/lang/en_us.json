@@ -1,17 +1,15 @@
 {
-  "itemGroup.hollow": "Hollow Mod Tab",
-  "block.hollow.example_block": "Hollow Block",
-  "item.hollow.example_item": "Hollow Item",
+  "entity.hollow.tyrfing": "Tyrfing",
+  "entity.hollow.dullahan": "Dullahan",
+  "entity.hollow.hollow_thug_assault": "Hollow Thug Assault",
+  "entity.hollow.blast_spider": "Blast Spider",
+  "entity.hollow.wanted_enforcer": "Wanted Enforcer",
+  "entity.hollow.ether_crystal": "Ether Crystal",
+  "entity.hollow.hollow_seeker": "Hollow Seeker",
+  "entity.hollow.middleman": "Middleman",
+  "entity.hollow.hollow_fissure_leading": "Hollow Fissure",
+  "entity.hollow.modified_heavy_bolt": "Modified Heavy Bolt",
 
-  "hollow.configuration.title": "Hollow Configs",
-  "hollow.configuration.section.hollow.common.toml": "Hollow Configs",
-  "hollow.configuration.section.hollow.common.toml.title": "Hollow Configs",
-  "hollow.configuration.items": "Item List",
-  "hollow.configuration.logDirtBlock": "Log Dirt Block",
-  "hollow.configuration.magicNumberIntroduction": "Magic Number Text",
-  "hollow.configuration.magicNumber": "Magic Number",
-
-  "item_group.ether_tab": "Hollow",
   "item.hollow.tyrfing_spawn_egg": "Tyrfing Spawn Egg",
   "item.hollow.dullahan_spawn_egg": "Dullahan Spawn Egg",
   "item.hollow.blast_spider_spawn_egg": "Blastcrawler Spawn Egg",
@@ -38,12 +36,14 @@
   "item.hollow.corruption_purge_medicine": "Corruption Purge Medicine",
   "item.hollow.corruption_cleanse_medicine": "Corruption Cleanse Medicine",
   "block.hollow.hollow_crafting_table": "Hollow Crafting Table",
-  "container.hollow.hollow_crafting_table": "Hollow Crafting Table",
-  "entity.hollow.hollow_rift": "Hollow Rift",
-  "effect.hollow.ether_corruption": "Ether Corruption",
-  "effect.hollow.ether_ward": "Ether Ward",
-  "effect.hollow.max_health_reduction": "Max Health Reduction",
   "item.hollow.denny": "Denny",
   "item.hollow.hollow_fissure_compass": "Hollow Fissure Compass",
-  "item.hollow.modified_heavy_crossbow": "modified_heavy_crossbow"
+  "item.hollow.modified_heavy_crossbow": "Modified Heavy Crossbow",
+  "item.hollow.modified_heavy_bolt": "Modified Heavy Bolt",
+
+  "item_group.ether_tab": "Hollow",
+  "container.hollow.hollow_crafting_table": "Hollow Crafting Table",
+  "effect.hollow.ether_corruption": "Ether Corruption",
+  "effect.hollow.ether_ward": "Ether Ward",
+  "effect.hollow.max_health_reduction": "Max Health Reduction"
 }

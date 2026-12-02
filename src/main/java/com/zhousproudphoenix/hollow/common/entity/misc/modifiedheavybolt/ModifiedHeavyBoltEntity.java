@@ -1,6 +1,8 @@
 package com.zhousproudphoenix.hollow.common.entity.misc.modifiedheavybolt;
 
 import com.zhousproudphoenix.hollow.common.registration.ItemsRegistration;
+import lombok.Setter;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.AbstractArrow;
@@ -14,7 +16,11 @@ import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
 public class ModifiedHeavyBoltEntity extends AbstractArrow implements GeoEntity {
+    private static final double ENHANCED_BONUS = 4.0D;
+
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
+    @Setter
+    private boolean isEnhanced = false;
 
     public ModifiedHeavyBoltEntity(EntityType<? extends ModifiedHeavyBoltEntity> type, Level level) {
         super(type, level);
@@ -26,11 +32,19 @@ public class ModifiedHeavyBoltEntity extends AbstractArrow implements GeoEntity 
 
     @Override
     protected void onHitEntity(@NotNull EntityHitResult result) {
-        super.onHitEntity(result);
-        if (level().isClientSide) return;
-        if (result.getEntity() instanceof LivingEntity target) {
-
+        if (isEnhanced && !level().isClientSide) {
+            double original = super.getBaseDamage();
+            float speed = (float) getDeltaMovement().length();
+            if (speed > 0.0F) {
+                setBaseDamage(original + ENHANCED_BONUS / speed);
+            }
+            System.out.println("基础伤害：" + getBaseDamage()
+                    + "，实际伤害约：" + Mth.ceil(speed * getBaseDamage()));
+            super.onHitEntity(result);
+            setBaseDamage(original);
+            return;
         }
+        super.onHitEntity(result);
     }
 
     @Override

@@ -66,7 +66,6 @@ public class ClientEntityRenderEvents {
         event.registerEntityRenderer(EntitiesRegistration.ETHER_CRYSTAL.get(), EtherCrystalRenderer::new);
         event.registerEntityRenderer(EntitiesRegistration.HOLLOW_SEEKER.get(), HollowSeekerRenderer::new);
         event.registerEntityRenderer(EntitiesRegistration.MIDDLEMAN.get(), MiddlemanRenderer::new);
-        event.registerEntityRenderer(EntitiesRegistration.HOLLOW_RIFT.get(), HollowRiftRenderer::new);
         event.registerEntityRenderer(EntitiesRegistration.HOLLOW_FISSURE_LEADING.get(), HollowFissureLeadingRenderer::new);
     }
 }
