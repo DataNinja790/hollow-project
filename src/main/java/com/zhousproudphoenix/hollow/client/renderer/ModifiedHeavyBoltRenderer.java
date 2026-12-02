@@ -14,15 +14,14 @@ public class ModifiedHeavyBoltRenderer extends GeoEntityRenderer<ModifiedHeavyBo
     }
 
     /**
-     * 完全照抄原版 ArrowRenderer 的旋转：模型长轴在 X 上，先 yaw - 90 再绕 Z 俯仰。
-     * 这样不依赖 GeckoLib 的模型朝向约定。
+     * 模型长轴在 Z 轴（箭头朝 -Z / 北）：先绕 Y 旋转 yaw - 180，再绕 X 俯仰。
      */
     @Override
     protected void applyRotations(ModifiedHeavyBoltEntity entity, PoseStack poseStack,
                                   float ageInTicks, float rotationYaw, float partialTick) {
-        poseStack.mulPose(Axis.YP.rotationDegrees(Mth.lerp(partialTick, animatable.yRotO, animatable.getYRot()) - 180.0F));
-        poseStack.mulPose(Axis.XP.rotationDegrees(Mth.lerp(partialTick, animatable.xRotO, animatable.getXRot())));
-        float shake = (float) animatable.shakeTime - partialTick;
+        poseStack.mulPose(Axis.YP.rotationDegrees(Mth.lerp(partialTick, entity.yRotO, entity.getYRot()) - 180.0F));
+        poseStack.mulPose(Axis.XP.rotationDegrees(Mth.lerp(partialTick, entity.xRotO, entity.getXRot())));
+        float shake = (float) entity.shakeTime - partialTick;
         if (shake > 0.0F) {
             float shakeAngle = -Mth.sin(shake * 3.0F) * shake;
             poseStack.mulPose(Axis.XP.rotationDegrees(shakeAngle));

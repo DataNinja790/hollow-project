@@ -7,6 +7,7 @@ import com.zhousproudphoenix.hollow.client.core.CustomRenderTypes;
 import com.zhousproudphoenix.hollow.client.core.HollowMesh;
 import com.zhousproudphoenix.hollow.client.core.HollowShaders;
 import com.zhousproudphoenix.hollow.common.entity.misc.hollowfissureleading.HollowFissureLeadingEntity;
+import com.zhousproudphoenix.hollow.common.entity.misc.hollowrift.HollowRiftConfig;
 import net.minecraft.client.Camera;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.ShaderInstance;
@@ -21,10 +22,12 @@ public class HollowFissureLeadingRenderer extends EntityRenderer<HollowFissureLe
             ResourceLocation.fromNamespaceAndPath(Hollow.MOD_ID, "textures/entity/empty.png");
     /** quad 半边长 = 半径 × 这个系数（留出辉光和飘离小球的余量） */
     private static final float QUAD_SCALE = 2.0F;
-    /** 环绕的主体融球数量（Blob0 是中心球，Blob1..9 环绕成团） */
-    private static final int ORBIT_BLOBS = 9;
-    /** 飘离的黑色小球数量（跟在主体球后面编号） */
-    private static final int DRIFT_BALLS = 8;
+    /** 大尺寸主体融球数量（Blob0 是中心球，Blob1..5 为大主体球） */
+    private static final int MAIN_LOBES = 5;
+    /** 中等尺寸边缘沸腾球数量（Blob6..11） */
+    private static final int BOIL_BLOBS = 6;
+    /** 飘离的黑色小球数量（Blob12..17） */
+    private static final int DRIFT_BALLS = 6;
     private static final String[] BLOB_NAMES = {
             "Blob0", "Blob1", "Blob2", "Blob3", "Blob4", "Blob5", "Blob6", "Blob7",
             "Blob8", "Blob9", "Blob10", "Blob11", "Blob12", "Blob13", "Blob14", "Blob15",
@@ -63,8 +66,9 @@ public class HollowFissureLeadingRenderer extends EntityRenderer<HollowFissureLe
         // 我们看到的其实是背面 —— 表现就是 yaw 对、俯仰反。这里显式绕 Y 再绕 X，
         // pitch 取负值，+Z 才真正指向相机。
         Camera camera = this.entityRenderDispatcher.camera;
+        double liftY = entity.getBbHeight() * 0.5D + Math.max(0.0F, radius - HollowRiftConfig.SMALL_RADIUS) * 0.75D;
         poseStack.pushPose();
-        poseStack.translate(0.0D, entity.getBbHeight() * 0.5D, 0.0D);
+        poseStack.translate(0.0D, liftY, 0.0D);
         poseStack.mulPose(Axis.YP.rotationDegrees(entity.getYRot() - 180.0F));
         poseStack.mulPose(Axis.YP.rotationDegrees(-camera.getYRot()));
         poseStack.mulPose(Axis.XP.rotationDegrees(-camera.getXRot()));
@@ -84,10 +88,10 @@ public class HollowFissureLeadingRenderer extends EntityRenderer<HollowFissureLe
         // ---- 第二遍：辉光（加色、不写深度）----
         setQuadUniforms(glowShader, transform, size, time);
         setBlobs(glowShader, seed, time);
-        glowShader.safeGetUniform("ColViolet").set(0.608F, 0.302F, 1.000F);
-        glowShader.safeGetUniform("ColMagenta").set(0.878F, 0.220F, 0.620F);
-        glowShader.safeGetUniform("ColCyan").set(0.184F, 0.847F, 0.878F);
-        glowShader.safeGetUniform("ColWarm").set(1.000F, 0.784F, 0.353F);
+        glowShader.safeGetUniform("ColViolet").set(0.550F, 0.260F, 1.000F);
+        glowShader.safeGetUniform("ColMagenta").set(0.950F, 0.200F, 0.740F);
+        glowShader.safeGetUniform("ColCyan").set(0.160F, 0.880F, 1.000F);
+        glowShader.safeGetUniform("ColWarm").set(1.000F, 0.840F, 0.480F);
         setSparks(glowShader, seed, time);
         HollowMesh.drawQuad(CustomRenderTypes.RIFT_GLOW_TYPE, glowShader);
     }
@@ -99,64 +103,85 @@ public class HollowFissureLeadingRenderer extends EntityRenderer<HollowFissureLe
     }
 
     /**
-     * 圆参数全部在这里算（uv 空间，1.0 = quad 半边长）。
+     * 三层球簇参数（uv 空间，1.0 = quad 半边长）：
+     * 中心大核 + 5 个大小错落主体球 + 6 个边缘沸腾球 + 6 个飘离小黑球。
      *
      * <p>随机量来自稳定 hash，不是每帧 rand —— 否则每个球的相位会乱跳、画面闪。
      */
     private static void setBlobs(ShaderInstance shader, int seed, float time) {
-        // 中心球：让团块是实心的，不然中间会空
-        float centerBreath = 1.0F + 0.10F * Mth.sin(time * 1.5F);
-        setBlob(shader, 0, 0.0F, 0.0F, 0.22F * centerBreath);
+        // Layer 2：中心大核 + 5 个大尺寸有机主体球
+        float centerBreath = 1.0F + 0.06F * Mth.sin(time * 1.6F);
+        setBlob(shader, 0, 0.0F, 0.0F, 0.28F * centerBreath);
 
-        // 环绕的 9 个球：球心摊在一个环上，彼此只轻微重叠。
-        // 关键是"圆心距 / 半径和 ≈ 0.7"：太密会糊成一个圆，太疏会露出尖角（割裂感）。
-        for (int i = 1; i <= ORBIT_BLOBS; i++) {
-            float base = (float) (i * Math.PI * 2.0D / ORBIT_BLOBS);
-            float jitter = (hash01(seed, i, 5) - 0.5F) * 0.45F;
+        for (int i = 1; i <= MAIN_LOBES; i++) {
+            float base = (float) (i * Math.PI * 2.0D / MAIN_LOBES) + 0.30F;
+            float jitter = (hash01(seed, i, 5) - 0.5F) * 0.55F;
             float phase = hash01(seed, i, 1) * 6.2831855F;
-            float spin = 0.03F + hash01(seed, i, 2) * 0.07F;
-            float dist = 0.30F + hash01(seed, i, 3) * 0.08F;
-            float rad = 0.15F + hash01(seed, i, 4) * 0.06F;
+            float dir = hash01(seed, i, 2) > 0.5F ? 1.0F : -1.0F;
+            float spin = dir * (0.04F + hash01(seed, i, 6) * 0.06F);
+            float dist = 0.16F + hash01(seed, i, 3) * 0.14F;
+            float rad = 0.17F + hash01(seed, i, 4) * 0.09F;
 
             float angle = base + jitter + spin * time;
-            float d = dist + 0.020F * Mth.sin(time * 1.3F + phase * 1.7F);
-            float r = rad * (1.0F + 0.14F * Mth.sin(time * 1.7F + phase));
+            float d = dist + 0.035F * Mth.sin(time * 1.4F + phase);
+            float r = rad * (1.0F + 0.16F * Mth.sin(time * 1.9F + phase * 1.3F));
 
             setBlob(shader, i, Mth.cos(angle) * d, Mth.sin(angle) * d, r);
         }
 
-        // 飘离的黑色小球：从主体边缘生出、向外漂、半径从 0 胀开再回到 0（直接消失）。
-        // 每个球的峰值半径各不相同（0.035~0.10），飘出来才不是一个模子刻的。
-        for (int j = 0; j < DRIFT_BALLS; j++) {
-            int index = ORBIT_BLOBS + 1 + j;
+        // Layer 3：6 个中等边缘沸腾球（周期性从轮廓鼓出再收回）
+        for (int k = 0; k < BOIL_BLOBS; k++) {
+            int index = MAIN_LOBES + 1 + k;
             float phase = hash01(seed, index, 11);
-            float rate = 0.14F + hash01(seed, index, 12) * 0.16F;
+            float rate = 0.22F + hash01(seed, index, 12) * 0.20F;
             float age = (time * rate + phase) % 1.0F;
-            float angle = hash01(seed, index, 13) * 6.2831855F + 0.04F * time;
-            float dist = 0.50F + age * 0.30F;
-            float peak = 0.035F + hash01(seed, index, 14) * 0.065F;
-            float r = peak * (float) Math.pow(Mth.sin((float) Math.PI * age), 0.7D);
+            float env = Mth.sin((float) Math.PI * age);
+
+            float base = (float) (k * Math.PI * 2.0D / BOIL_BLOBS) + (hash01(seed, index, 13) - 0.5F) * 0.65F;
+            float angle = base + 0.06F * time;
+            float dist = 0.28F + age * 0.18F;
+            float peak = 0.10F + hash01(seed, index, 14) * 0.075F;
+            float r = peak * (0.35F + 0.65F * (float) Math.pow(env, 0.65D));
+
+            setBlob(shader, index, Mth.cos(angle) * dist, Mth.sin(angle) * dist, r);
+        }
+
+        // Layer 1：6 个贴近主体的飘离小黑球（大小错落，刚脱离时带轻微液滴粘连）
+        for (int j = 0; j < DRIFT_BALLS; j++) {
+            int index = MAIN_LOBES + BOIL_BLOBS + 1 + j;
+            float phase = hash01(seed, index, 21);
+            float rate = 0.18F + hash01(seed, index, 22) * 0.18F;
+            float age = (time * rate + phase) % 1.0F;
+            float angle = hash01(seed, index, 23) * 6.2831855F + 0.05F * time;
+            float dist = 0.42F + age * 0.26F;
+            float peak = 0.045F + hash01(seed, index, 24) * 0.070F;
+            float r = peak * (float) Math.pow(Mth.sin((float) Math.PI * age), 0.60D);
 
             setBlob(shader, index, Mth.cos(angle) * dist, Mth.sin(angle) * dist, r);
         }
     }
 
     /**
-     * 彩色实心小圆：紫罗兰 / 暖黄交替（着色器里按索引奇偶取色）。
-     * 只出现在轮廓外圈；生命周期 = 半径和亮度同时从 0 胀开、再收回 0。
+     * 彩色霓虹气泡：青蓝 / 品红 / 紫罗兰 / 暖金四色交替，
+     * 前 5 颗嵌在黑核表面与边缘，后 3 颗漂在外圈，避免过曝发白。
      */
     private static void setSparks(ShaderInstance shader, int seed, float time) {
         for (int k = 0; k < SPARK_NAMES.length; k++) {
-            float phase = hash01(seed, 31 + k, 21);
-            float rate = 0.50F + hash01(seed, 31 + k, 22) * 0.60F;
+            float phase = hash01(seed, 41 + k, 31);
+            float rate = 0.35F + hash01(seed, 41 + k, 32) * 0.35F;
             float age = (time * rate + phase) % 1.0F;
-            float s = (float) Math.pow(Mth.sin((float) Math.PI * age), 0.7D);
+            float s = (float) Math.pow(Mth.sin((float) Math.PI * age), 0.65D);
 
-            float angle = hash01(seed, 31 + k, 23) * 6.2831855F + 0.08F * time;
-            float dist = 0.52F + 0.10F * hash01(seed, 31 + k, 24);
+            float angle = hash01(seed, 41 + k, 33) * 6.2831855F + 0.10F * time;
+            float dist = (k < 5)
+                    ? (0.24F + 0.18F * hash01(seed, 41 + k, 34))
+                    : (0.44F + 0.14F * hash01(seed, 41 + k, 34));
+            float peakR = (k % 3 == 0)
+                    ? 0.052F
+                    : (0.026F + 0.018F * hash01(seed, 41 + k, 35));
 
-            float rad = 0.042F * s;
-            float brightness = 1.5F * (float) Math.pow(s, 1.5D);
+            float rad = peakR * s;
+            float brightness = 0.92F * (float) Math.pow(s, 0.85D);
 
             shader.safeGetUniform(SPARK_NAMES[k]).set(
                     Mth.cos(angle) * dist,

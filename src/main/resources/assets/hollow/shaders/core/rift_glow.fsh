@@ -2,18 +2,16 @@
 
 // 空洞裂隙 —— 辉光层（加色混合，不写深度）。
 //
-// 三层叠在一起：
-//   1) 视界锐线：贴着轮廓的 1~2px 亮线，四色沿边缘缓慢流转（色散 = RGB 三通道相位错位）
-//   2) 外扩暗紫雾：只在轮廓外侧
-//   3) 彩色实心小圆：紫罗兰 / 暖黄交替，从 0 胀开再缩回 0（不着火、不留残影）
-//
-// 色散去白：三通道错位采样后减掉白色分量，保证至少一个通道为 0 —— 边缘永远不会出白点。
+// 四层叠加：
+//   1) 局部月牙高光边（模拟 CC Light Sweep）：随轮廓法线产生强弱起伏的四色光边
+//   2) 双层外扩蓝紫辉光（Bloom）：紧致亮紫蓝 + 柔和宽紫晕
+//   3) 极淡的内部以太暗雾（中心压暗、边缘微现）
+//   4) 内外彩色以太气泡（Spark0..7）+ 内部微星尘粒子
 
 in vec2 quadUV;
 
 uniform float RiftTime;
 
-// 0：中心球，1~11：环绕球，12~15：飘离黑球（和 rift_core 完全一致，保证形状重合）
 uniform vec4 Blob0;
 uniform vec4 Blob1;
 uniform vec4 Blob2;
@@ -33,13 +31,12 @@ uniform vec4 Blob15;
 uniform vec4 Blob16;
 uniform vec4 Blob17;
 
-// 四色
 uniform vec3 ColViolet;
 uniform vec3 ColMagenta;
 uniform vec3 ColCyan;
 uniform vec3 ColWarm;
 
-// 彩色实心小圆：xy = 圆心，z = 半径（0 表示不显示），w = 亮度（只出现在外圈）
+// 彩色霓虹气泡：xy = 圆心，z = 半径（0 表示不显示），w = 亮度
 uniform vec4 Spark0;
 uniform vec4 Spark1;
 uniform vec4 Spark2;
@@ -51,11 +48,9 @@ uniform vec4 Spark7;
 
 out vec4 fragColor;
 
-const float SMIN_K = 0.05;
-
-const float RIM_GAIN = 1.30;     // 视界线亮度
-const float HAZE_GAIN = 0.060;   // 外扩紫雾强度
-const float HAZE_WIDTH = 0.22;   // 外扩紫雾宽度（uv）
+// 与 rift_core.fsh 严格一致，消除轮廓重影
+const float SMIN_MAIN = 0.055;
+const float SMIN_DRIFT = 0.024;
 
 float smin(float a, float b, float k) {
     float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0);
@@ -79,101 +74,170 @@ float vnoise(vec2 p) {
     return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
 }
 
+float fbm(vec2 p) {
+    float v = 0.0;
+    float amp = 0.5;
+    for (int i = 0; i < 3; i++) {
+        v += amp * vnoise(p);
+        p = vec2(p.x * 1.92 - p.y * 0.65 + 13.7,
+                 p.x * 0.65 + p.y * 1.92 + 29.1);
+        amp *= 0.5;
+    }
+    return v;
+}
+
 float field(vec2 p) {
     float d = length(p - Blob0.xy) - Blob0.z;
-    d = smin(d, length(p - Blob1.xy) - Blob1.z, SMIN_K);
-    d = smin(d, length(p - Blob2.xy) - Blob2.z, SMIN_K);
-    d = smin(d, length(p - Blob3.xy) - Blob3.z, SMIN_K);
-    d = smin(d, length(p - Blob4.xy) - Blob4.z, SMIN_K);
-    d = smin(d, length(p - Blob5.xy) - Blob5.z, SMIN_K);
-    d = smin(d, length(p - Blob6.xy) - Blob6.z, SMIN_K);
-    d = smin(d, length(p - Blob7.xy) - Blob7.z, SMIN_K);
-    d = smin(d, length(p - Blob8.xy) - Blob8.z, SMIN_K);
-    d = smin(d, length(p - Blob9.xy) - Blob9.z, SMIN_K);
+    d = smin(d, length(p - Blob1.xy) - Blob1.z, SMIN_MAIN);
+    d = smin(d, length(p - Blob2.xy) - Blob2.z, SMIN_MAIN);
+    d = smin(d, length(p - Blob3.xy) - Blob3.z, SMIN_MAIN);
+    d = smin(d, length(p - Blob4.xy) - Blob4.z, SMIN_MAIN);
+    d = smin(d, length(p - Blob5.xy) - Blob5.z, SMIN_MAIN);
+    d = smin(d, length(p - Blob6.xy) - Blob6.z, SMIN_MAIN);
+    d = smin(d, length(p - Blob7.xy) - Blob7.z, SMIN_MAIN);
+    d = smin(d, length(p - Blob8.xy) - Blob8.z, SMIN_MAIN);
+    d = smin(d, length(p - Blob9.xy) - Blob9.z, SMIN_MAIN);
+    d = smin(d, length(p - Blob10.xy) - Blob10.z, SMIN_MAIN);
+    d = smin(d, length(p - Blob11.xy) - Blob11.z, SMIN_MAIN);
 
-    float balls = min(length(p - Blob10.xy) - Blob10.z, length(p - Blob11.xy) - Blob11.z);
-    balls = min(balls, length(p - Blob12.xy) - Blob12.z);
-    balls = min(balls, length(p - Blob13.xy) - Blob13.z);
+    float balls = min(length(p - Blob12.xy) - Blob12.z, length(p - Blob13.xy) - Blob13.z);
     balls = min(balls, length(p - Blob14.xy) - Blob14.z);
     balls = min(balls, length(p - Blob15.xy) - Blob15.z);
     balls = min(balls, length(p - Blob16.xy) - Blob16.z);
     balls = min(balls, length(p - Blob17.xy) - Blob17.z);
-    return min(d, balls);
+    return smin(d, balls, SMIN_DRIFT);
 }
 
-/** 四色沿相位循环，段与段之间留 20% 重叠，避免出现硬色带 */
+/** 四色沿相位循环，青/品红/紫为主，暖金作点缀 */
 vec3 spectrum(float t) {
     t = fract(t);
-    vec3 c = mix(ColViolet, ColMagenta, smoothstep(0.00, 0.30, t));
-    c = mix(c, ColCyan, smoothstep(0.26, 0.56, t));
-    c = mix(c, ColWarm, smoothstep(0.52, 0.82, t));
-    c = mix(c, ColViolet, smoothstep(0.78, 1.00, t));
+    vec3 c = mix(ColViolet, ColMagenta, smoothstep(0.00, 0.32, t));
+    c = mix(c, ColCyan, smoothstep(0.28, 0.62, t));
+    c = mix(c, ColWarm, smoothstep(0.60, 0.78, t));
+    c = mix(c, ColViolet, smoothstep(0.75, 1.00, t));
     return c;
 }
 
-/** 一个彩色实心小圆：实心盘 + 柔外晕 */
-vec3 spark(vec4 s, vec2 p, vec3 colA, vec3 colB, int index) {
-    if (s.z <= 0.0) {
+/** 单个彩色霓虹气泡：实心透亮核心 + 柔和彩色外晕 */
+vec3 neonBubble(vec4 s, vec2 p, int index) {
+    if (s.z <= 0.001) {
         return vec3(0.0);
     }
     float dist = length(p - s.xy);
     float core = smoothstep(s.z, s.z * 0.55, dist);
-    float halo = exp(-max(dist - s.z, 0.0) / (s.z * 1.8)) * 0.30;
-    vec3 c = (index % 2 == 0) ? colA : colB;
-    return c * (core + halo) * s.w;
+    float innerHot = smoothstep(s.z * 0.65, 0.0, dist) * 0.32;
+    float halo = exp(-max(dist - s.z * 0.70, 0.0) / (s.z * 2.2)) * 0.30;
+
+    int m = index % 4;
+    vec3 c = (m == 0) ? ColCyan : ((m == 1) ? ColMagenta : ((m == 2) ? ColViolet : ColWarm));
+    vec3 centerCol = mix(c, vec3(0.95, 0.96, 1.0), 0.32);
+    return (c * (core * 0.85 + halo) + centerCol * innerHot) * s.w;
+}
+
+/** 程序化内层/表层细微以太星尘（模拟 AE 的 Inside + More Particles） */
+vec3 interiorParticles(vec2 p, float time, float d) {
+    if (d > 0.25) {
+        return vec3(0.0);
+    }
+    vec3 sum = vec3(0.0);
+    for (int i = 0; i < 12; i++) {
+        float seed = float(i) * 17.31 + 3.1;
+        float rate = 0.28 + fract(sin(seed) * 437.5) * 0.35;
+        float phase = fract(sin(seed + 1.7) * 291.3);
+        float age = fract(time * rate + phase);
+        float life = pow(sin(3.14159265 * age), 0.8);
+
+        float dir = (i % 2 == 0) ? 0.14 : -0.11;
+        float ang = fract(sin(seed + 4.2) * 513.1) * 6.2831855 + time * dir;
+        float radDist = 0.12 + fract(sin(seed + 8.9) * 719.7) * 0.36;
+        vec2 center = vec2(cos(ang), sin(ang)) * radDist;
+
+        float pr = (0.011 + 0.015 * fract(sin(seed + 2.3) * 197.3)) * life;
+        if (pr <= 0.001) {
+            continue;
+        }
+        float dist = length(p - center);
+        if (dist > pr * 5.0) {
+            continue;
+        }
+        float core = smoothstep(pr, pr * 0.40, dist);
+        float halo = exp(-max(dist - pr * 0.60, 0.0) / (pr * 2.0)) * 0.28;
+
+        int cm = i % 3;
+        vec3 col = (cm == 0) ? ColCyan : ((cm == 1) ? ColMagenta : ColViolet);
+        sum += col * ((core * 0.85 + halo) * life * 0.78);
+    }
+    return sum;
 }
 
 void main() {
     vec2 p = quadUV;
 
-    // 和黑核同一份扭曲，保证辉光形状与黑核严格重合
-    p += 0.055 * vec2(
-            vnoise(p * 2.6 + RiftTime * 0.55),
-            vnoise(p * 2.6 + 17.3 + RiftTime * 0.55)) - 0.0275;
+    // 和黑核严格一致的轻漂移
+    p += 0.016 * (vec2(
+            vnoise(p * 2.4 + RiftTime * 0.45),
+            vnoise(p * 2.4 + 17.3 + RiftTime * 0.45)) - 0.5);
 
     float d = field(p);
     float aa = max(fwidth(d), 1.0e-4);
 
-    // ---- 1) 视界锐线 ----
-    // 必须用 abs(d)：早先用 max(d,0) / max(-d,0) 会导致"另一侧恒为 0 → exp(0)=1"，
-    // 于是整个内部和外部都被点亮，变成整片四色。
-    float rimWidth = (d < 0.0) ? (aa * 1.3) : (aa * 2.0);
-    float rim = exp(-abs(d) / rimWidth);
+    // 用平滑前向差分求 2D 轮廓法线（避免 dFdx/dFdy 的 2x2 块效应）
+    const float EPS = 0.004;
+    vec2 grad = vec2(field(p + vec2(EPS, 0.0)) - d, field(p + vec2(0.0, EPS)) - d);
+    vec2 n = grad / max(length(grad), 1.0e-5);
+
+    // ---- 1) 局部月牙高光边（CC Light Sweep 效果）----
+    float sweepAng1 = RiftTime * 0.35 + 0.6;
+    float sweepAng2 = -RiftTime * 0.25 + 3.4;
+    float light1 = max(0.0, dot(n, vec2(cos(sweepAng1), sin(sweepAng1))));
+    float light2 = max(0.0, dot(n, vec2(cos(sweepAng2), sin(sweepAng2))));
+    float sweep = 0.40 + 0.72 * pow(light1, 2.2) + 0.50 * pow(light2, 2.5);
+
+    float rimW = (d < 0.0) ? (0.010 + aa * 1.4) : (0.017 + aa * 2.2);
+    float rim = exp(-abs(d) / rimW);
     if (d < 0.0) {
-        rim *= 0.35;   // 内侧只留一点，让线"贴"在轮廓上而不是浮在外面
+        rim *= 0.45;
     }
-    float photon = pow(rim, 1.35) * RIM_GAIN;
+    float photon = pow(rim, 1.15) * 0.98 * sweep;
 
-    // ---- 2) 色散：相位由物体局部角度 + 缓慢流转决定 ----
-    float phase = atan(p.y, p.x) * 0.15915494;
-    phase += 0.075 * vnoise(p * 2.2 + RiftTime * 0.12);
-    phase += RiftTime * 0.045;   // 四色沿边缘缓慢流转
+    float phase = atan(p.y, p.x) * 0.15915494
+            + 0.11 * vnoise(p * 2.0 + RiftTime * 0.14)
+            + RiftTime * 0.05;
+    vec3 rimCol = vec3(
+            spectrum(phase + 0.030).r,
+            spectrum(phase).g,
+            spectrum(phase - 0.042).b);
 
-    vec3 col;
-    col.r = spectrum(phase + 0.035).r;
-    col.g = spectrum(phase).g;
-    col.b = spectrum(phase - 0.050).b;
+    vec3 rgb = rimCol * photon;
 
-    // 色散去白：减掉三通道共有的白色分量 → 至少一个通道恒为 0，绝不会出白点
-    float whiteness = min(min(col.r, col.g), col.b);
-    col = max(col - whiteness, 0.0);
+    // 扫光峰值处的细月牙高光
+    float specRim = exp(-abs(d) / (aa * 1.8 + 0.0045)) * pow(max(light1, light2), 4.0) * 0.48;
+    rgb += mix(rimCol, vec3(0.92, 0.94, 1.0), 0.48) * specRim;
 
-    vec3 rgb = col * photon;
+    // ---- 2) 双层外扩蓝紫辉光（Bloom）----
+    float outMask = smoothstep(-aa * 1.5, aa * 2.5, d);
+    float tightBloom = exp(-max(d, 0.0) / 0.065) * 0.34 * outMask;
+    float wideBloom = exp(-max(d, 0.0) / 0.22) * 0.16 * outMask;
+    rgb += vec3(0.44, 0.24, 0.96) * tightBloom;
+    rgb += vec3(0.32, 0.18, 0.82) * wideBloom;
 
-    // ---- 3) 外扩暗紫雾：只在轮廓外侧 ----
-    float hazeMask = smoothstep(-aa * 2.0, aa * 2.0, d);   // 内部为 0，外部为 1
-    float haze = exp(-max(d, 0.0) / HAZE_WIDTH) * HAZE_GAIN * hazeMask;
-    rgb += vec3(0.42, 0.16, 0.85) * haze;
+    // ---- 3) 内部极淡以太暗雾（中心压暗、仅在中外圈若隐若现）----
+    if (d < 0.0) {
+        float wisp = smoothstep(0.58, 0.90, fbm(p * 4.2 + vec2(-RiftTime * 0.20, RiftTime * 0.16)));
+        float coreMask = smoothstep(0.0, -0.06, d) * smoothstep(0.08, 0.36, length(p));
+        rgb += vec3(0.22, 0.12, 0.48) * (wisp * 0.10 * coreMask);
+    }
 
-    // ---- 4) 彩色实心小圆（只有紫罗兰和暖黄两色，不跟边缘联动）----
-    rgb += spark(Spark0, p, ColViolet, ColWarm, 0);
-    rgb += spark(Spark1, p, ColViolet, ColWarm, 1);
-    rgb += spark(Spark2, p, ColViolet, ColWarm, 2);
-    rgb += spark(Spark3, p, ColViolet, ColWarm, 3);
-    rgb += spark(Spark4, p, ColViolet, ColWarm, 4);
-    rgb += spark(Spark5, p, ColViolet, ColWarm, 5);
-    rgb += spark(Spark6, p, ColViolet, ColWarm, 6);
-    rgb += spark(Spark7, p, ColViolet, ColWarm, 7);
+    // ---- 4) 内外彩色霓虹气泡 + 内部微星尘 ----
+    rgb += neonBubble(Spark0, p, 0);
+    rgb += neonBubble(Spark1, p, 1);
+    rgb += neonBubble(Spark2, p, 2);
+    rgb += neonBubble(Spark3, p, 3);
+    rgb += neonBubble(Spark4, p, 4);
+    rgb += neonBubble(Spark5, p, 5);
+    rgb += neonBubble(Spark6, p, 6);
+    rgb += neonBubble(Spark7, p, 7);
+    rgb += interiorParticles(p, RiftTime, d);
 
     fragColor = vec4(rgb, 1.0);
 }

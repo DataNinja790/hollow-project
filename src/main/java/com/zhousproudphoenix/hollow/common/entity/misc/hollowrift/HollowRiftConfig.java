@@ -20,8 +20,8 @@ public final class HollowRiftConfig {
     /** 小态半径（格）。直径约 1 格 */
     public static final float SMALL_RADIUS = 0.5F;
 
-    /** 门态半径（格）。直径约 1.8 格 ≈ 一人高 */
-    public static final float PORTAL_RADIUS = 0.9F;
+    /** 门态半径（格）。玩家靠近后胀开成一扇明显大于玩家身高的传送门（直径约 3.6 格） */
+    public static final float PORTAL_RADIUS = 1.8F;
 
     /** 状态切换半径：进入 / 离开（迟滞，避免边界抖动） */
     public static final double PORTAL_ENTER_DISTANCE = 8.0D;

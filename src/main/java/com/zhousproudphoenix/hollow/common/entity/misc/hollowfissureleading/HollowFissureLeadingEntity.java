@@ -29,6 +29,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.AABB;
 import net.minecraftforge.network.NetworkHooks;
 import org.jetbrains.annotations.NotNull;
 
@@ -312,6 +313,11 @@ public class HollowFissureLeadingEntity extends Entity {
     @Override
     public @NotNull EntityDimensions getDimensions(@NotNull Pose pPose) {
         return EntityDimensions.scalable(HollowRiftConfig.WIDTH, HollowRiftConfig.HEIGHT);
+    }
+
+    @Override
+    public @NotNull AABB getBoundingBoxForCulling() {
+        return super.getBoundingBoxForCulling().inflate(HollowRiftConfig.PORTAL_RADIUS * 2.2D);
     }
 
     @Override

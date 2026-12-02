@@ -2,7 +2,6 @@ package com.zhousproudphoenix.hollow.client.model;
 
 import com.zhousproudphoenix.hollow.Hollow;
 import com.zhousproudphoenix.hollow.common.entity.misc.modifiedheavybolt.ModifiedHeavyBoltEntity;
-import com.zhousproudphoenix.hollow.common.item.ModifiedHeavyCrossbowItem;
 import net.minecraft.resources.ResourceLocation;
 import software.bernie.geckolib.model.GeoModel;
 
