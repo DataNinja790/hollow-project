@@ -1,7 +1,7 @@
 {
   "entity.hollow.tyrfing": "提尔锋",
   "entity.hollow.dullahan": "杜拉罕",
-  "entity.hollow.hollow_thug_assault": "偷猎者",
+  "entity.hollow.hollow_thug_assault": "盗洞暴徒·袭击者",
   "entity.hollow.blast_spider": "爆炸蜘蛛",
   "entity.hollow.wanted_enforcer": "通缉打手",
   "entity.hollow.ether_crystal": "以太结晶",
@@ -13,7 +13,7 @@
   "item.hollow.tyrfing_spawn_egg": "提尔锋刷怪蛋",
   "item.hollow.dullahan_spawn_egg": "杜拉罕刷怪蛋",
   "item.hollow.blast_spider_spawn_egg": "雷蛛刷怪蛋",
-  "item.hollow.hollow_thug_assault_spawn_egg": "空洞暴徒袭击者刷怪蛋",
+  "item.hollow.hollow_thug_assault_spawn_egg": "盗洞暴徒·袭击者刷怪蛋",
   "item.hollow.wanted_enforcer_spawn_egg": "通缉打手刷怪蛋",
   "item.hollow.stun_baton": "电棍",
   "block.hollow.lumite_ore": "辉岭石",
